@@ -45,7 +45,7 @@ Muse 也有 OpenSync 没有的：不用自己装，云上直接给你一台；iP
 | --- | --- |
 | `server/` | 助理本身：Node 24，直接运行 TypeScript，SQLite。工具、连接器、浏览器、安全围栏、语音 |
 | `windows/` | Windows 程序，Rust |
-| `synexui/` | SynexUI，画出液态玻璃界面的库 |
+| `synexui/` | [SynexUI](https://github.com/NotRainYuu/SynexUi)，画出液态玻璃界面的库 |
 | `ios/` | iPhone App，Swift。还在做，暂时只有中文 |
 | `shared/` | 它们之间的协议、配色、图标、样例数据 |
 
