@@ -1,0 +1,75 @@
+name: iOS
+# 苹果电脑按分钟计费，所以只在手动触发时运行
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: build 只编译；test 编译并在模拟器里走一遍、截图；ipa 打包给 iPhone 安装
+        type: choice
+        options: [build, test, ipa]
+        default: build
+      only:
+        description: test 时只跑某个用例，例如 AgentUITests/WalkTests/testChat
+        default: ''
+concurrency:
+  group: ios
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: 编译
+        if: inputs.mode == 'build'
+        run: |
+          set -o pipefail
+          xcodebuild build -project ios/Agent.xcodeproj -scheme Agent -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath dd ARCHS=arm64 CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO | tee build.log | xcbeautify --quiet
+      - name: 起服务器
+        if: inputs.mode == 'test'
+        run: |
+          [ -f server/package-lock.json ] || exit 0
+          cd server && npm ci --omit=dev --no-audit --no-fund
+          AGENT_DEMO=1 AGENT_TOKEN=uitest AGENT_DATA="$RUNNER_TEMP/data" nohup node src/main.ts > "$GITHUB_WORKSPACE/server.log" 2>&1 &
+          for i in $(seq 20); do curl -fs http://127.0.0.1:8787/v1/health && break; sleep 0.5; done
+      - name: 走一遍并截图
+        if: inputs.mode == 'test'
+        run: |
+          set -o pipefail
+          DEV=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          for rt in sorted(d, reverse=True):
+              for x in d[rt]:
+                  if x['name']=='iPhone 17 Pro': print(x['udid']); raise SystemExit")
+          xcrun simctl boot "$DEV" && xcrun simctl bootstatus "$DEV"
+          xcrun simctl ui "$DEV" appearance dark
+          xcrun simctl status_bar "$DEV" override --time 16:53 --batteryState charged --batteryLevel 100
+          xcrun simctl spawn "$DEV" defaults write -g AppleLanguages -array zh-Hans
+          xcrun simctl spawn "$DEV" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
+          xcodebuild test -project ios/Agent.xcodeproj -scheme Agent -destination "id=$DEV" -derivedDataPath dd \
+            -resultBundlePath out.xcresult ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO \
+            ${{ inputs.only != '' && format('-only-testing:{0}', inputs.only) || '' }} | tee build.log | xcbeautify --quiet
+      - name: 取出截图
+        if: always() && inputs.mode == 'test'
+        run: xcrun xcresulttool export attachments --path out.xcresult --output-path shots || true
+      - name: 打包
+        if: inputs.mode == 'ipa'
+        run: |
+          set -o pipefail
+          xcodebuild build -project ios/Agent.xcodeproj -scheme Agent -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath dd CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO | tee build.log | xcbeautify --quiet
+          mkdir Payload && cp -R dd/Build/Products/Release-iphoneos/Agent.app Payload/ && zip -qry Agent.ipa Payload
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out
+          retention-days: 3
+          path: |
+            shots
+            build.log
+            server.log
+            Agent.ipa

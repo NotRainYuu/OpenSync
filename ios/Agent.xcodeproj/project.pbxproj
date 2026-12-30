@@ -1,0 +1,257 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		A6E470000000000000000001 /* Project */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					A6E470000000000000000002 = { CreatedOnToolsVersion = 26.0; };
+					A6E470000000000000000003 = { CreatedOnToolsVersion = 26.0; TestTargetID = A6E470000000000000000002; };
+				};
+			};
+			buildConfigurationList = A6E470000000000000000014;
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = ("zh-Hans", Base);
+			mainGroup = A6E470000000000000000004;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A6E470000000000000000005;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (A6E470000000000000000002, A6E470000000000000000003);
+		};
+		A6E470000000000000000002 /* Agent */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A6E470000000000000000017;
+			buildPhases = (A6E47000000000000000001E, A6E47000000000000000001F, A6E470000000000000000020);
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (A6E470000000000000000006);
+			name = Agent;
+			packageProductDependencies = ();
+			productName = Agent;
+			productReference = A6E470000000000000000008;
+			productType = "com.apple.product-type.application";
+		};
+		A6E470000000000000000003 /* AgentUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A6E47000000000000000001A;
+			buildPhases = (A6E470000000000000000028, A6E470000000000000000029, A6E47000000000000000002A);
+			buildRules = ();
+			dependencies = (A6E47000000000000000000B);
+			fileSystemSynchronizedGroups = (A6E470000000000000000007);
+			name = AgentUITests;
+			packageProductDependencies = ();
+			productName = AgentUITests;
+			productReference = A6E470000000000000000009;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		A6E470000000000000000004 = { isa = PBXGroup; children = (A6E470000000000000000006, A6E470000000000000000007, A6E470000000000000000005); sourceTree = "<group>"; };
+		A6E470000000000000000005 /* Products */ = { isa = PBXGroup; children = (A6E470000000000000000008, A6E470000000000000000009); name = Products; sourceTree = "<group>"; };
+		A6E470000000000000000006 /* Agent */ = { isa = PBXFileSystemSynchronizedRootGroup; exceptions = (A6E47000000000000000000C); path = Agent; sourceTree = "<group>"; };
+		A6E470000000000000000007 /* AgentUITests */ = { isa = PBXFileSystemSynchronizedRootGroup; path = AgentUITests; sourceTree = "<group>"; };
+		A6E470000000000000000008 /* Agent.app */ = { isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Agent.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A6E470000000000000000009 /* AgentUITests.xctest */ = { isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AgentUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A6E47000000000000000000A = { isa = PBXContainerItemProxy; containerPortal = A6E470000000000000000001; proxyType = 1; remoteGlobalIDString = A6E470000000000000000002; remoteInfo = Agent; };
+		A6E47000000000000000000B = { isa = PBXTargetDependency; target = A6E470000000000000000002; targetProxy = A6E47000000000000000000A; };
+		A6E47000000000000000000C = { isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = (Info.plist); target = A6E470000000000000000002; };
+		A6E470000000000000000014 /* project */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A6E470000000000000000015, A6E470000000000000000016);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A6E470000000000000000015 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = NO;
+				DEVELOPMENT_TEAM = "";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)");
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A6E470000000000000000016 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = NO;
+				DEVELOPMENT_TEAM = "";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A6E470000000000000000017 /* app */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A6E470000000000000000018, A6E470000000000000000019);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A6E470000000000000000018 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Agent/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = OpenSync;
+				INFOPLIST_KEY_NSCameraUsageDescription = "拍照发给它，或扫配对二维码。";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "连接你家里或办公室电脑上的服务器。";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "说话代替打字。";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "把你说的话变成文字。";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.notrainyuu.agent;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A6E470000000000000000019 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Agent/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = OpenSync;
+				INFOPLIST_KEY_NSCameraUsageDescription = "拍照发给它，或扫配对二维码。";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "连接你家里或办公室电脑上的服务器。";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "说话代替打字。";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "把你说的话变成文字。";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.notrainyuu.agent;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A6E47000000000000000001A /* tests */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A6E47000000000000000001B, A6E47000000000000000001C);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A6E47000000000000000001B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.notrainyuu.agent.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Agent;
+			};
+			name = Debug;
+		};
+		A6E47000000000000000001C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.notrainyuu.agent.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Agent;
+			};
+			name = Release;
+		};
+		A6E47000000000000000001E = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A6E47000000000000000001F = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A6E470000000000000000020 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A6E470000000000000000028 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A6E470000000000000000029 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A6E47000000000000000002A = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+	};
+	rootObject = A6E470000000000000000001;
+}

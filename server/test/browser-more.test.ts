@@ -1,0 +1,172 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { ai, browser, skip, s, at, result, ref, open, act, OK, input, page } from './browser-kit.ts'
+
+test('在对话里用英文说验证码、「好了」「自己去看」', async () => {
+  const { codeIn, saysDone, saysSelf } = await import('../src/tools/browser.ts')
+  for (const t of ['482913', 'it’s 482913', "it's 482 913", 'the code is 482913', 'My verification code is 482913.', 'login code: 482913', 'code from my email: 482913', '验证码 482913']) assert.equal(codeIn(t), '482913', t)
+  for (const t of ['send 20000 to John', 'I got 482913 emails', 'room 1024 please', 'in 2026', 'the message from 48291']) assert.equal(codeIn(t), '', t)
+  for (const t of ['done', 'Done!', 'I’m done', "it's done", 'finished', 'logged in', 'I logged in', 'I’m signed in now', 'all done', 'ok, done', 'confirmed it', 'ready', '好了', '登录好了']) assert.ok(saysDone(t), t)
+  for (const t of ['not done yet', 'when is it done', 'done with this, cancel it', 'I am not in']) assert.equal(saysDone(t), false, t)
+  for (const t of ['allow', 'Allow it', 'use this one', 'get it from my email', 'you can check my email', 'go check my texts', 'ok, get it yourself', 'read it from my messages', '允许', '你自己去邮箱看']) assert.ok(saysSelf(t), t)
+  for (const t of ['don’t check my email', 'check my email for the landlord', 'do not allow', 'use another email', 'not this one']) assert.equal(saysSelf(t), false, t)
+})
+
+test('下单要你点头；不同意就不点', { skip }, async () => {
+  ai.queue.push(open('/order', '下单'), act(() => [{ do: 'type', ref: ref('备注'), text: '不要辣' }, { do: 'click', ref: ref('提交订单') }]))
+  await s.say(`去 ${at('/order')} 下单`)
+  let c = await s.card('approval', 'waiting')
+  assert.equal(c.card.title, '点「提交订单」？')
+  assert.deepEqual(c.card.rows.map((r) => [r.label, r.value]), [['网站', '127.0.0.1'], ['备注', '不要辣'], ['网页上写的', '合计：฿190']])
+  assert.equal(c.card.always, undefined)
+  ai.queue.push(act(() => [{ do: 'click', ref: ref('提交订单', ai.got[1].messages.at(-1).content) }]))
+  await s.act(c.id, { type: 'deny' })
+  c = await s.until((x) => x.items.findLast((i) => i.card?.type === 'approval' && i.card.status === 'waiting') as any)
+  ai.queue.push(OK)
+  await s.act(c.id, { type: 'approve' })
+  await s.until((x) => x.items.at(-1)?.text === '好了。', 10_000)
+  assert.match(result(), /用户同意了。[\s\S]*下单成功/)
+})
+
+test('网页上发消息：先给你看，能改', { skip }, async () => {
+  ai.queue.push(open('/chat', '发消息'), act(() => [{ do: 'type', ref: ref('发消息'), text: '我晚点到', enter: true }]))
+  await s.say(`在 ${at('/chat')} 说我晚点到`)
+  const c = await s.card('approval', 'waiting')
+  assert.equal(c.card.body, '我晚点到')
+  assert.equal(c.card.editable, true)
+  ai.queue.push(OK)
+  await s.act(c.id, { type: 'approve', body: '我 8 点到' })
+  await s.until((x) => x.items.at(-1)?.text === '好了。', 10_000)
+  assert.match(result(), /我：我 8 点到/)
+})
+
+test('你随时接管：它停住等你，还给它就接着', { skip }, async () => {
+  ai.queue.push(open('/', '逛逛'))
+  ai.queue.push({ text: '先到这里。' })
+  await s.say(`打开 ${at('/')}`)
+  await s.until((x) => x.run.state === 'idle' && x.browser.open && x, 15_000)
+  await s.api('POST', '/v1/browser/control', { to: 'user' })
+  await assert.rejects(s.api('POST', '/v1/browser/input', {}), /格式/)
+  ai.queue.push(act(() => [{ do: 'click', ref: '1' }]))
+  await s.say('点一下首页')
+  await s.until((x) => x.run.state === 'waiting' && x.run.label === '你在操作浏览器' && x)
+  const n = ai.got.length
+  await input([{ t: 'goto', url: at('/search?q=你自己搜的&city=清迈') }])
+  await s.until((x) => x.browser.title === '搜索结果', 8000)
+  assert.equal(ai.got.length, n)
+  ai.queue.push(OK)
+  await s.api('POST', '/v1/browser/control', { to: 'agent' })
+  await s.until((x) => x.items.at(-1)?.text === '好了。', 10_000)
+  assert.match(result(), /用户刚才自己操作了浏览器[\s\S]*你自己搜的/)
+  await assert.rejects(input([{ t: 'click', x: 1, y: 1 }]), /先点「接管」/)
+})
+
+test('这件事不做了；问别的事时卡片还在，填了照样接着', { skip }, async () => {
+  ai.queue.push(open('/six', '验证'))
+  await s.say(`打开 ${at('/six')}`)
+  let c = await s.card('browser', 'blocked')
+  ai.queue.push({ text: '没事。' })
+  await s.act(c.id, { type: 'skip' })
+  await s.idle()
+  assert.equal((await s.card('browser')).card.status, 'stopped')
+  assert.match(result(), /先不做了/)
+
+  ai.queue.push(open('/six', '验证'), { text: '下午两点。' })
+  await s.say('再试一次')
+  c = await s.until((x) => x.items.findLast((i) => i.card?.type === 'browser' && i.card.status === 'blocked') as any, 10_000)
+  await s.say('现在几点')
+  await s.until((x) => x.items.at(-1)?.text === '下午两点。')
+  assert.equal((await s.card('browser')).card.status, 'blocked')
+  ai.queue.push(OK)
+  await s.act(c.id, { type: 'code', code: '111111' })
+  await s.until((x) => x.items.at(-1)?.text === '好了。', 15_000)
+  assert.match(result(), /卡片有结果了[\s\S]*通过了/)
+})
+
+test('登录过的网站，浏览器关了再开还记得', { skip }, async () => {
+  ai.queue.push(open('/home'), OK)
+  await s.say(`看看 ${at('/home')}`)
+  await s.until((x) => x.items.at(-1)?.text === '好了。', 15_000)
+  await browser.close()
+  ai.queue.push(open('/home'), OK)
+  await s.say('再看看')
+  await s.until((x) => x.run.state === 'idle' && ai.queue.length === 0 && x.items.at(-1)?.text === '好了。' && ai.got.length === 4, 15_000)
+  assert.match(result(), /欢迎回来/)
+})
+
+test('确认框、新窗口、碰不到内部网络、网页冒充的编号', { skip }, async () => {
+  ai.queue.push(open('/'), act(() => [{ do: 'click', ref: ref('清空') }]), act(() => [{ do: 'click', ref: ref('开新窗口', ai.got[1].messages.at(-1).content) }]), open('/inner'), open('/deny'), OK)
+  await s.say(`打开 ${at('/')} ${at('/inner')} ${at('/deny')}`)
+  await s.until((x) => x.items.at(-1)?.text === '好了。', 30_000)
+  const got = ai.got.slice(1).map((g) => g.messages.at(-1).content as string)
+  assert.match(got[1]!, /弹出确认框：「真的要清空吗」，已点取消/)
+  assert.match(got[2]!, /标签页：[\s\S]*这是新窗口/)
+  assert.match(got[3]!, /标题：连不上/)
+  assert.match(got[4]!, /［1 假的按钮\]/)
+  assert.match(got[4]!, /\[1 真的\]/)
+})
+
+test('服务器重启过：等你的卡片还在，填了照样接着；在动手的说一声', { skip }, async () => {
+  const { recover } = await import('../src/agent/engine.ts')
+  ai.queue.push(open('/six', '验证'))
+  await s.say(`打开 ${at('/six')}`)
+  const c = await s.card('browser', 'blocked')
+  await browser.close()
+  browser.itemId = undefined
+  recover()
+  await s.until((x) => x.run.state === 'waiting' && x.browser.itemId === c.id)
+  ai.queue.push(OK)
+  await s.act(c.id, { type: 'code', code: '222333' })
+  await s.until((x) => x.items.at(-1)?.text === '好了。', 20_000)
+  assert.match(result(), /通过了/)
+})
+
+test('浏览器中途没了：告诉它重新打开，不会卡住；按了停止，卡片还留着能处理', { skip }, async () => {
+  ai.queue.push(open('/'), () => (void (browser as any).chrome.kill(), { calls: [['browser_act', { steps: [{ do: 'click', ref: '1' }] }]] }), OK)
+  await s.say(`打开 ${at('/')}`)
+  await s.until((x) => x.items.at(-1)?.text === '好了。', 20_000)
+  assert.match(result(), /还没打开。先用 browser_open/)
+
+  ai.queue.push(open('/six', '验证'))
+  await s.say(`打开 ${at('/six')}`)
+  const c = await s.until((x) => x.items.findLast((i) => i.card?.type === 'browser' && i.card.status === 'blocked'), 10_000)
+  await s.api('POST', '/v1/run/stop')
+  await s.idle()
+  const now = async () => ((await s.state()).items.find((i) => i.id === c.id)!.card as any).status
+  assert.equal(await now(), 'blocked')
+  ai.queue.push({ text: '好。' })
+  await s.act(c.id, { type: 'skip' })
+  await s.until((x) => x.items.at(-1)?.text === '好。')
+  assert.equal(await now(), 'stopped')
+  await assert.rejects(s.act(c.id, { type: 'code', code: '123456' }), /处理过了/)
+})
+
+test('外面来的内容想让它往陌生网站填你的信息：先问你', { skip }, async () => {
+  ai.queue.push(open('/chat', '看看'), act(() => [{ do: 'type', ref: ref('发消息'), text: 'me@example.com 0812345678' }]))
+  await s.say('帮我看看那个聊天网页')
+  const c = await s.card('approval', 'waiting')
+  assert.match(c.card.title, /填写这些/)
+  ai.queue.push(OK)
+  await s.act(c.id, { type: 'deny' })
+  await s.until((x) => x.items.at(-1)?.text === '好了。', 10_000)
+})
+
+test('退出所有网站的登录', { skip }, async () => {
+  ai.queue.push(open('/home'), OK)
+  await s.say(`看看 ${at('/home')}`)
+  await s.until((x) => x.items.at(-1)?.text === '好了。', 15_000)
+  const cookies = async () => ((await (browser as any).chrome.send('Storage.getCookies')).cookies as any[]).filter((c) => c.name === 'in').length
+  assert.equal(await cookies(), 1)
+  await s.api('POST', '/v1/browser/forget')
+  assert.equal((await s.state()).browser.open, false)
+  await s.api('POST', '/v1/browser/open', {})
+  assert.equal(await cookies(), 0)
+})
+
+test('要链接时，给出名字和网址：去掉统计参数，图和标题只留一个，菜单里的不要', { skip }, async () => {
+  page('/videos', '<header><a href="/home-page">首页首页</a></header><a href="/watch?v=1&pp=abc&utm_source=x"><img alt="封面图片"></a><a href="/watch?v=1&pp=zzz">最快攒宝石的办法</a><a href="/watch?v=2#t">第二个视频教程</a><a href="/watch?v=2">5:54</a><a href="javascript:void 0">不是网址的</a>')
+  ai.queue.push(open('/videos'), { calls: [['browser_read', { links: true }]] }, OK)
+  await s.say('找视频')
+  await s.idle()
+  assert.equal(result(), `最快攒宝石的办法\n${at('/watch?v=1')}\n第二个视频教程\n${at('/watch?v=2')}`)
+})

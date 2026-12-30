@@ -1,0 +1,1350 @@
+{
+ "seq": 1,
+ "now": 1798278780000,
+ "version": "0.1.0",
+ "demo": true,
+ "run": {
+  "state": "idle"
+ },
+ "items": [
+  {
+   "id": "i1",
+   "at": 1798268020000,
+   "kind": "agent",
+   "text": "早。今天有三件事，上午两件会撞上。",
+   "event": {
+    "label": "每天早上 8 点"
+   }
+  },
+  {
+   "id": "i2",
+   "at": 1798268060000,
+   "kind": "user",
+   "text": "给我点个食物"
+  },
+  {
+   "id": "i3",
+   "at": 1798268100000,
+   "kind": "agent",
+   "text": "可以。我先帮你看附近现在能送的，选好我把清单和总价列出来，你在 Grab 里付款。"
+  },
+  {
+   "id": "i4",
+   "at": 1798268140000,
+   "kind": "card",
+   "card": {
+    "type": "progress",
+    "done": true,
+    "steps": [
+     {
+      "id": "s1",
+      "label": "找附近还开着的店",
+      "state": "done"
+     },
+     {
+      "id": "s2",
+      "label": "比价格和送达时间",
+      "state": "done"
+     }
+    ]
+   }
+  },
+  {
+   "id": "i5",
+   "at": 1798268180000,
+   "kind": "agent",
+   "text": "附近这几家现在能送：\n\n- **海边便利店**：约 20 分钟送到，评分 4.9，24 小时营业，最快\n- **鲜市超市**：约 30 分钟，评分 4.9，东西比较全\n- **大仓量贩**：约 45 分钟，评分 4.8，现在有点忙，可能会慢一点\n\n这几家现在都有 **满 ¥100 五折** 之类的优惠，配送费从 ¥0 起。"
+  },
+  {
+   "id": "i6",
+   "at": 1798268220000,
+   "kind": "card",
+   "card": {
+    "type": "choices",
+    "title": "选一家店",
+    "options": [
+     {
+      "id": "a",
+      "title": "海边便利店",
+      "meta": [
+       "约 20 分钟",
+       "4.9 分",
+       "免配送费"
+      ],
+      "tag": "最快"
+     },
+     {
+      "id": "b",
+      "title": "鲜市超市",
+      "meta": [
+       "约 30 分钟",
+       "4.9 分",
+       "配送 ¥15"
+      ],
+      "tag": "种类最全"
+     },
+     {
+      "id": "c",
+      "title": "大仓量贩",
+      "meta": [
+       "约 45 分钟",
+       "4.8 分",
+       "现在有点忙"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "i7",
+   "at": 1798268260000,
+   "kind": "card",
+   "card": {
+    "type": "basket",
+    "title": "海边便利店",
+    "currency": "¥",
+    "fee": 15,
+    "confirm": "就买这些",
+    "status": "editing",
+    "items": [
+     {
+      "id": "b1",
+      "name": "无糖冰咖啡",
+      "price": 35,
+      "qty": 2
+     },
+     {
+      "id": "b2",
+      "name": "气泡水",
+      "price": 22,
+      "qty": 3
+     },
+     {
+      "id": "b3",
+      "name": "海苔薯片",
+      "price": 45,
+      "qty": 1,
+      "note": "大包"
+     },
+     {
+      "id": "b4",
+      "name": "芒果干",
+      "price": 89,
+      "qty": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "i8",
+   "at": 1798268300000,
+   "kind": "card",
+   "card": {
+    "type": "handoff",
+    "connectorId": "grab",
+    "title": "去 Grab 下单 · 海边便利店",
+    "note": "付款在 Grab 里完成，我看不到你的卡。",
+    "button": "打开 Grab",
+    "url": "grab://",
+    "fallbackUrl": "https://www.grab.com/"
+   }
+  },
+  {
+   "id": "i9",
+   "at": 1798268340000,
+   "kind": "user",
+   "text": "看看我明天有什么安排"
+  },
+  {
+   "id": "i10",
+   "at": 1798268380000,
+   "kind": "agent",
+   "text": "先连上 Google 日历，我接着看明天的安排。"
+  },
+  {
+   "id": "i11",
+   "at": 1798268420000,
+   "kind": "card",
+   "card": {
+    "type": "connect",
+    "connectorId": "googlecalendar",
+    "status": "on",
+    "then": "看你明天的安排"
+   }
+  },
+  {
+   "id": "i12",
+   "at": 1798268460000,
+   "kind": "agent",
+   "text": "明天三件事，**上午两件会撞上**：会开到 10:45，牙医 11:00 开始，路上要 25 分钟。"
+  },
+  {
+   "id": "i13",
+   "at": 1798268500000,
+   "kind": "card",
+   "card": {
+    "type": "agenda",
+    "title": "明天，12 月 27 日",
+    "items": [
+     {
+      "id": "e1",
+      "start": 1798340400000,
+      "end": 1798343100000,
+      "title": "和设计师过方案",
+      "note": "线上"
+     },
+     {
+      "id": "e2",
+      "start": 1798344000000,
+      "end": 1798346400000,
+      "title": "牙医",
+      "note": "路上 25 分钟，会迟到 10 分钟",
+      "clash": true
+     },
+     {
+      "id": "e3",
+      "start": 1798372800000,
+      "end": 1798380000000,
+      "title": "和朋友吃饭",
+      "note": "海边，走过去 12 分钟"
+     }
+    ]
+   }
+  },
+  {
+   "id": "i14",
+   "at": 1798268540000,
+   "kind": "user",
+   "text": "把牙医改到下午 3 点半"
+  },
+  {
+   "id": "i15",
+   "at": 1798268580000,
+   "kind": "card",
+   "card": {
+    "type": "approval",
+    "connectorId": "googlecalendar",
+    "title": "修改日程",
+    "rows": [
+     {
+      "label": "日程",
+      "value": "牙医"
+     },
+     {
+      "label": "时间",
+      "value": "明天 15:30",
+      "was": "11:00"
+     }
+    ],
+    "confirm": "改到 15:30",
+    "deny": "不改",
+    "done": "已改到明天 15:30",
+    "always": "以后改日程不用问我",
+    "status": "done"
+   }
+  },
+  {
+   "id": "i16",
+   "at": 1798268620000,
+   "kind": "card",
+   "card": {
+    "type": "call",
+    "name": "微笑牙科",
+    "number": "202 555 0118",
+    "purpose": "把明天 11:00 的预约改到 15:30",
+    "shares": [
+     {
+      "id": "h1",
+      "label": "称呼",
+      "value": "你在诊所登记的名字",
+      "on": true
+     },
+     {
+      "id": "h2",
+      "label": "你的电话",
+      "value": "尾号 88，用于核对",
+      "on": true
+     }
+    ],
+    "status": "ended",
+    "startedAt": 1798268580000,
+    "endedAt": 1798268622000,
+    "lines": [
+     {
+      "who": "them",
+      "text": "你好，微笑牙科。"
+     },
+     {
+      "who": "ai",
+      "text": "你好，我是 AI 助理，代客人打来，通话会转成文字。想把明天 11 点的预约改到下午 3 点半。"
+     },
+     {
+      "who": "them",
+      "text": "稍等，我看一下……3 点半可以。"
+     },
+     {
+      "who": "ai",
+      "text": "太好了，那就 3 点半，谢谢。"
+     }
+    ],
+    "result": "改好了，明天 15:30",
+    "simulated": true
+   }
+  },
+  {
+   "id": "w1",
+   "at": 1798268620000,
+   "kind": "user",
+   "text": "看看 Telegram 上谁找我，再查下去清迈的火车"
+  },
+  {
+   "id": "w2",
+   "at": 1798268620000,
+   "kind": "card",
+   "card": {
+    "type": "browser",
+    "title": "看 Telegram 消息",
+    "site": "web.telegram.org",
+    "url": "https://web.telegram.org/",
+    "status": "blocked",
+    "block": {
+     "kind": "code",
+     "title": "填一下验证码",
+     "hint": "验证码已发到你的 Telegram"
+    }
+   }
+  },
+  {
+   "id": "w3",
+   "at": 1798268620000,
+   "kind": "card",
+   "card": {
+    "type": "browser",
+    "title": "登录订票网站",
+    "site": "dticket.railway.co.th",
+    "url": "https://www.dticket.railway.co.th/",
+    "status": "blocked",
+    "block": {
+     "kind": "login",
+     "title": "登录一下"
+    }
+   }
+  },
+  {
+   "id": "w4",
+   "at": 1798268620000,
+   "kind": "card",
+   "card": {
+    "type": "browser",
+    "title": "查去清迈的火车",
+    "site": "dticket.railway.co.th",
+    "url": "https://www.dticket.railway.co.th/",
+    "status": "working",
+    "step": "点「搜索」"
+   }
+  },
+  {
+   "id": "w5",
+   "at": 1798268620000,
+   "kind": "card",
+   "card": {
+    "type": "browser",
+    "title": "查快递",
+    "site": "track.thailandpost.co.th",
+    "url": "https://track.thailandpost.co.th/",
+    "status": "done"
+   }
+  },
+  {
+   "id": "i17",
+   "at": 1798268660000,
+   "kind": "card",
+   "card": {
+    "type": "reminder",
+    "reminderId": "r1"
+   }
+  },
+  {
+   "id": "i18",
+   "at": 1798268700000,
+   "kind": "agent",
+   "text": "房东来信：空调师傅**周四上午 9 点到 11 点**过来，问你在不在家。",
+   "event": {
+    "connectorId": "gmail",
+    "label": "新邮件"
+   }
+  },
+  {
+   "id": "i19",
+   "at": 1798268740000,
+   "kind": "user",
+   "text": "回房东说周四在家"
+  },
+  {
+   "id": "i20",
+   "at": 1798268780000,
+   "kind": "agent",
+   "text": "写好了，要改的话直接在卡片里改。"
+  },
+  {
+   "id": "i21",
+   "at": 1798268820000,
+   "kind": "card",
+   "card": {
+    "type": "approval",
+    "connectorId": "gmail",
+    "title": "发送邮件",
+    "rows": [
+     {
+      "label": "发给",
+      "value": "房东"
+     },
+     {
+      "label": "主题",
+      "value": "回复：周四修空调"
+     }
+    ],
+    "body": "你好，\n\n周四上午 9 点到 11 点我在家，师傅到了直接按门铃就好。\n\n谢谢",
+    "editable": true,
+    "confirm": "发送",
+    "deny": "不发",
+    "done": "已发送",
+    "always": "以后给房东的回信直接发",
+    "status": "waiting"
+   }
+  },
+  {
+   "id": "i22",
+   "at": 1798268860000,
+   "kind": "user",
+   "text": "顺便查一下今晚天气"
+  },
+  {
+   "id": "i23",
+   "at": 1798268900000,
+   "kind": "agent",
+   "text": "今晚 **26 度，多云，不下雨**，风有点大。出门带件薄外套就够。"
+  },
+  {
+   "id": "i24",
+   "at": 1798268940000,
+   "kind": "card",
+   "card": {
+    "type": "sources",
+    "items": [
+     {
+      "title": "厦门天气预报",
+      "url": "https://example.com/a",
+      "site": "weather.com.cn"
+     },
+     {
+      "title": "逐小时预报",
+      "url": "https://example.com/b",
+      "site": "windy.com"
+     }
+    ]
+   }
+  },
+  {
+   "id": "i25",
+   "at": 1798268980000,
+   "kind": "user",
+   "text": "帮我看看附近的店"
+  },
+  {
+   "id": "i26",
+   "at": 1798269020000,
+   "kind": "agent",
+   "text": "打车和 GrabFood 点餐暂时不在这个连接里，那些还得你在 Grab App 里操作。"
+  },
+  {
+   "id": "i27",
+   "at": 1798269060000,
+   "kind": "card",
+   "card": {
+    "type": "connect",
+    "connectorId": "notion",
+    "status": "idle",
+    "then": "把清单记到 Notion"
+   }
+  },
+  {
+   "id": "i28",
+   "at": 1798269100000,
+   "kind": "agent",
+   "text": "先连上 Notion，我接着记。"
+  },
+  {
+   "id": "i29",
+   "at": 1798269140000,
+   "kind": "agent",
+   "text": "想买点什么？告诉我清单，我直接帮你找好、算好总价，你确认了我再下单。",
+   "replies": [
+    "帮我看看饮料零食",
+    "帮我看看附近餐厅订位",
+    "我告诉你想买什么"
+   ]
+  }
+ ],
+ "hasMore": false,
+ "connectors": [
+  {
+   "id": "googlecalendar",
+   "name": "Google 日历",
+   "category": "日程和邮件",
+   "blurb": "查日程、加日程、改时间",
+   "icon": "brand:googlecalendar",
+   "can": [
+    "看你哪天有空",
+    "新建和修改日程",
+    "日程有变动时告诉你"
+   ],
+   "scopes": [
+    {
+     "id": "read",
+     "label": "查看日程",
+     "kind": "read",
+     "required": true
+    },
+    {
+     "id": "write",
+     "label": "新建和修改日程",
+     "kind": "write"
+    }
+   ],
+   "route": "direct",
+   "auth": "oauth",
+   "event": "日程变动",
+   "status": "on",
+   "granted": [
+    "read",
+    "write"
+   ],
+   "ask": "some",
+   "events": true,
+   "since": 1798002000000,
+   "account": "演示账号"
+  },
+  {
+   "id": "gmail",
+   "name": "Gmail",
+   "category": "日程和邮件",
+   "blurb": "看邮件、写回信",
+   "icon": "brand:gmail",
+   "can": [
+    "找邮件、总结长邮件",
+    "写好回信，你点头后发出",
+    "重要邮件到了告诉你"
+   ],
+   "cannot": "验证码和重置密码的邮件会被挡住，它看不到。",
+   "scopes": [
+    {
+     "id": "read",
+     "label": "阅读邮件",
+     "kind": "read",
+     "required": true
+    },
+    {
+     "id": "write",
+     "label": "发送邮件",
+     "kind": "write"
+    }
+   ],
+   "route": "direct",
+   "auth": "oauth",
+   "event": "新邮件",
+   "status": "on",
+   "granted": [
+    "read",
+    "write"
+   ],
+   "ask": "some",
+   "events": true,
+   "since": 1798002000000,
+   "account": "演示账号"
+  },
+  {
+   "id": "mailbox",
+   "name": "其他邮箱",
+   "category": "日程和邮件",
+   "blurb": "QQ、163、iCloud 或公司邮箱",
+   "icon": "symbol:mail",
+   "can": [
+    "找邮件、总结长邮件",
+    "写好回信，你点头后发出",
+    "重要邮件到了告诉你"
+   ],
+   "cannot": "验证码和重置密码的邮件会被挡住，它看不到。",
+   "scopes": [
+    {
+     "id": "read",
+     "label": "阅读邮件",
+     "kind": "read",
+     "required": true
+    },
+    {
+     "id": "write",
+     "label": "发送邮件",
+     "kind": "write"
+    }
+   ],
+   "route": "direct",
+   "auth": "fields",
+   "event": "新邮件",
+   "status": "off",
+   "granted": [],
+   "ask": "some",
+   "events": false
+  },
+  {
+   "id": "telegram",
+   "name": "Telegram",
+   "category": "聊天和推送",
+   "blurb": "在 Telegram 里也能找它，提醒也发到那里",
+   "icon": "brand:telegram",
+   "can": [
+    "从 Telegram 给它发消息",
+    "把提醒和重要消息发到 Telegram"
+   ],
+   "cannot": "它看不到你和别人的聊天。",
+   "scopes": [
+    {
+     "id": "write",
+     "label": "用机器人和你对话",
+     "kind": "write",
+     "required": true
+    }
+   ],
+   "route": "direct",
+   "auth": "fields",
+   "status": "off",
+   "granted": [],
+   "ask": "some",
+   "events": false
+  },
+  {
+   "id": "phone",
+   "name": "打电话",
+   "category": "聊天和推送",
+   "blurb": "替你打给商家订位、改时间",
+   "icon": "symbol:phone",
+   "can": [
+    "打给商家的公开电话",
+    "边打边给你看文字",
+    "打完告诉你结果"
+   ],
+   "cannot": "每一通都要你点头；不打紧急电话。要有公网 https 地址才能用。",
+   "scopes": [
+    {
+     "id": "write",
+     "label": "用你的 Twilio 号码拨打",
+     "kind": "write",
+     "required": true
+    }
+   ],
+   "route": "direct",
+   "auth": "fields",
+   "status": "off",
+   "granted": [],
+   "ask": "some",
+   "events": false
+  },
+  {
+   "id": "homeassistant",
+   "name": "Home Assistant",
+   "category": "生活",
+   "blurb": "开关灯、空调和其他设备",
+   "icon": "brand:homeassistant",
+   "can": [
+    "看家里设备的状态",
+    "开关灯、调空调、执行场景"
+   ],
+   "scopes": [
+    {
+     "id": "read",
+     "label": "查看设备状态",
+     "kind": "read",
+     "required": true
+    },
+    {
+     "id": "write",
+     "label": "控制设备",
+     "kind": "write"
+    }
+   ],
+   "route": "direct",
+   "auth": "fields",
+   "status": "off",
+   "granted": [],
+   "ask": "some",
+   "events": false
+  },
+  {
+   "id": "spotify",
+   "name": "Spotify",
+   "category": "生活",
+   "blurb": "放歌、切歌、建歌单",
+   "icon": "brand:spotify",
+   "can": [
+    "找歌、播放和切歌",
+    "按你的描述建歌单"
+   ],
+   "cannot": "控制播放要有 Premium，而且至少有一台设备开着 Spotify。",
+   "scopes": [
+    {
+     "id": "read",
+     "label": "查看播放状态和歌单",
+     "kind": "read",
+     "required": true
+    },
+    {
+     "id": "write",
+     "label": "控制播放、建歌单",
+     "kind": "write"
+    }
+   ],
+   "route": "direct",
+   "auth": "oauth",
+   "status": "off",
+   "granted": [],
+   "ask": "some",
+   "events": false
+  },
+  {
+   "id": "notion",
+   "name": "Notion",
+   "category": "工作",
+   "blurb": "查页面、记笔记",
+   "icon": "brand:notion",
+   "can": [
+    "搜索你的页面",
+    "新建和更新页面"
+   ],
+   "scopes": [
+    {
+     "id": "read",
+     "label": "查看你选中的页面",
+     "kind": "read",
+     "required": true
+    },
+    {
+     "id": "write",
+     "label": "新建和修改页面",
+     "kind": "write"
+    }
+   ],
+   "route": "mcp",
+   "auth": "oauth",
+   "status": "off",
+   "granted": [],
+   "ask": "some",
+   "events": false
+  },
+  {
+   "id": "todoist",
+   "name": "Todoist",
+   "category": "工作",
+   "blurb": "管理待办清单",
+   "icon": "brand:todoist",
+   "can": [
+    "查看和添加待办",
+    "把聊天里说的事记下来"
+   ],
+   "scopes": [
+    {
+     "id": "read",
+     "label": "查看待办",
+     "kind": "read",
+     "required": true
+    },
+    {
+     "id": "write",
+     "label": "新建和完成待办",
+     "kind": "write"
+    }
+   ],
+   "route": "mcp",
+   "auth": "oauth",
+   "status": "expired",
+   "granted": [],
+   "ask": "some",
+   "events": false
+  },
+  {
+   "id": "googledrive",
+   "name": "Google 云端硬盘",
+   "category": "工作",
+   "blurb": "找文件、读文档",
+   "icon": "brand:googledrive",
+   "can": [
+    "按内容找文件",
+    "读文档和表格，给你总结"
+   ],
+   "cannot": "只能看，不会改动或删除你的文件。",
+   "scopes": [
+    {
+     "id": "read",
+     "label": "查看文件",
+     "kind": "read",
+     "required": true
+    }
+   ],
+   "route": "direct",
+   "auth": "oauth",
+   "status": "off",
+   "granted": [],
+   "ask": "some",
+   "events": false
+  },
+  {
+   "id": "github",
+   "name": "GitHub",
+   "category": "工作",
+   "blurb": "看仓库、问题和合并请求",
+   "icon": "brand:github",
+   "can": [
+    "查代码、问题和合并请求",
+    "新建和回复问题"
+   ],
+   "scopes": [
+    {
+     "id": "read",
+     "label": "查看仓库",
+     "kind": "read",
+     "required": true
+    },
+    {
+     "id": "write",
+     "label": "回复和新建问题",
+     "kind": "write"
+    }
+   ],
+   "route": "mcp",
+   "auth": "fields",
+   "setup": {
+    "steps": [
+     "在 GitHub 新建一个 Fine-grained 访问令牌，只勾你想让它看的仓库",
+     "把令牌填到下面"
+    ],
+    "link": {
+     "label": "新建访问令牌",
+     "url": "https://github.com/settings/personal-access-tokens/new"
+    },
+    "fields": [
+     {
+      "id": "token",
+      "label": "访问令牌",
+      "secret": true,
+      "placeholder": "github_pat_…"
+     }
+    ]
+   },
+   "status": "off",
+   "granted": [],
+   "ask": "some",
+   "events": false
+  },
+  {
+   "id": "linear",
+   "name": "Linear",
+   "category": "工作",
+   "blurb": "查任务、建任务",
+   "icon": "brand:linear",
+   "can": [
+    "查看和新建任务",
+    "更新任务状态"
+   ],
+   "scopes": [
+    {
+     "id": "read",
+     "label": "查看任务",
+     "kind": "read",
+     "required": true
+    },
+    {
+     "id": "write",
+     "label": "新建和修改任务",
+     "kind": "write"
+    }
+   ],
+   "route": "mcp",
+   "auth": "oauth",
+   "status": "off",
+   "granted": [],
+   "ask": "some",
+   "events": false
+  },
+  {
+   "id": "canva",
+   "name": "Canva",
+   "category": "工作",
+   "blurb": "找设计、做新设计",
+   "icon": "brand:canva",
+   "can": [
+    "搜索你的设计",
+    "按描述生成新设计",
+    "导出文件"
+   ],
+   "scopes": [
+    {
+     "id": "read",
+     "label": "查看你的设计",
+     "kind": "read",
+     "required": true
+    },
+    {
+     "id": "write",
+     "label": "新建和修改设计",
+     "kind": "write"
+    }
+   ],
+   "route": "mcp",
+   "auth": "oauth",
+   "status": "off",
+   "granted": [],
+   "ask": "some",
+   "events": false
+  },
+  {
+   "id": "airtable",
+   "name": "Airtable",
+   "category": "工作",
+   "blurb": "查表格、改记录",
+   "icon": "brand:airtable",
+   "can": [
+    "查表格里的内容",
+    "新增和修改记录"
+   ],
+   "scopes": [
+    {
+     "id": "read",
+     "label": "查看表格",
+     "kind": "read",
+     "required": true
+    },
+    {
+     "id": "write",
+     "label": "新增和修改记录",
+     "kind": "write"
+    }
+   ],
+   "route": "mcp",
+   "auth": "oauth",
+   "status": "off",
+   "granted": [],
+   "ask": "some",
+   "events": false
+  },
+  {
+   "id": "grab",
+   "name": "Grab",
+   "category": "直接打开的 App",
+   "blurb": "外卖、买东西、打车",
+   "icon": "brand:grab",
+   "can": [
+    "帮你比较和列清单",
+    "打开 Grab 交给你下单"
+   ],
+   "cannot": "没找到 Grab 给个人用的接口，所以下单和付款由你在 Grab 里完成。",
+   "scopes": [
+    {
+     "id": "open",
+     "label": "打开你设备上的 Grab",
+     "kind": "read",
+     "required": true
+    }
+   ],
+   "route": "handoff",
+   "auth": "none",
+   "status": "on",
+   "granted": [
+    "open"
+   ],
+   "ask": "some",
+   "events": false
+  },
+  {
+   "id": "googlemaps",
+   "name": "Google 地图",
+   "category": "直接打开的 App",
+   "blurb": "找地方、看路线",
+   "icon": "brand:googlemaps",
+   "can": [
+    "找附近的店",
+    "打开路线导航"
+   ],
+   "cannot": "导航在 Google 地图里进行。",
+   "scopes": [
+    {
+     "id": "open",
+     "label": "打开你设备上的 Google 地图",
+     "kind": "read",
+     "required": true
+    }
+   ],
+   "route": "handoff",
+   "auth": "none",
+   "status": "on",
+   "granted": [
+    "open"
+   ],
+   "ask": "some",
+   "events": false
+  },
+  {
+   "id": "uber",
+   "name": "Uber",
+   "category": "直接打开的 App",
+   "blurb": "打车",
+   "icon": "brand:uber",
+   "can": [
+    "填好目的地再打开 Uber"
+   ],
+   "cannot": "叫车和付款由你在 Uber 里完成。",
+   "scopes": [
+    {
+     "id": "open",
+     "label": "打开你设备上的 Uber",
+     "kind": "read",
+     "required": true
+    }
+   ],
+   "route": "handoff",
+   "auth": "none",
+   "status": "on",
+   "granted": [
+    "open"
+   ],
+   "ask": "some",
+   "events": false
+  },
+  {
+   "id": "line",
+   "name": "LINE",
+   "category": "直接打开的 App",
+   "blurb": "发消息",
+   "icon": "brand:line",
+   "can": [
+    "写好内容，选好人就能发"
+   ],
+   "cannot": "它看不到你的聊天，发送由你点。",
+   "scopes": [
+    {
+     "id": "open",
+     "label": "打开你设备上的 LINE",
+     "kind": "read",
+     "required": true
+    }
+   ],
+   "route": "handoff",
+   "auth": "none",
+   "status": "on",
+   "granted": [
+    "open"
+   ],
+   "ask": "some",
+   "events": false
+  },
+  {
+   "id": "whatsapp",
+   "name": "WhatsApp",
+   "category": "直接打开的 App",
+   "blurb": "发消息",
+   "icon": "brand:whatsapp",
+   "can": [
+    "写好内容，打开对话就能发"
+   ],
+   "cannot": "它看不到你的聊天，发送由你点。",
+   "scopes": [
+    {
+     "id": "open",
+     "label": "打开你设备上的 WhatsApp",
+     "kind": "read",
+     "required": true
+    }
+   ],
+   "route": "handoff",
+   "auth": "none",
+   "status": "on",
+   "granted": [
+    "open"
+   ],
+   "ask": "some",
+   "events": false
+  },
+  {
+   "id": "youtube",
+   "name": "YouTube",
+   "category": "直接打开的 App",
+   "blurb": "找视频",
+   "icon": "brand:youtube",
+   "can": [
+    "按描述找视频并打开"
+   ],
+   "cannot": "播放在 YouTube 里进行。",
+   "scopes": [
+    {
+     "id": "open",
+     "label": "打开你设备上的 YouTube",
+     "kind": "read",
+     "required": true
+    }
+   ],
+   "route": "handoff",
+   "auth": "none",
+   "status": "on",
+   "granted": [
+    "open"
+   ],
+   "ask": "some",
+   "events": false
+  },
+  {
+   "id": "shopee",
+   "name": "Shopee",
+   "category": "直接打开的 App",
+   "blurb": "网购",
+   "icon": "brand:shopee",
+   "can": [
+    "帮你想好搜什么再打开"
+   ],
+   "cannot": "下单和付款由你在 Shopee 里完成。",
+   "scopes": [
+    {
+     "id": "open",
+     "label": "打开你设备上的 Shopee",
+     "kind": "read",
+     "required": true
+    }
+   ],
+   "route": "handoff",
+   "auth": "none",
+   "status": "on",
+   "granted": [
+    "open"
+   ],
+   "ask": "some",
+   "events": false
+  },
+  {
+   "id": "agoda",
+   "name": "Agoda",
+   "category": "直接打开的 App",
+   "blurb": "订酒店",
+   "icon": "brand:agoda",
+   "can": [
+    "帮你比较和列条件",
+    "打开 Agoda 交给你预订"
+   ],
+   "cannot": "预订和付款由你在 Agoda 里完成。",
+   "scopes": [
+    {
+     "id": "open",
+     "label": "打开你设备上的 Agoda",
+     "kind": "read",
+     "required": true
+    }
+   ],
+   "route": "handoff",
+   "auth": "none",
+   "status": "on",
+   "granted": [
+    "open"
+   ],
+   "ask": "some",
+   "events": false
+  },
+  {
+   "id": "airbnb",
+   "name": "Airbnb",
+   "category": "直接打开的 App",
+   "blurb": "订民宿",
+   "icon": "brand:airbnb",
+   "can": [
+    "按地点打开搜索结果"
+   ],
+   "cannot": "预订和付款由你在 Airbnb 里完成。",
+   "scopes": [
+    {
+     "id": "open",
+     "label": "打开你设备上的 Airbnb",
+     "kind": "read",
+     "required": true
+    }
+   ],
+   "route": "handoff",
+   "auth": "none",
+   "status": "on",
+   "granted": [
+    "open"
+   ],
+   "ask": "some",
+   "events": false
+  }
+ ],
+ "reminders": [
+  {
+   "id": "r1",
+   "text": "该出门去看牙医了",
+   "kind": "time",
+   "at": 1798358100000
+  },
+  {
+   "id": "r2",
+   "text": "发我当天日程",
+   "kind": "task",
+   "at": 1798333200000,
+   "repeat": "daily"
+  },
+  {
+   "id": "r3",
+   "text": "提醒你催一下房东",
+   "kind": "watch",
+   "at": 1798423200000,
+   "when": "房东 2 天没回邮件",
+   "connectorId": "gmail"
+  },
+  {
+   "id": "r4",
+   "text": "交房租",
+   "kind": "time",
+   "at": 1798772400000,
+   "repeat": "monthly",
+   "paused": true
+  }
+ ],
+ "activities": [
+  {
+   "id": "a1",
+   "at": 1798278480000,
+   "kind": "read",
+   "title": "查了今晚的天气"
+  },
+  {
+   "id": "a2",
+   "at": 1798277580000,
+   "kind": "call",
+   "title": "打给微笑牙科",
+   "detail": "改好了，明天 15:30",
+   "connectorId": "phone",
+   "itemId": "i17"
+  },
+  {
+   "id": "a3",
+   "at": 1798277340000,
+   "kind": "write",
+   "title": "牙医改到明天 15:30",
+   "detail": "原来是 11:00",
+   "connectorId": "googlecalendar",
+   "itemId": "i16"
+  },
+  {
+   "id": "a4",
+   "at": 1798276980000,
+   "kind": "read",
+   "title": "查看明天的日程",
+   "connectorId": "googlecalendar"
+  },
+  {
+   "id": "a5",
+   "at": 1798207200000,
+   "kind": "perm",
+   "title": "连接了 Google 日历",
+   "connectorId": "googlecalendar"
+  },
+  {
+   "id": "a6",
+   "at": 1798164000000,
+   "kind": "remind",
+   "title": "提醒了你：给妈妈打电话"
+  }
+ ],
+ "memories": [
+  {
+   "id": "m1",
+   "text": "咖啡喝无糖的",
+   "from": "你在 12 月 20 日说的",
+   "at": 1797732000000
+  },
+  {
+   "id": "m2",
+   "text": "去哪都习惯提前 10 分钟到",
+   "from": "你在 12 月 22 日说的",
+   "at": 1797904800000
+  },
+  {
+   "id": "m3",
+   "text": "不吃香菜",
+   "from": "你在 12 月 24 日说的",
+   "at": 1798077600000
+  }
+ ],
+ "grants": [
+  {
+   "key": "calendar.write",
+   "label": "改日程不用问我",
+   "connectorId": "googlecalendar"
+  }
+ ],
+ "persona": {
+  "name": "小满",
+  "tone": "",
+  "callMe": ""
+ },
+ "prefs": {
+  "proactive": "important",
+  "quiet": true,
+  "quietFrom": "23:00",
+  "quietTo": "08:00",
+  "timezone": "Asia/Shanghai",
+  "bark": ""
+ },
+ "ai": {
+  "configured": false,
+  "preset": "demo",
+  "name": "演示",
+  "model": "demo",
+  "baseUrl": "",
+  "keyHint": "",
+  "effort": "low",
+  "presets": [
+   {
+    "id": "deepseek",
+    "name": "DeepSeek",
+    "api": "openai",
+    "baseUrl": "https://api.deepseek.com",
+    "models": [
+     "deepseek-flash",
+     "deepseek-v4-pro"
+    ],
+    "needsKey": true,
+    "keyUrl": "https://platform.deepseek.com/api_keys"
+   },
+   {
+    "id": "openai",
+    "name": "OpenAI",
+    "api": "openai",
+    "baseUrl": "https://api.openai.com/v1",
+    "models": [],
+    "needsKey": true,
+    "keyUrl": "https://platform.openai.com/api-keys"
+   },
+   {
+    "id": "custom",
+    "name": "其他（OpenAI 兼容）",
+    "api": "openai",
+    "baseUrl": "",
+    "models": [],
+    "needsKey": false
+   }
+  ]
+ },
+ "browser": {
+  "ready": true,
+  "open": true,
+  "url": "https://www.dticket.railway.co.th/",
+  "title": "订票",
+  "control": "agent",
+  "itemId": "w4"
+ }
+}

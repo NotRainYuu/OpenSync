@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><title>测试网页</title>
+<style>body{font:15px sans-serif;margin:16px;width:420px}div[contenteditable]{border:1px solid #888;min-height:44px;padding:6px}#far{margin-top:2600px}</style>
+<ul id="bar" style="height:28px;margin:0;padding:0;list-style:none"><li><button id="acct" aria-haspopup="true" aria-expanded="false">个人账号</button><div id="more" hidden style="position:absolute;top:60px;left:250px;background:#fff;border:1px solid"><a href="#s">账号安全</a> <a href="#o">退出登录</a></div></li></ul>
+<div id="form"><p>手机号填错了，再填一次</p><input aria-label="手机号"> <button>下一步</button> <select aria-label="出发地"><option>清迈<option>曼谷</select></div>
+<label><input type="checkbox" id="keep"> 记住我</label> <span id="times">没点过</span> <input aria-label="表情">
+<div id="jump" contenteditable role="combobox" aria-multiline="true" aria-label="快速切换" aria-controls="hits" aria-expanded="false" style="min-height:20px"></div><input id="jump2" role="combobox" aria-label="去哪里" aria-controls="hits"><div id="hits" role="listbox" aria-label="结果"></div>
+<h1>订一张票</h1>
+<label>姓名 <input id="name"></label> <label>密码 <input type="password" id="pass" value="hunter2"></label>
+<p>备注</p><div contenteditable role="textbox" aria-multiline="true" aria-label="备注" id="note"></div>
+<p><button id="go">查票</button> <button id="menu" aria-haspopup="menu"><svg width="16" height="16"><circle cx="8" cy="8" r="6"/></svg></button> <a href="#x">看退票规则</a></p>
+<p id="said">还没查</p>
+<ul id="list"></ul>
+<button id="far">最下面的按钮</button>
+<script>
+const $ = (i) => document.getElementById(i)
+$('list').innerHTML = Array.from({ length: +(location.hash.slice(1) || 30) }, (_, i) => `<li><a href="#a${i}">车次 ${i + 1}</a> <span>早上 ${i % 12} 点</span> <button>选</button></li>`).join('')
+let note = ''
+$('note').oninput = () => (note = $('note').innerText)
+$('go').onclick = () => ($('said').textContent = `查了：${$('name').value}，备注：${note}`)
+// 只认真的按下去，不认程序直接叫它
+$('menu').onpointerdown = () => ($('said').textContent = '菜单打开了')
+$('acct').onclick = () => $('acct').setAttribute('aria-expanded', !($('more').hidden = !$('more').hidden))
+// 整个表单都能点，里面的字还是要一样一样看得到
+$('form').onclick = () => {}
+let times = 0
+$('keep').onchange = () => ($('times').textContent = `点了 ${++times} 次`)
+// 一出结果，光标就算在第一条上了
+for (const [box, words] of [[$('jump'), () => $('jump').innerText.trim()], [$('jump2'), () => $('jump2').value]]) {
+  box.oninput = () => {
+    $('hits').innerHTML = words() ? '<div role="option" id="hit" aria-selected="true">第一条结果</div>' : ''
+    words() ? box.setAttribute('aria-activedescendant', 'hit') : box.removeAttribute('aria-activedescendant')
+  }
+  box.onkeydown = (e) => {
+    if (e.key !== 'Enter' || e.shiftKey) return
+    e.preventDefault()
+    $('said').textContent = `${box.id} 去了：${words()}`
+  }
+}
+$('far').onclick = () => ($('said').textContent = '点到最下面了')
+</script>
