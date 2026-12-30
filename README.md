@@ -46,7 +46,7 @@ Muse does things OpenSync doesn't: a hosted computer with nothing to set up, app
 | `server/` | The agent: Node 24, TypeScript run directly, SQLite. Tools, connectors, browser, safety rules, voice |
 | `windows/` | The Windows app, in Rust |
 | `synexui/` | SynexUI, the liquid glass interface library the app is drawn with |
-| `ios/` | The iPhone app, in Swift. Works in progress, Chinese only for now |
+| `ios/` | The iPhone app, in Swift. Unfinished, and Chinese only for now |
 | `shared/` | The protocol between them, colors, icons, sample data |
 
 You need Node 24, Rust 1.92 or newer and the Windows SDK.
