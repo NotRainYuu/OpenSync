@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OpenSync：开源的个人 AI 助理</title>
+<meta name="description" content="开源的个人 AI 助理，跑在你自己的 Windows 电脑上，用你自己选的 AI。连你的邮箱和日历，有自己的浏览器，发送、付款、删除前先问你。">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#050505">
+<link rel="canonical" href="https://notrainyuu.github.io/OpenSync/zh/">
+<link rel="alternate" hreflang="en" href="https://notrainyuu.github.io/OpenSync/">
+<link rel="alternate" hreflang="zh" href="https://notrainyuu.github.io/OpenSync/zh/">
+<link rel="alternate" hreflang="x-default" href="https://notrainyuu.github.io/OpenSync/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSync">
+<meta property="og:title" content="说一句，它去办。">
+<meta property="og:description" content="开源的个人 AI 助理。跑在你自己的电脑上，用你自己选的 AI。">
+<meta property="og:url" content="https://notrainyuu.github.io/OpenSync/zh/">
+<meta property="og:image" content="https://notrainyuu.github.io/OpenSync/assets/social-zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="preload" href="../assets/fonts/display-zh.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function(){var d=document.documentElement,s;try{s=localStorage}catch(e){}
+var l=s&&s.getItem('lang'),q='zh';
+if(s&&(l||(/^zh/i.test(navigator.language||'')?'zh':'en'))!=q&&!/bot|crawl|spider/i.test(navigator.userAgent)){location.replace('../'+location.search+location.hash);return}
+var t=s&&s.getItem('theme');d.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');d.classList.add('js')})()
+</script>
+<link rel="stylesheet" href="../assets/site.css?e057b7cd">
+<script src="../assets/site.js?e057b7cd" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="bar" id="top">
+  <nav class="glass" aria-label="主菜单">
+    <a class="home" href="#top" aria-label="OpenSync"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="40 32 1494 1169"><defs><linearGradient id="mk-t" gradientUnits="userSpaceOnUse" x1="320" y1="0" x2="1208" y2="0"><stop offset="0.000" stop-color="currentColor" stop-opacity="1.000"/><stop offset="0.045" stop-color="currentColor" stop-opacity="1.000"/><stop offset="0.090" stop-color="currentColor" stop-opacity="0.984"/><stop offset="0.180" stop-color="currentColor" stop-opacity="0.951"/><stop offset="0.270" stop-color="currentColor" stop-opacity="0.887"/><stop offset="0.360" stop-color="currentColor" stop-opacity="0.822"/><stop offset="0.450" stop-color="currentColor" stop-opacity="0.737"/><stop offset="0.541" stop-color="currentColor" stop-opacity="0.628"/><stop offset="0.631" stop-color="currentColor" stop-opacity="0.506"/><stop offset="0.721" stop-color="currentColor" stop-opacity="0.397"/><stop offset="0.811" stop-color="currentColor" stop-opacity="0.275"/><stop offset="0.901" stop-color="currentColor" stop-opacity="0.170"/><stop offset="1.000" stop-color="currentColor" stop-opacity="0.073"/></linearGradient><linearGradient id="mk-b" gradientUnits="userSpaceOnUse" x1="456" y1="0" x2="1240" y2="0"><stop offset="0.000" stop-color="currentColor" stop-opacity="0.000"/><stop offset="0.082" stop-color="currentColor" stop-opacity="0.028"/><stop offset="0.133" stop-color="currentColor" stop-opacity="0.069"/><stop offset="0.184" stop-color="currentColor" stop-opacity="0.126"/><stop offset="0.235" stop-color="currentColor" stop-opacity="0.206"/><stop offset="0.286" stop-color="currentColor" stop-opacity="0.304"/><stop offset="0.337" stop-color="currentColor" stop-opacity="0.405"/><stop offset="0.388" stop-color="currentColor" stop-opacity="0.498"/><stop offset="0.439" stop-color="currentColor" stop-opacity="0.595"/><stop offset="0.490" stop-color="currentColor" stop-opacity="0.672"/><stop offset="0.592" stop-color="currentColor" stop-opacity="0.789"/><stop offset="0.694" stop-color="currentColor" stop-opacity="0.883"/><stop offset="0.796" stop-color="currentColor" stop-opacity="0.943"/><stop offset="0.898" stop-color="currentColor" stop-opacity="0.984"/><stop offset="1.000" stop-color="currentColor" stop-opacity="1.000"/></linearGradient></defs><path fill="url(#mk-t)" d="M308 709C240 640 209 553 209 465C209 257 434 62 690 62L820 62C960 62 1085 78 1189 107C1150 210 1110 246 1044 297L655 297C474 297 302 450 302 610C302 645 304 680 308 709Z"/><path fill="currentColor" d="M1194 97L1501 405L892 405C1050 322 1160 210 1194 97Z"/><path fill="url(#mk-b)" d="M1286 516C1330 580 1358 655 1358 740C1358 964 1128 1171 870 1171L700 1171C610 1171 530 1165 408 1155C440 1070 520 975 596 923L860 924C1082 924 1286 722 1286 516Z"/><path fill="currentColor" d="M71 819L748 819C570 905 440 1030 403 1155Z"/></svg><span>OpenSync</span></a>
+    <span class="links">
+      <a href="#does">能做什么</a>
+      <a href="#asks">先问你</a>
+      <a href="#muse">和 Muse 比</a>
+      <a href="https://github.com/NotRainYuu/OpenSync">GitHub</a>
+    </span>
+    <a class="tool" href="../" hreflang="en" lang="en" data-lang="en">EN</a>
+    <button class="tool round" id="theme" type="button" aria-label="切换深色和浅色"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+    <a class="pill brick small" href="#get">下载</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <canvas class="scene back" aria-hidden="true"></canvas>
+  <div class="say">
+    <h1><span>说一句，</span><span>它去办。</span></h1>
+    <p class="lead">OpenSync 是开源的个人 AI 助理，跑在你自己的电脑上，AI 用哪家由你选。发送、付款、删除，默认都等你点头。</p>
+    <div class="acts">
+      <a class="pill brick" href="https://github.com/NotRainYuu/OpenSync/releases/latest/download/OpenSync-Setup.exe">下载 Windows 版</a>
+      <a class="pill grey" href="https://github.com/NotRainYuu/OpenSync/releases/latest/download/OpenSync-Portable.exe">便携版，不用装</a>
+    </div>
+    <p class="fine">免费。64 位 Windows 10（2004）或更新。 <button type="button" id="send" hidden data-done="链接复制好了">把这一页发到电脑上</button></p>
+  </div>
+  <figure class="window" data-clip="day">
+    <div class="clip" data-base="../assets/app/day-zh-"><picture><source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="../assets/app/day-zh-narrow-light.webp"><source media="(max-width: 640px)" srcset="../assets/app/day-zh-narrow-dark.webp"><source media="(prefers-color-scheme: light)" srcset="../assets/app/day-zh-wide-light.webp"><img src="../assets/app/day-zh-wide-dark.webp" alt="OpenSync 列出明天的三件事，指出两件撞在一起，再问要不要把牙医改到 15:30" fetchpriority="high" decoding="async"></picture><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="again" type="button" aria-label="再放一次"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 10a5.8 5.8 0 1 0 1.9-4.3L4 7.6"/><path d="M4 3.6v4h4"/></svg></button></div>
+  </figure>
+  <canvas class="scene front" aria-hidden="true"></canvas>
+</section>
+
+<section class="does wrap" id="does">
+  <h2>像发消息一样，跟它说</h2>
+  <div class="stage">
+    <ol class="lines">
+      <li data-step="browser">
+        <p class="bubble you">我在海港杂货买的台灯发货了吗？</p>
+        <h3>它有自己的浏览器</h3>
+        <p>自己开网页、填表、点击。要登录或要验证码，就停下来告诉你，弄好了自己接着做。随时能看，也随时能接管。</p>
+        <div class="inline"><div class="clip" data-base="../assets/app/browser-zh-"><picture><source media="(prefers-color-scheme: light)" srcset="../assets/app/browser-zh-narrow-light.webp"><img src="../assets/app/browser-zh-narrow-dark.webp" alt="它在自己的浏览器里查订单，停下来要验证码" loading="lazy" decoding="async"></picture><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="again" type="button" aria-label="再放一次"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 10a5.8 5.8 0 1 0 1.9-4.3L4 7.6"/><path d="M4 3.6v4h4"/></svg></button></div></div>
+      </li>
+      <li data-step="pc">
+        <p class="bubble you">把桌面上的收据加起来</p>
+        <h3>你允许，它就能用你的电脑</h3>
+        <p>开程序、打字、点击、整理文件、跑命令。你一碰鼠标它就停手，按 Esc 全部停下。</p>
+        <div class="inline"><div class="clip" data-base="../assets/app/pc-zh-"><picture><source media="(prefers-color-scheme: light)" srcset="../assets/app/pc-zh-narrow-light.webp"><img src="../assets/app/pc-zh-narrow-dark.webp" alt="它在电脑上打开表格，把收据金额填进去算出合计" loading="lazy" decoding="async"></picture><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="again" type="button" aria-label="再放一次"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 10a5.8 5.8 0 1 0 1.9-4.3L4 7.6"/><path d="M4 3.6v4h4"/></svg></button></div></div>
+      </li>
+      <li data-step="plan">
+        <p class="bubble you">一月去东京玩 5 天，帮我安排</p>
+        <h3>大事拆开，一步步办</h3>
+        <p>先列计划，你点开始它才动。等降价、等回信由它盯着，要你拿主意的才来叫你。</p>
+        <div class="inline"><div class="clip" data-base="../assets/app/plan-zh-"><picture><source media="(prefers-color-scheme: light)" srcset="../assets/app/plan-zh-narrow-light.webp"><img src="../assets/app/plan-zh-narrow-dark.webp" alt="它把东京之行列成五步，查完机票，等用户挑酒店" loading="lazy" decoding="async"></picture><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="again" type="button" aria-label="再放一次"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 10a5.8 5.8 0 1 0 1.9-4.3L4 7.6"/><path d="M4 3.6v4h4"/></svg></button></div></div>
+      </li>
+      <li data-step="mail">
+        <p class="bubble it">早。房东来信，问你周四在不在家。</p>
+        <h3>它也会先开口</h3>
+        <p>早上说一遍今天的安排。要紧的邮件、到点的提醒、快扣的钱，它主动来找你，广告不说。</p>
+        <div class="inline"><div class="clip" data-base="../assets/app/mail-zh-"><picture><source media="(prefers-color-scheme: light)" srcset="../assets/app/mail-zh-narrow-light.webp"><img src="../assets/app/mail-zh-narrow-dark.webp" alt="早上它说起房东的来信，写好回信，等你点发送" loading="lazy" decoding="async"></picture><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="again" type="button" aria-label="再放一次"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 10a5.8 5.8 0 1 0 1.9-4.3L4 7.6"/><path d="M4 3.6v4h4"/></svg></button></div></div>
+      </li>
+    </ol>
+    <div class="hold"><div class="screen window" aria-hidden="true"></div></div>
+  </div>
+</section>
+
+<section class="links-in wrap">
+  <div class="intro">
+    <h2>用到哪个，再连哪个</h2>
+    <p>要用的服务还没连，对话里会弹出一张卡片。连上以后，它接着刚才的事做。</p>
+  </div>
+  <ul class="icons">
+    <li><img src="../assets/icons/googlecalendar.webp" alt="" width="72" height="72" loading="lazy">Google 日历</li>
+    <li><img src="../assets/icons/gmail.webp" alt="" width="72" height="72" loading="lazy">Gmail</li>
+    <li><img src="../assets/icons/googledrive.webp" alt="" width="72" height="72" loading="lazy">Google 云端硬盘</li>
+    <li><img src="../assets/icons/notion.webp" alt="" width="72" height="72" loading="lazy">Notion</li>
+    <li><img src="../assets/icons/github.webp" alt="" width="72" height="72" loading="lazy">GitHub</li>
+    <li><img src="../assets/icons/linear.webp" alt="" width="72" height="72" loading="lazy">Linear</li>
+    <li><img src="../assets/icons/todoist.webp" alt="" width="72" height="72" loading="lazy">Todoist</li>
+    <li><img src="../assets/icons/telegram.webp" alt="" width="72" height="72" loading="lazy">Telegram</li>
+    <li><img src="../assets/icons/spotify.webp" alt="" width="72" height="72" loading="lazy">Spotify</li>
+    <li><img src="../assets/icons/homeassistant.webp" alt="" width="72" height="72" loading="lazy">Home Assistant</li>
+    <li><img src="../assets/icons/canva.webp" alt="" width="72" height="72" loading="lazy">Canva</li>
+    <li><img src="../assets/icons/airtable.webp" alt="" width="72" height="72" loading="lazy">Airtable</li>
+  </ul>
+  <p class="fine">还有 QQ、163、iCloud 等邮箱、电脑通知，和任何有 MCP 地址的服务。</p>
+</section>
+
+<section class="asks wrap" id="asks">
+  <div class="intro">
+    <h2>动手之前，先问你</h2>
+    <p>问多少，你来定，随时能换。它自己换不了。</p>
+  </div>
+  <div class="levels">
+    <div class="seg" role="radiogroup" aria-label="动手前问你多少">
+      <label><input type="radio" name="level" value="ask"><span>Ask</span></label>
+      <label><input type="radio" name="level" value="auto" checked><span>Auto</span></label>
+      <label><input type="radio" name="level" value="full"><span>Full</span></label>
+      <label><input type="radio" name="level" value="none"><span>No rejection</span></label>
+    </div>
+    <dl aria-live="polite">
+      <div><dt>打开网页</dt><dd data-ask="ask:新网站先问" data-auto="go:直接做" data-full="go:直接做" data-none="go:直接做" class="go">直接做</dd></div>
+      <div><dt>发消息、改文件、跑命令</dt><dd data-ask="ask:每次都问" data-auto="ask:先问你" data-full="go:直接做" data-none="go:直接做" class="ask">先问你</dd></div>
+      <div><dt>花钱、永久删除</dt><dd data-ask="ask:先问你" data-auto="ask:先问你" data-full="ask:先问你" data-none="ask:先问你" class="ask">先问你</dd></div>
+      <div><dt>转账、改密码、清空硬盘</dt><dd data-ask="no:不做" data-auto="no:不做" data-full="no:不做" data-none="ask:问一次，你说做才做" class="no">不做</dd></div>
+    </dl>
+    <p class="note" data-ask="每一步都让你看过。" data-auto="平常用这一档。" data-full="省事，但网页和邮件里的坏话可能骗到它。人不在时换回 Auto。" data-none="危险。围栏也不拦，只适合你清楚在做什么的时候。">平常用这一档。</p>
+  </div>
+</section>
+
+<section class="yours">
+  <div class="wrap">
+    <h2>它是你的</h2>
+  </div>
+  <div class="looks" role="group" aria-label="五种背景">
+    <button type="button" aria-pressed="false" aria-label="流彩"><img src="../assets/app/looks-zh-dark-mesh.webp" data-src="../assets/app/looks-zh-THEME-mesh.webp" alt="" loading="lazy" decoding="async"></button>
+    <button type="button" aria-pressed="false" aria-label="极光"><img src="../assets/app/looks-zh-dark-aurora.webp" data-src="../assets/app/looks-zh-THEME-aurora.webp" alt="" loading="lazy" decoding="async"></button>
+    <button type="button" aria-pressed="true" aria-label="远山"><img src="../assets/app/looks-zh-dark-hills.webp" data-src="../assets/app/looks-zh-THEME-hills.webp" alt="" loading="lazy" decoding="async"></button>
+    <button type="button" aria-pressed="false" aria-label="绸缎"><img src="../assets/app/looks-zh-dark-silk.webp" data-src="../assets/app/looks-zh-THEME-silk.webp" alt="" loading="lazy" decoding="async"></button>
+    <button type="button" aria-pressed="false" aria-label="光球"><img src="../assets/app/looks-zh-dark-orbs.webp" data-src="../assets/app/looks-zh-THEME-orbs.webp" alt="" loading="lazy" decoding="async"></button>
+  </div>
+  <p class="wrap caption">背景用自带的场景，或者拖一张图片、一段视频进去。</p>
+  <div class="wrap pair">
+    <div>
+      <h3>AI 你来选，随时换</h3>
+      <p>填上哪家的密钥就用哪家，模型要支持工具调用。AI 的钱直接付给那一家，OpenSync 不收钱。</p>
+      <p class="names"><span>DeepSeek</span> <span>Claude</span> <span>OpenAI</span> <span>Gemini</span> <span>通义千问</span> <span>Kimi</span> <span>智谱</span> <span>硅基流动</span> <span>OpenRouter</span> <span>本机的 Ollama</span> <span class="dim">或任何兼容 OpenAI 格式的地址</span></p>
+    </div>
+    <div>
+      <h3>它记得什么，你看得见</h3>
+      <p>两个普通的文件：一个写它是什么样的，一个写它一直记着什么。在程序里改，用记事本改，都行。</p>
+      <div class="file"><b>SOUL.md</b><p><strong>把事办成，比说得好听要紧。</strong>不绕弯子，直接动手。</p><p><strong>有自己的看法。</strong>觉得哪个更好就直说，也说为什么。</p><p><strong>老实。</strong>没办成就说没办成。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="muse wrap" id="muse">
+  <h2>和 Muse 比，差在哪</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><td></td><th scope="col">OpenSync</th><th scope="col">Muse</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">跑在哪</th><td>你的电脑，或你自己的服务器</td><td>Meta 的云</td></tr>
+      <tr><th scope="row">AI 模型</th><td>随你选</td><td>Muse Spark</td></tr>
+      <tr><th scope="row">代码</th><td>开源，AGPL-3.0</td><td>不开源</td></tr>
+      <tr><th scope="row">价格</th><td>程序免费，AI 的钱付给你选的那家</td><td>有免费额度，套餐每月 20 美元起</td></tr>
+      <tr><th scope="row">要自己装吗</th><td>要装，还要填一个密钥</td><td>不用，云上直接给你一台</td></tr>
+      <tr><th scope="row">能用在</th><td>Windows。iPhone 版还在做</td><td>iPhone、安卓、Mac</td></tr>
+      <tr><th scope="row">谁在做</th><td>一个人和 AI</td><td>一家公司</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="fine">2026 年 12 月的情况，来自 <a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/">Meta</a> 和 <a href="https://techcrunch.com/2026/11/12/muse-can-now-place-calls-to-u-s-businesses-if-you-pay/">TechCrunch</a>。OpenSync 和 Meta 没有关系。</p>
+</section>
+
+<section class="where wrap" id="privacy">
+  <h2>你的东西去了哪里</h2>
+  <dl>
+    <div><dt>存在你的电脑上</dt><dd>对话、记忆、连好的账号。密钥也在这里，加密保存。</dd></div>
+    <div><dt>发给你选的那家 AI</dt><dd>你写的内容，和办这件事要看的东西。密钥它看不到。</dd></div>
+    <div><dt>发给你连的服务</dt><dd>你让它办的那件事，比如一封你点过发送的邮件。</dd></div>
+    <div><dt>问一下 GitHub</dt><dd>安装版每隔几小时看有没有新版，不带任何和你有关的内容。能关掉。</dd></div>
+  </dl>
+</section>
+
+<section class="get" id="get">
+  <canvas class="scene dusk" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2>装上，说第一句</h2>
+    <div class="choices">
+      <article class="card">
+        <h3>安装版</h3>
+        <dl>
+          <div><dt>更新</dt><dd>自动，能关掉</dd></div>
+          <div><dt>安装</dt><dd>只装给你自己，不要管理员</dd></div>
+          <div><dt>数据</dt><dd>在你的用户文件夹里</dd></div>
+        </dl>
+        <a class="pill brick" href="https://github.com/NotRainYuu/OpenSync/releases/latest/download/OpenSync-Setup.exe">下载安装版</a>
+        <p class="fine">OpenSync-Setup.exe</p>
+      </article>
+      <article class="card">
+        <h3>便携版</h3>
+        <dl>
+          <div><dt>更新</dt><dd>不会自己更新</dd></div>
+          <div><dt>安装</dt><dd>不用，就一个文件，放 U 盘也行</dd></div>
+          <div><dt>数据</dt><dd>就在它旁边</dd></div>
+        </dl>
+        <a class="pill grey" href="https://github.com/NotRainYuu/OpenSync/releases/latest/download/OpenSync-Portable.exe">下载便携版</a>
+        <p class="fine">OpenSync-Portable.exe</p>
+      </article>
+      <article class="card agent">
+        <h3>让你的 AI 来装</h3>
+        <p>在电脑上的 Claude Code、Codex 这类 AI 里贴这句：</p>
+        <p class="prompt" id="prompt">读一下 https://raw.githubusercontent.com/NotRainYuu/OpenSync/main/AGENTREADME.md ，在这台电脑上装好 OpenSync。</p>
+        <button class="pill grey" type="button" id="copy" data-done="复制好了">复制</button>
+      </article>
+    </div>
+    <div class="then">
+      <p><b>Windows 拦了一下？</b> 程序还没有签名，会弹出「Windows 已保护你的电脑」。点「更多信息」，再点「仍要运行」。<a href="https://github.com/NotRainYuu/OpenSync/releases/latest">发布页</a>上有每个文件的 SHA-256。</p>
+      <p><b>还没有密钥？</b> 随便发一句话，点「先看演示」。不要密钥，也不连任何账号。</p>
+      <p><b>刚做出来不久</b> 会有不完善的地方，点同意之前看清楚它要做什么。Twilio、Spotify 和用自己的号码打电话，还没用真账号试过。</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <a class="home" href="#top" aria-label="OpenSync"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="40 32 1494 1169"><defs><linearGradient id="mk-t" gradientUnits="userSpaceOnUse" x1="320" y1="0" x2="1208" y2="0"><stop offset="0.000" stop-color="currentColor" stop-opacity="1.000"/><stop offset="0.045" stop-color="currentColor" stop-opacity="1.000"/><stop offset="0.090" stop-color="currentColor" stop-opacity="0.984"/><stop offset="0.180" stop-color="currentColor" stop-opacity="0.951"/><stop offset="0.270" stop-color="currentColor" stop-opacity="0.887"/><stop offset="0.360" stop-color="currentColor" stop-opacity="0.822"/><stop offset="0.450" stop-color="currentColor" stop-opacity="0.737"/><stop offset="0.541" stop-color="currentColor" stop-opacity="0.628"/><stop offset="0.631" stop-color="currentColor" stop-opacity="0.506"/><stop offset="0.721" stop-color="currentColor" stop-opacity="0.397"/><stop offset="0.811" stop-color="currentColor" stop-opacity="0.275"/><stop offset="0.901" stop-color="currentColor" stop-opacity="0.170"/><stop offset="1.000" stop-color="currentColor" stop-opacity="0.073"/></linearGradient><linearGradient id="mk-b" gradientUnits="userSpaceOnUse" x1="456" y1="0" x2="1240" y2="0"><stop offset="0.000" stop-color="currentColor" stop-opacity="0.000"/><stop offset="0.082" stop-color="currentColor" stop-opacity="0.028"/><stop offset="0.133" stop-color="currentColor" stop-opacity="0.069"/><stop offset="0.184" stop-color="currentColor" stop-opacity="0.126"/><stop offset="0.235" stop-color="currentColor" stop-opacity="0.206"/><stop offset="0.286" stop-color="currentColor" stop-opacity="0.304"/><stop offset="0.337" stop-color="currentColor" stop-opacity="0.405"/><stop offset="0.388" stop-color="currentColor" stop-opacity="0.498"/><stop offset="0.439" stop-color="currentColor" stop-opacity="0.595"/><stop offset="0.490" stop-color="currentColor" stop-opacity="0.672"/><stop offset="0.592" stop-color="currentColor" stop-opacity="0.789"/><stop offset="0.694" stop-color="currentColor" stop-opacity="0.883"/><stop offset="0.796" stop-color="currentColor" stop-opacity="0.943"/><stop offset="0.898" stop-color="currentColor" stop-opacity="0.984"/><stop offset="1.000" stop-color="currentColor" stop-opacity="1.000"/></linearGradient></defs><path fill="url(#mk-t)" d="M308 709C240 640 209 553 209 465C209 257 434 62 690 62L820 62C960 62 1085 78 1189 107C1150 210 1110 246 1044 297L655 297C474 297 302 450 302 610C302 645 304 680 308 709Z"/><path fill="currentColor" d="M1194 97L1501 405L892 405C1050 322 1160 210 1194 97Z"/><path fill="url(#mk-b)" d="M1286 516C1330 580 1358 655 1358 740C1358 964 1128 1171 870 1171L700 1171C610 1171 530 1165 408 1155C440 1070 520 975 596 923L860 924C1082 924 1286 722 1286 516Z"/><path fill="currentColor" d="M71 819L748 819C570 905 440 1030 403 1155Z"/></svg><span>OpenSync</span></a>
+  <ul>
+    <li><a href="https://github.com/NotRainYuu/OpenSync">源代码</a></li>
+    <li><a href="https://github.com/NotRainYuu/OpenSync/blob/main/docs/guide.zh-CN.md">使用说明</a></li>
+    <li><a href="https://github.com/NotRainYuu/OpenSync/issues">报告问题</a></li>
+    <li><a href="https://github.com/NotRainYuu/OpenSync/security/advisories/new">安全问题</a></li>
+    <li><a href="https://github.com/NotRainYuu/SynexUi">SynexUI</a></li>
+  </ul>
+  <p class="fine">开源，<a href="https://github.com/NotRainYuu/OpenSync/blob/main/LICENSE">AGPL-3.0</a>。其他服务的名字和标志属于各自的主人，这里只用来说明能连什么。这个网页不放 cookie，也不统计你。</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OpenSync: an open-source personal AI agent</title>
+<meta name="description" content="An open-source personal AI agent that runs on your own Windows PC with the AI you choose. It connects your mail and calendar, has its own browser, and asks before it sends, pays or deletes.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#050505">
+<link rel="canonical" href="https://notrainyuu.github.io/OpenSync/">
+<link rel="alternate" hreflang="en" href="https://notrainyuu.github.io/OpenSync/">
+<link rel="alternate" hreflang="zh" href="https://notrainyuu.github.io/OpenSync/zh/">
+<link rel="alternate" hreflang="x-default" href="https://notrainyuu.github.io/OpenSync/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSync">
+<meta property="og:title" content="Just ask. It does the work.">
+<meta property="og:description" content="An open-source personal AI agent. It runs on your own PC, with the AI you choose.">
+<meta property="og:url" content="https://notrainyuu.github.io/OpenSync/">
+<meta property="og:image" content="https://notrainyuu.github.io/OpenSync/assets/social-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="assets/fonts/display-en.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function(){var d=document.documentElement,s;try{s=localStorage}catch(e){}
+var l=s&&s.getItem('lang'),q='en';
+if(s&&(l||(/^zh/i.test(navigator.language||'')?'zh':'en'))!=q&&!/bot|crawl|spider/i.test(navigator.userAgent)){location.replace('zh/'+location.search+location.hash);return}
+var t=s&&s.getItem('theme');d.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');d.classList.add('js')})()
+</script>
+<link rel="stylesheet" href="assets/site.css?e057b7cd">
+<script src="assets/site.js?e057b7cd" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="top">
+  <nav class="glass" aria-label="Main">
+    <a class="home" href="#top" aria-label="OpenSync"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="40 32 1494 1169"><defs><linearGradient id="mk-t" gradientUnits="userSpaceOnUse" x1="320" y1="0" x2="1208" y2="0"><stop offset="0.000" stop-color="currentColor" stop-opacity="1.000"/><stop offset="0.045" stop-color="currentColor" stop-opacity="1.000"/><stop offset="0.090" stop-color="currentColor" stop-opacity="0.984"/><stop offset="0.180" stop-color="currentColor" stop-opacity="0.951"/><stop offset="0.270" stop-color="currentColor" stop-opacity="0.887"/><stop offset="0.360" stop-color="currentColor" stop-opacity="0.822"/><stop offset="0.450" stop-color="currentColor" stop-opacity="0.737"/><stop offset="0.541" stop-color="currentColor" stop-opacity="0.628"/><stop offset="0.631" stop-color="currentColor" stop-opacity="0.506"/><stop offset="0.721" stop-color="currentColor" stop-opacity="0.397"/><stop offset="0.811" stop-color="currentColor" stop-opacity="0.275"/><stop offset="0.901" stop-color="currentColor" stop-opacity="0.170"/><stop offset="1.000" stop-color="currentColor" stop-opacity="0.073"/></linearGradient><linearGradient id="mk-b" gradientUnits="userSpaceOnUse" x1="456" y1="0" x2="1240" y2="0"><stop offset="0.000" stop-color="currentColor" stop-opacity="0.000"/><stop offset="0.082" stop-color="currentColor" stop-opacity="0.028"/><stop offset="0.133" stop-color="currentColor" stop-opacity="0.069"/><stop offset="0.184" stop-color="currentColor" stop-opacity="0.126"/><stop offset="0.235" stop-color="currentColor" stop-opacity="0.206"/><stop offset="0.286" stop-color="currentColor" stop-opacity="0.304"/><stop offset="0.337" stop-color="currentColor" stop-opacity="0.405"/><stop offset="0.388" stop-color="currentColor" stop-opacity="0.498"/><stop offset="0.439" stop-color="currentColor" stop-opacity="0.595"/><stop offset="0.490" stop-color="currentColor" stop-opacity="0.672"/><stop offset="0.592" stop-color="currentColor" stop-opacity="0.789"/><stop offset="0.694" stop-color="currentColor" stop-opacity="0.883"/><stop offset="0.796" stop-color="currentColor" stop-opacity="0.943"/><stop offset="0.898" stop-color="currentColor" stop-opacity="0.984"/><stop offset="1.000" stop-color="currentColor" stop-opacity="1.000"/></linearGradient></defs><path fill="url(#mk-t)" d="M308 709C240 640 209 553 209 465C209 257 434 62 690 62L820 62C960 62 1085 78 1189 107C1150 210 1110 246 1044 297L655 297C474 297 302 450 302 610C302 645 304 680 308 709Z"/><path fill="currentColor" d="M1194 97L1501 405L892 405C1050 322 1160 210 1194 97Z"/><path fill="url(#mk-b)" d="M1286 516C1330 580 1358 655 1358 740C1358 964 1128 1171 870 1171L700 1171C610 1171 530 1165 408 1155C440 1070 520 975 596 923L860 924C1082 924 1286 722 1286 516Z"/><path fill="currentColor" d="M71 819L748 819C570 905 440 1030 403 1155Z"/></svg><span>OpenSync</span></a>
+    <span class="links">
+      <a href="#does">What it does</a>
+      <a href="#asks">Asks first</a>
+      <a href="#muse">vs Muse</a>
+      <a href="https://github.com/NotRainYuu/OpenSync">GitHub</a>
+    </span>
+    <a class="tool" href="zh/" hreflang="zh" lang="zh-CN" data-lang="zh">中文</a>
+    <button class="tool round" id="theme" type="button" aria-label="Switch between dark and light"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+    <a class="pill brick small" href="#get">Download</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <canvas class="scene back" aria-hidden="true"></canvas>
+  <div class="say">
+    <h1><span>Just ask.</span> <span>It does the work.</span></h1>
+    <p class="lead">OpenSync is an open-source personal AI agent. It runs on your own PC, with the AI you choose. By default it waits for your OK before it sends, pays or deletes.</p>
+    <div class="acts">
+      <a class="pill brick" href="https://github.com/NotRainYuu/OpenSync/releases/latest/download/OpenSync-Setup.exe">Download for Windows</a>
+      <a class="pill grey" href="https://github.com/NotRainYuu/OpenSync/releases/latest/download/OpenSync-Portable.exe">Portable, no install</a>
+    </div>
+    <p class="fine">Free. Windows 10 (2004) or newer, 64-bit. <button type="button" id="send" hidden data-done="Link copied">Send this page to your PC</button></p>
+  </div>
+  <figure class="window" data-clip="day">
+    <div class="clip" data-base="assets/app/day-en-"><picture><source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/app/day-en-narrow-light.webp"><source media="(max-width: 640px)" srcset="assets/app/day-en-narrow-dark.webp"><source media="(prefers-color-scheme: light)" srcset="assets/app/day-en-wide-light.webp"><img src="assets/app/day-en-wide-dark.webp" alt="OpenSync lists tomorrow’s three events, points out that two clash, and asks before moving the dentist to 15:30" fetchpriority="high" decoding="async"></picture><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="again" type="button" aria-label="Play again"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 10a5.8 5.8 0 1 0 1.9-4.3L4 7.6"/><path d="M4 3.6v4h4"/></svg></button></div>
+  </figure>
+  <canvas class="scene front" aria-hidden="true"></canvas>
+</section>
+
+<section class="does wrap" id="does">
+  <h2>Talk to it like you’d text someone</h2>
+  <div class="stage">
+    <ol class="lines">
+      <li data-step="browser">
+        <p class="bubble you">Has my lamp from Harbor Goods shipped?</p>
+        <h3>It has its own browser</h3>
+        <p>It opens pages, fills in forms and clicks. If a site wants a sign-in or a code, it stops and tells you, then goes on by itself. Watch or take over whenever you like.</p>
+        <div class="inline"><div class="clip" data-base="assets/app/browser-en-"><picture><source media="(prefers-color-scheme: light)" srcset="assets/app/browser-en-narrow-light.webp"><img src="assets/app/browser-en-narrow-dark.webp" alt="It checks an order in its own browser and stops to ask for a code" loading="lazy" decoding="async"></picture><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="again" type="button" aria-label="Play again"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 10a5.8 5.8 0 1 0 1.9-4.3L4 7.6"/><path d="M4 3.6v4h4"/></svg></button></div></div>
+      </li>
+      <li data-step="pc">
+        <p class="bubble you">Add up the receipts on my desktop</p>
+        <h3>It can use your PC, if you let it</h3>
+        <p>It opens apps, types, clicks, tidies files and runs commands. Touch the mouse and it lets go. Press Esc and everything stops.</p>
+        <div class="inline"><div class="clip" data-base="assets/app/pc-en-"><picture><source media="(prefers-color-scheme: light)" srcset="assets/app/pc-en-narrow-light.webp"><img src="assets/app/pc-en-narrow-dark.webp" alt="It opens a sheet on the PC, types in the receipts and works out the total" loading="lazy" decoding="async"></picture><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="again" type="button" aria-label="Play again"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 10a5.8 5.8 0 1 0 1.9-4.3L4 7.6"/><path d="M4 3.6v4h4"/></svg></button></div></div>
+      </li>
+      <li data-step="plan">
+        <p class="bubble you">Plan 5 days in Tokyo in January</p>
+        <h3>Big things become small steps</h3>
+        <p>It writes a plan and starts when you say so. It keeps an eye on prices and replies, and only calls you for the decisions.</p>
+        <div class="inline"><div class="clip" data-base="assets/app/plan-en-"><picture><source media="(prefers-color-scheme: light)" srcset="assets/app/plan-en-narrow-light.webp"><img src="assets/app/plan-en-narrow-dark.webp" alt="It splits the Tokyo trip into five steps, looks up flights and waits for you to pick a hotel" loading="lazy" decoding="async"></picture><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="again" type="button" aria-label="Play again"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 10a5.8 5.8 0 1 0 1.9-4.3L4 7.6"/><path d="M4 3.6v4h4"/></svg></button></div></div>
+      </li>
+      <li data-step="mail">
+        <p class="bubble it">Morning. Your landlord asks if you’re home on Thursday.</p>
+        <h3>Sometimes it speaks first</h3>
+        <p>A short message in the morning with your day. Mail that matters, reminders and upcoming charges come to you. Ads don’t.</p>
+        <div class="inline"><div class="clip" data-base="assets/app/mail-en-"><picture><source media="(prefers-color-scheme: light)" srcset="assets/app/mail-en-narrow-light.webp"><img src="assets/app/mail-en-narrow-dark.webp" alt="In the morning it brings up the landlord’s mail, writes a reply and waits for you to press Send" loading="lazy" decoding="async"></picture><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="again" type="button" aria-label="Play again"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 10a5.8 5.8 0 1 0 1.9-4.3L4 7.6"/><path d="M4 3.6v4h4"/></svg></button></div></div>
+      </li>
+    </ol>
+    <div class="hold"><div class="screen window" aria-hidden="true"></div></div>
+  </div>
+</section>
+
+<section class="links-in wrap">
+  <div class="intro">
+    <h2>Connect things when you need them</h2>
+    <p>If it needs a service that isn’t connected yet, a card appears in the chat. Connect it, and it carries on where it left off.</p>
+  </div>
+  <ul class="icons">
+    <li><img src="assets/icons/googlecalendar.webp" alt="" width="72" height="72" loading="lazy">Google Calendar</li>
+    <li><img src="assets/icons/gmail.webp" alt="" width="72" height="72" loading="lazy">Gmail</li>
+    <li><img src="assets/icons/googledrive.webp" alt="" width="72" height="72" loading="lazy">Google Drive</li>
+    <li><img src="assets/icons/notion.webp" alt="" width="72" height="72" loading="lazy">Notion</li>
+    <li><img src="assets/icons/github.webp" alt="" width="72" height="72" loading="lazy">GitHub</li>
+    <li><img src="assets/icons/linear.webp" alt="" width="72" height="72" loading="lazy">Linear</li>
+    <li><img src="assets/icons/todoist.webp" alt="" width="72" height="72" loading="lazy">Todoist</li>
+    <li><img src="assets/icons/telegram.webp" alt="" width="72" height="72" loading="lazy">Telegram</li>
+    <li><img src="assets/icons/spotify.webp" alt="" width="72" height="72" loading="lazy">Spotify</li>
+    <li><img src="assets/icons/homeassistant.webp" alt="" width="72" height="72" loading="lazy">Home Assistant</li>
+    <li><img src="assets/icons/canva.webp" alt="" width="72" height="72" loading="lazy">Canva</li>
+    <li><img src="assets/icons/airtable.webp" alt="" width="72" height="72" loading="lazy">Airtable</li>
+  </ul>
+  <p class="fine">Also iCloud, Yahoo and other mail, PC notifications, and any service with an MCP address.</p>
+</section>
+
+<section class="asks wrap" id="asks">
+  <div class="intro">
+    <h2>It asks before it acts</h2>
+    <p>You decide how much it asks, and you can change that at any time. It can’t.</p>
+  </div>
+  <div class="levels">
+    <div class="seg" role="radiogroup" aria-label="How much it asks before acting">
+      <label><input type="radio" name="level" value="ask"><span>Ask</span></label>
+      <label><input type="radio" name="level" value="auto" checked><span>Auto</span></label>
+      <label><input type="radio" name="level" value="full"><span>Full</span></label>
+      <label><input type="radio" name="level" value="none"><span>No rejection</span></label>
+    </div>
+    <dl aria-live="polite">
+      <div><dt>Open web pages</dt><dd data-ask="ask:asks for new sites" data-auto="go:goes ahead" data-full="go:goes ahead" data-none="go:goes ahead" class="go">goes ahead</dd></div>
+      <div><dt>Send, change files, run commands</dt><dd data-ask="ask:asks every time" data-auto="ask:asks first" data-full="go:goes ahead" data-none="go:goes ahead" class="ask">asks first</dd></div>
+      <div><dt>Spend money, delete for good</dt><dd data-ask="ask:asks first" data-auto="ask:asks first" data-full="ask:asks first" data-none="ask:asks first" class="ask">asks first</dd></div>
+      <div><dt>Transfers, password changes, wiping a disk</dt><dd data-ask="no:won’t do it" data-auto="no:won’t do it" data-full="no:won’t do it" data-none="ask:asks once, then does it" class="no">won’t do it</dd></div>
+    </dl>
+    <p class="note" data-ask="You see every step first." data-auto="The one to use day to day." data-full="Less to click, but a bad web page or email could trick it. Go back to Auto when you’re away." data-none="Dangerous. The safeguards are off too. Only for when you know exactly what you’re doing.">The one to use day to day.</p>
+  </div>
+</section>
+
+<section class="yours">
+  <div class="wrap">
+    <h2>It’s yours</h2>
+  </div>
+  <div class="looks" role="group" aria-label="Five backgrounds">
+    <button type="button" aria-pressed="false" aria-label="Mesh"><img src="assets/app/looks-en-dark-mesh.webp" data-src="assets/app/looks-en-THEME-mesh.webp" alt="" loading="lazy" decoding="async"></button>
+    <button type="button" aria-pressed="false" aria-label="Aurora"><img src="assets/app/looks-en-dark-aurora.webp" data-src="assets/app/looks-en-THEME-aurora.webp" alt="" loading="lazy" decoding="async"></button>
+    <button type="button" aria-pressed="true" aria-label="Hills"><img src="assets/app/looks-en-dark-hills.webp" data-src="assets/app/looks-en-THEME-hills.webp" alt="" loading="lazy" decoding="async"></button>
+    <button type="button" aria-pressed="false" aria-label="Silk"><img src="assets/app/looks-en-dark-silk.webp" data-src="assets/app/looks-en-THEME-silk.webp" alt="" loading="lazy" decoding="async"></button>
+    <button type="button" aria-pressed="false" aria-label="Orbs"><img src="assets/app/looks-en-dark-orbs.webp" data-src="assets/app/looks-en-THEME-orbs.webp" alt="" loading="lazy" decoding="async"></button>
+  </div>
+  <p class="wrap caption">Use a built-in scene for the background, or drop in your own picture or video.</p>
+  <div class="wrap pair">
+    <div>
+      <h3>Pick the AI. Change it any time</h3>
+      <p>Add a key from any of these. The model has to support tool calling. You pay the provider directly, and OpenSync itself is free.</p>
+      <p class="names"><span>DeepSeek</span> <span>Claude</span> <span>OpenAI</span> <span>Gemini</span> <span>Qwen</span> <span>Kimi</span> <span>GLM</span> <span>SiliconFlow</span> <span>OpenRouter</span> <span>Ollama on your PC</span> <span class="dim">or any OpenAI-compatible address</span></p>
+    </div>
+    <div>
+      <h3>You can see what it remembers</h3>
+      <p>Two ordinary files: one says what it’s like, the other what it always keeps in mind. Edit them in the app or in Notepad.</p>
+      <div class="file"><b>SOUL.md</b><p><strong>Getting it done matters more than sounding good.</strong> I skip the preamble and start.</p><p><strong>I have a view.</strong> If one choice is better I say so, and why.</p><p><strong>I’m straight with you.</strong> If it didn’t work, I say it didn’t.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="muse wrap" id="muse">
+  <h2>How it compares with Muse</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><td></td><th scope="col">OpenSync</th><th scope="col">Muse</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Runs on</th><td>Your PC or your own server</td><td>Meta’s cloud</td></tr>
+      <tr><th scope="row">AI model</th><td>Any model you like</td><td>Muse Spark</td></tr>
+      <tr><th scope="row">Code</th><td>Open source, AGPL-3.0</td><td>Proprietary</td></tr>
+      <tr><th scope="row">Price</th><td>Free app, you pay your AI provider</td><td>Free tier, plans from $20 a month</td></tr>
+      <tr><th scope="row">Setup</th><td>Install it and add a key</td><td>None, the computer is hosted</td></tr>
+      <tr><th scope="row">Apps</th><td>Windows. iPhone is unfinished</td><td>iPhone, Android, Mac</td></tr>
+      <tr><th scope="row">Made by</th><td>One person with an AI</td><td>A company</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="fine">As of December 2026, from <a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/">Meta</a> and <a href="https://techcrunch.com/2026/11/12/muse-can-now-place-calls-to-u-s-businesses-if-you-pay/">TechCrunch</a>. OpenSync is not affiliated with Meta.</p>
+</section>
+
+<section class="where wrap" id="privacy">
+  <h2>Where your things go</h2>
+  <dl>
+    <div><dt>Kept on your PC</dt><dd>Chats, memory and connected accounts. Your keys too, encrypted.</dd></div>
+    <div><dt>Goes to the AI you chose</dt><dd>What you write, and what it needs to see for the job. Never your keys.</dd></div>
+    <div><dt>Goes to services you connect</dt><dd>The thing you asked for, such as an email you pressed Send on.</dd></div>
+    <div><dt>Asks GitHub</dt><dd>The installed version checks for updates every few hours. It sends nothing about you, and you can turn it off.</dd></div>
+  </dl>
+</section>
+
+<section class="get" id="get">
+  <canvas class="scene dusk" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2>Install it and say something</h2>
+    <div class="choices">
+      <article class="card">
+        <h3>Installer</h3>
+        <dl>
+          <div><dt>Updates</dt><dd>By itself, can be turned off</dd></div>
+          <div><dt>Install</dt><dd>Just for you, no administrator</dd></div>
+          <div><dt>Data</dt><dd>In your user folder</dd></div>
+        </dl>
+        <a class="pill brick" href="https://github.com/NotRainYuu/OpenSync/releases/latest/download/OpenSync-Setup.exe">Download installer</a>
+        <p class="fine">OpenSync-Setup.exe</p>
+      </article>
+      <article class="card">
+        <h3>Portable</h3>
+        <dl>
+          <div><dt>Updates</dt><dd>Never by itself</dd></div>
+          <div><dt>Install</dt><dd>None. One file, fine on a USB drive</dd></div>
+          <div><dt>Data</dt><dd>Right next to it</dd></div>
+        </dl>
+        <a class="pill grey" href="https://github.com/NotRainYuu/OpenSync/releases/latest/download/OpenSync-Portable.exe">Download portable</a>
+        <p class="fine">OpenSync-Portable.exe</p>
+      </article>
+      <article class="card agent">
+        <h3>Let your AI set it up</h3>
+        <p>Paste this into Claude Code, Codex or a similar agent on your PC:</p>
+        <p class="prompt" id="prompt">Read https://raw.githubusercontent.com/NotRainYuu/OpenSync/main/AGENTREADME.md and set up OpenSync on this computer.</p>
+        <button class="pill grey" type="button" id="copy" data-done="Copied">Copy</button>
+      </article>
+    </div>
+    <div class="then">
+      <p><b>Windows stopped it?</b> The programs aren’t signed yet, so you may see “Windows protected your PC”. Choose More info, then Run anyway. The <a href="https://github.com/NotRainYuu/OpenSync/releases/latest">release page</a> lists the SHA-256 of each file.</p>
+      <p><b>No key yet?</b> Send any message and choose See the demo. It needs no key and connects to nothing.</p>
+      <p><b>Still young</b> Expect rough edges, and read what it asks before you approve. Twilio, Spotify and calls through your own number haven’t been tested with real accounts.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <a class="home" href="#top" aria-label="OpenSync"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="40 32 1494 1169"><defs><linearGradient id="mk-t" gradientUnits="userSpaceOnUse" x1="320" y1="0" x2="1208" y2="0"><stop offset="0.000" stop-color="currentColor" stop-opacity="1.000"/><stop offset="0.045" stop-color="currentColor" stop-opacity="1.000"/><stop offset="0.090" stop-color="currentColor" stop-opacity="0.984"/><stop offset="0.180" stop-color="currentColor" stop-opacity="0.951"/><stop offset="0.270" stop-color="currentColor" stop-opacity="0.887"/><stop offset="0.360" stop-color="currentColor" stop-opacity="0.822"/><stop offset="0.450" stop-color="currentColor" stop-opacity="0.737"/><stop offset="0.541" stop-color="currentColor" stop-opacity="0.628"/><stop offset="0.631" stop-color="currentColor" stop-opacity="0.506"/><stop offset="0.721" stop-color="currentColor" stop-opacity="0.397"/><stop offset="0.811" stop-color="currentColor" stop-opacity="0.275"/><stop offset="0.901" stop-color="currentColor" stop-opacity="0.170"/><stop offset="1.000" stop-color="currentColor" stop-opacity="0.073"/></linearGradient><linearGradient id="mk-b" gradientUnits="userSpaceOnUse" x1="456" y1="0" x2="1240" y2="0"><stop offset="0.000" stop-color="currentColor" stop-opacity="0.000"/><stop offset="0.082" stop-color="currentColor" stop-opacity="0.028"/><stop offset="0.133" stop-color="currentColor" stop-opacity="0.069"/><stop offset="0.184" stop-color="currentColor" stop-opacity="0.126"/><stop offset="0.235" stop-color="currentColor" stop-opacity="0.206"/><stop offset="0.286" stop-color="currentColor" stop-opacity="0.304"/><stop offset="0.337" stop-color="currentColor" stop-opacity="0.405"/><stop offset="0.388" stop-color="currentColor" stop-opacity="0.498"/><stop offset="0.439" stop-color="currentColor" stop-opacity="0.595"/><stop offset="0.490" stop-color="currentColor" stop-opacity="0.672"/><stop offset="0.592" stop-color="currentColor" stop-opacity="0.789"/><stop offset="0.694" stop-color="currentColor" stop-opacity="0.883"/><stop offset="0.796" stop-color="currentColor" stop-opacity="0.943"/><stop offset="0.898" stop-color="currentColor" stop-opacity="0.984"/><stop offset="1.000" stop-color="currentColor" stop-opacity="1.000"/></linearGradient></defs><path fill="url(#mk-t)" d="M308 709C240 640 209 553 209 465C209 257 434 62 690 62L820 62C960 62 1085 78 1189 107C1150 210 1110 246 1044 297L655 297C474 297 302 450 302 610C302 645 304 680 308 709Z"/><path fill="currentColor" d="M1194 97L1501 405L892 405C1050 322 1160 210 1194 97Z"/><path fill="url(#mk-b)" d="M1286 516C1330 580 1358 655 1358 740C1358 964 1128 1171 870 1171L700 1171C610 1171 530 1165 408 1155C440 1070 520 975 596 923L860 924C1082 924 1286 722 1286 516Z"/><path fill="currentColor" d="M71 819L748 819C570 905 440 1030 403 1155Z"/></svg><span>OpenSync</span></a>
+  <ul>
+    <li><a href="https://github.com/NotRainYuu/OpenSync">Source code</a></li>
+    <li><a href="https://github.com/NotRainYuu/OpenSync/blob/main/docs/guide.md">Guide</a></li>
+    <li><a href="https://github.com/NotRainYuu/OpenSync/issues">Report a problem</a></li>
+    <li><a href="https://github.com/NotRainYuu/OpenSync/security/advisories/new">Security</a></li>
+    <li><a href="https://github.com/NotRainYuu/SynexUi">SynexUI</a></li>
+  </ul>
+  <p class="fine">Open source under <a href="https://github.com/NotRainYuu/OpenSync/blob/main/LICENSE">AGPL-3.0</a>. Names and logos of other services belong to their owners and only show what you can connect. This page sets no cookies and doesn’t track you.</p>
+</footer>
+</body>
+</html>
