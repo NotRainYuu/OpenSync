@@ -6,6 +6,7 @@ import { madeByMe } from '../agent/facts.ts'
 import { search } from '../agent/history.ts'
 import { drop, find, KINDS, save } from '../agent/library.ts'
 import { secretish } from '../agent/secret.ts'
+import { GROUP_NAMES, groupOf, setSoul } from '../agent/self.ts'
 import { contacts, dateText, fetchPublic } from '../util.ts'
 import { openCheck, sameSite } from './web.ts'
 
@@ -37,14 +38,15 @@ export const memoryTools: ToolDef[] = [
   {
     name: 'remember',
     description: '记住一件以后也用得上的事：用户自己的名字、邮箱、电话、地址、生日、尺码、会员号，喜好、习惯、家人、过敏、正在忙的事。用户随口带过的也算，不用等用户说「记住」。一次一条，写成一句完整的话。更正旧的就填 replace_id。不记密码、证件号和银行卡号。',
-    parameters: t.obj({ text: t.str('要记的事，例如「咖啡喝无糖的」「常用邮箱是 a@example.com，注册和预订都用它」'), replace_id: t.str('要替换的那条的编号') }, ['text']),
+    parameters: t.obj({ text: t.str('要记的事，例如「咖啡喝无糖的」「常用邮箱是 a@example.com，注册和预订都用它」'), kind: t.str('记在哪一段，不填就是「关于你」', { enum: GROUP_NAMES }), replace_id: t.str('要替换的那条的编号') }, ['text']),
     kind: 'write',
     looks: true,
     approve: (a, c) => check(c, { title: L('记住这件事？', 'Remember this?'), rows: [{ label: L('内容', 'What'), value: a.text, ...(a.replace_id ? { was: old(a.replace_id).text } : {}) }], confirm: L('记住', 'Remember'), deny: L('不记', 'Don’t'), done: L('记住了', 'Remembered') }, strange(a.text)),
     run(a, c) {
       if (secretish(a.text)) throw new Friendly(L('密码、证件号和银行卡号不记。', 'Passwords, ID numbers and card numbers aren’t remembered.'))
-      if (a.replace_id) old(a.replace_id)
-      hub.putMemory({ id: a.replace_id || madeByMe(a.text) || uid('n'), text: a.text, from: c.call.tainted ? L(`${dateText(Date.now())}看资料时记的，你同意过`, `Noted while reading something on ${dateText(Date.now())}, you approved it`) : c.outside ? L(`${dateText(Date.now())}聊天时记的`, `Noted in the chat on ${dateText(Date.now())}`) : L(`你在 ${dateText(Date.now())}说的`, `You said this on ${dateText(Date.now())}`), at: Date.now() }, true)
+      const was = a.replace_id ? old(a.replace_id) : undefined
+      const group = groupOf(a.kind) ?? was?.group
+      hub.putMemory({ id: a.replace_id || madeByMe(a.text) || uid('n'), text: a.text, ...(group && group !== 'about' ? { group } : {}), from: c.call.tainted ? L(`${dateText(Date.now())}看资料时记的，你同意过`, `Noted while reading something on ${dateText(Date.now())}, you approved it`) : c.outside ? L(`${dateText(Date.now())}聊天时记的`, `Noted in the chat on ${dateText(Date.now())}`) : L(`你在 ${dateText(Date.now())}说的`, `You said this on ${dateText(Date.now())}`), at: Date.now() }, true)
       return '记住了。'
     },
   },
@@ -125,6 +127,22 @@ export const memoryTools: ToolDef[] = [
     run(a) {
       hub.setPersona({ ...(a.name !== undefined ? { name: a.name.slice(0, 20) } : {}), ...(a.tone !== undefined ? { tone: a.tone.slice(0, 500) } : {}), ...(a.call_me !== undefined ? { callMe: a.call_me.slice(0, 30) } : {}) })
       return '改好了。'
+    },
+  },
+  {
+    name: 'update_soul',
+    description: '改你自己的人设（SOUL.md）：你是什么性子、怎么待用户、有什么主见和习惯。用户说希望你是什么样的人，或者相处久了你发现怎么样更合适，就改。text 写改完以后的全文，还对的都留着。名字、称呼和语气用 update_profile，用户的事用 remember，都不写在这里。',
+    parameters: t.obj({ text: t.str('改完以后的全文，Markdown'), why: t.str('改了什么、为什么，一句话') }, ['text', 'why']),
+    kind: 'write',
+    looks: true,
+    label: () => L('改自己的人设', 'Update its own SOUL.md'),
+    // 以后每次说话都带着，所以对话里有外面来的内容时，一律先给你看
+    approve: (a, c) => check(c, { title: L('改它的人设？', 'Change its SOUL.md?'), rows: [{ label: L('改了什么', 'What changes'), value: a.why }], body: a.text, confirm: L('改', 'Change'), deny: L('不改', 'Don’t change'), done: L('人设改好了', 'SOUL.md updated') }, true),
+    run(a) {
+      if (!a.text.trim()) throw new Friendly(L('人设不能是空的。', 'It can’t be empty.'))
+      setSoul(a.text, 'it')
+      hub.log({ kind: 'write', title: L(`改了自己的人设：${a.why}`, `Updated its SOUL.md: ${a.why}`) })
+      return '改好了，从下一句起就照新的来。用一句话告诉用户你改了什么。'
     },
   },
   {

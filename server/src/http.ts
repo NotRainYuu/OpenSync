@@ -30,6 +30,7 @@ import { rouse } from './tools/browser.ts'
 import { find } from './agent/history.ts'
 import { dropShots } from './agent/shots.ts'
 import { edit, remove } from './agent/goals.ts'
+import { editMemory, memoryText, selfFiles, setSoul } from './agent/self.ts'
 import { changeReminder, moveZone } from './tools/reminders.ts'
 import { pickPrefs, sample, voices } from './voice/voices.ts'
 import { voiceUpgrade } from './voice/index.ts'
@@ -232,6 +233,23 @@ const routes: [method: string, path: RegExp, run: Handler][] = [
     return hub.putMemory({ ...m, text: text((await json(req)).text, L('内容', 'text'), 1000).trim(), from: L(`你在 ${dateText(Date.now())}改的`, `Edited by you on ${dateText(Date.now())}`), at: Date.now() })
   }],
   ['DELETE', /^\/v1\/memories\/([\w-]+)$/, (_r, id) => (hub.deleteMemory(id), OK)],
+  /** 它自己的两个文件 */
+  ['GET', /^\/v1\/self$/, () => selfFiles()],
+  ['PUT', /^\/v1\/self\/soul$/, async (req) => {
+    const { text: t } = await json(req)
+    if (typeof t !== 'string') throw new Friendly(L('少了内容。', 'The text is missing.'))
+    selfFiles()
+    setSoul(t, 'you')
+    return selfFiles()
+  }],
+  /** was 是你打开时的样子：你改的时候它又记了新的，也留着 */
+  ['PUT', /^\/v1\/self\/memory$/, async (req) => {
+    const b = await json(req)
+    if (typeof b.text !== 'string' || b.text.length > 200_000) throw new Friendly(L('少了内容，或者太长了。', 'The text is missing or too long.'))
+    selfFiles()
+    editMemory(typeof b.was === 'string' ? b.was : memoryText(), b.text)
+    return selfFiles()
+  }],
   ['GET', /^\/v1\/made$/, () => ({ made: allMade() })],
   ['DELETE', /^\/v1\/made\/([\w-]+)$/, (_r, id) => (dropMade(id!), OK)],
   ['GET', /^\/v1\/ideas$/, () => ideas()],

@@ -617,6 +617,7 @@ impl App {
 
     pub(super) fn memory_list(&mut self, ui: &mut Ui) {
         let c = pal(ui);
+        self.own_cards(ui);
         label(tr("短短一句的习惯和喜好，它每次说话前都会看。你随时能改。", "Short notes on your habits and likes. It reads them before every reply, and you can change them any time."), theme::TEXT, 400, c.text_secondary).styled(|s| s.margin(Edges::new(4.0, 0.0, 4.0, 6.0))).show(ui);
         row().gap(8.0).show(ui, |ui| {
             let r = TextField::new().placeholder(tr("加一条，例如 我吃素", "Add one, like “I’m vegetarian”")).id(Id::new("new-memory")).styled(|s| s.grow(1.0)).show(ui, &mut self.notes.new);

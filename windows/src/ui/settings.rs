@@ -6,6 +6,7 @@ use super::library::within;
 use super::theme::{self, Choice, pal};
 use super::widgets::{Kind, Pill, check, column, fold, label, row, section, spring};
 use super::{App, Page};
+use crate::core::update::{self, Edition, Update};
 use crate::core::lang::{Language, tr};
 use crate::core::store::{AiForm, Task};
 use crate::core::*;
@@ -64,6 +65,8 @@ pub struct Settings {
     faces: Option<[Option<Image>; 8]>,
     /// 「AI」那一段展开着
     ai_open: bool,
+    /// 「自动更新」开着没有。看到时才去读
+    pub(super) auto_update: Option<bool>,
 }
 
 /// 现成的头像
@@ -253,6 +256,8 @@ impl App {
             });
             section(ui, tr("对话和服务器", "Chat and server"));
             block(ui, |ui| app.server_settings(ui));
+            section(ui, tr("关于", "About"));
+            block(ui, |ui| app.about_settings(ui));
         });
         let clear = Alert::new(tr("清空对话？", "Clear the chat?"))
             .message(tr("聊过的内容会全部删掉，找不回来。记忆、提醒和连接都会留着。", "The whole conversation is deleted for good. Memory, reminders and connectors stay."))
@@ -769,12 +774,60 @@ impl App {
                 self.store.pairing = Task::Idle;
             }
         });
-        let version = if version.is_empty() { tr("未知", "unknown") } else { &version };
-        setting(ui, tr("版本", "Version"), Some(tf!("服务器 {version}，这个窗口 {}", "Server {version}, this window {}", env!("CARGO_PKG_VERSION")).as_str()), |_| {});
+        // 一样的就不用写，关于里有
+        if !version.is_empty() && version != update::VERSION {
+            setting(ui, tr("服务器的版本", "Server version"), Some(tf!("{version}，和这个窗口的 {} 不一样", "{version}. This window is {}", update::VERSION).as_str()), |_| {});
+        }
         super::widgets::hairline(ui);
         setting(ui, tr("清空对话", "Clear chat"), Some(tr("记忆、提醒和连接都会留着。", "Memory, reminders and connectors stay.")), |ui| {
             if Pill::new(tr("清空", "Clear"), Kind::Grey).name(tr("清空对话", "Clear chat")).show(ui).clicked() {
                 self.settings.clearing = true;
+            }
+        });
+    }
+}
+
+impl App {
+    /// 版本、更新、源代码
+    fn about_settings(&mut self, ui: &mut Ui) {
+        let version = format!("OpenSync {}", update::VERSION);
+        let state = match &self.store.update {
+            Update::Off => match update::edition() {
+                Edition::Portable => tr("便携版不会自己更新。要新版就去下载新的，放在原来的位置，数据还在。", "The portable version doesn’t update itself. Download a newer one and put it in the same place. Your data stays.").to_string(),
+                _ => tr("这一份不会自己更新。用安装程序装的才会。", "This copy doesn’t update itself. Only one installed with the installer does.").into(),
+            },
+            Update::Idle => String::new(),
+            Update::Checking => tr("正在看有没有新版", "Checking for a new version").into(),
+            Update::Latest => tr("已经是最新的了", "You have the latest version").into(),
+            Update::Fetching(r, k) => tf!("正在下载 {}，{}%", "Downloading {}, {}%", r.version, (k * 100.0) as u32),
+            Update::Ready(r) if !*self.settings.auto_update.get_or_insert_with(update::auto) => tf!("新版 {} 好了", "Version {} is ready", r.version),
+            Update::Ready(r) => tf!("新版 {} 好了，下次退出时会自己换上", "Version {} is ready and installs the next time you quit", r.version),
+            Update::Failed(e) => e.clone(),
+        };
+        let (off, ready) = (self.store.update == Update::Off, matches!(self.store.update, Update::Ready(_)));
+        let busy = matches!(self.store.update, Update::Checking | Update::Fetching(..));
+        setting(ui, &version, (!state.is_empty()).then_some(state.as_str()), |ui| {
+            let (text, name) = if off { (tr("看新版", "See releases"), tr("看新版", "See releases")) } else if ready { (tr("现在换上", "Restart now"), tr("现在换上", "Restart now")) } else { (tr("检查更新", "Check"), tr("检查更新", "Check for updates")) };
+            if Pill::new(text, Kind::Grey).name(name).id(Id::new("update-now")).busy(busy).show(ui).clicked() && !busy {
+                if off {
+                    ui.open_url(format!("{}/releases", update::REPO));
+                } else if ready {
+                    self.renew(ui);
+                } else {
+                    self.store.check_update();
+                }
+            }
+        });
+        if !off {
+            let mut on = *self.settings.auto_update.get_or_insert_with(update::auto);
+            if Switch::new(tr("自动更新", "Update automatically")).description(tr("有新版就自己下好，等你退出时换上。只会装签过名的官方版本。", "Downloads new versions and installs them when you quit. Only signed official versions are installed.")).id(Id::new("auto-update")).show(ui, &mut on).changed() {
+                self.settings.auto_update = Some(on);
+                update::set_auto(on);
+            }
+        }
+        setting(ui, tr("源代码", "Source code"), Some(tr("开源，AGPL-3.0 许可。改了再给别人用，也要公开源代码。", "Open source under the AGPL-3.0. If you change it and offer it to others, your source must be open too.")), |ui| {
+            if Pill::new("GitHub", Kind::Grey).name(tr("在 GitHub 上看源代码", "See the source code on GitHub")).show(ui).clicked() {
+                ui.open_url(update::REPO);
             }
         });
     }

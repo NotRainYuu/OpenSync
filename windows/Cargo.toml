@@ -1,9 +1,9 @@
 [package]
 name = "opensync"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2024"
 description = "OpenSync for Windows"
-license = "MIT"
+license = "AGPL-3.0-only"
 publish = false
 
 [lib]
@@ -21,6 +21,8 @@ ureq = { version = "3", features = ["json"] }
 # 通话的长连接。ureq 已经带着这两个，这里只是直接用
 rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
 webpki-roots = "1"
+# 验新版的签名。rustls 已经带着它
+aws-lc-rs = { version = "1", default-features = false, features = ["aws-lc-sys"] }
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.61", features = [
@@ -92,6 +94,10 @@ debug = false
 [profile.dev]
 debug = "line-tables-only"
 incremental = false
+
+# 安装程序、便携版的外壳、卸载程序。和窗口分开，只有几百 KB
+[workspace]
+members = ["setup"]
 
 [profile.release]
 lto = "thin"

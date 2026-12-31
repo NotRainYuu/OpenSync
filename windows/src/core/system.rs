@@ -6,8 +6,12 @@ use std::time::{Duration, Instant};
 use super::client::{Client, Server};
 use super::lang::{en, tr};
 
-pub(super) fn config(name: &str) -> Option<PathBuf> {
-    Some(PathBuf::from(std::env::var_os("LOCALAPPDATA")?).join("PersonalAgent").join(name))
+/// 这个程序存东西的地方。便携版的在它自己旁边，别的都在用户自己的文件夹里
+pub fn home() -> Option<PathBuf> {
+    super::update::portable_home().or_else(|| Some(PathBuf::from(std::env::var_os("LOCALAPPDATA")?).join("PersonalAgent")))
+}
+pub(crate) fn config(name: &str) -> Option<PathBuf> {
+    Some(home()?.join(name))
 }
 /// 这个程序存东西的文件夹：连着哪台服务器、钥匙、这台电脑上的几个开关
 pub fn folder() -> Option<PathBuf> {
@@ -137,6 +141,13 @@ impl Drop for Owned {
     }
 }
 
+/// 平常的端口空着就不用换；被占了就找下一个空的
+fn free_port() -> Option<u16> {
+    // 只在本机听的那种，绑 0.0.0.0 试不出来
+    let free = |p: u16| ["0.0.0.0", "127.0.0.1"].iter().all(|a| std::net::TcpListener::bind((*a, p)).is_ok());
+    if free(8787) { None } else { (8788..8808).find(|p| free(*p)) }
+}
+
 /// 找到正在运行的本机服务器；没有就启动一个
 pub fn find_or_start() -> Result<(Server, Option<Owned>), String> {
     if let Some(s) = local_server().filter(alive) {
@@ -147,6 +158,11 @@ pub fn find_or_start() -> Result<(Server, Option<Owned>), String> {
     if let Some(d) = data_dir() {
         _ = std::fs::create_dir_all(&d);
         cmd.env("AGENT_DATA", d);
+    }
+    // 另一个 OpenSync（装的和便携的）占着平常的端口：换一个。自己在 .env 里定过的不动
+    let fixed = std::env::var_os("PORT").is_some() || std::fs::read_to_string(dir.join(".env")).is_ok_and(|e| e.lines().any(|l| l.trim_start().starts_with("PORT")));
+    if let Some(p) = (!fixed).then(free_port).flatten() {
+        cmd.env("PORT", p.to_string());
     }
     cmd.arg("src/main.ts").env("AGENT_LANG", super::lang::code()).current_dir(&dir).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
     #[cfg(windows)]

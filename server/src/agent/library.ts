@@ -7,7 +7,9 @@ import { clip, dateText, isPicture, oneLine } from '../util.ts'
 import { fileText } from './files.ts'
 import { scrub } from './guard.ts'
 import { cardText, terms } from './history.ts'
+import { strange } from '../tools/memory.ts'
 import { onEnd } from './hooks.ts'
+import { GROUP_NAMES, groupOf } from './self.ts'
 import { secretish } from './secret.ts'
 import { listed } from './wording.ts'
 
@@ -145,7 +147,9 @@ async function study(force: boolean): Promise<number> {
   // 说到的那几页给全文，别的只给标题，免得同一件事开出两页
   const near = rank(talk.slice(0, 6000)).slice(0, 8).map((h) => h.page)
   const others = hub.db.pages.all().filter((p) => !near.some((n) => n.id === p.id)).sort((a, b) => b.at - a.at).slice(0, 80)
-  const gone = getMeta<Gone[]>(goneKey(), [])
+  const lost = getMeta<Gone[]>('gone:' + space, [])
+  const gone = [...getMeta<Gone[]>(goneKey(), []), ...lost]
+  const facts = hub.db.memories.all().slice(-120)
   const out = await ai.ask(
     `你在替一个私人助理整理资料库。资料库一页只讲一件事：一个人、一个项目、一件在办的事、一个常去的地方、一类喜好、一份以后要用的资料。
 看完新的对话，把以后用得上的写进去：
@@ -158,9 +162,16 @@ async function study(force: boolean): Promise<number> {
 ${lang() === 'en' ? 'title、text 和 keys 用英文写；用户说的是中文或别的语言，就用那种语言。已经有的页照它原来的语言。\n' : ''}
 只回一个 JSON 数组，最多 6 项，每项：
 {"id":"要更新的那页的编号，新的一页不写","title":"短标题","kind":"${KINDS.join('、')} 之一","text":"整页的内容","keys":["别的叫法、简称、外文名、相关的词，用户以后可能会这么说，5 到 10 个"]}
-某一页说的已经全都不对了，写 {"id":"编号","delete":true}。`,
+某一页说的已经全都不对了，写 {"id":"编号","delete":true}。
+
+它还有一份 MEMORY.md，一句话一条，每次说话前都会看。同一个数组里还可以放这两种，加起来最多 5 条：
+{"remember":"一句完整的话，尽量用用户的原话","group":"${GROUP_NAMES.join('、')} 之一","id":"要换掉的那条的编号，没有就不写"}
+{"done":"「${GROUP_NAMES[2]}」里已经了结的那条的编号"}
+- 只写用户自己说过、以后每次聊天都用得上的：关于这个人的事实、喜好和习惯
+- 「${GROUP_NAMES[2]}」写答应过的、在等的、有期限的，写上日期。了结了就写 done
+- 已经有的不重复写；用户删掉的不写；一时的事、细节放资料库，不放这里`,
     `今天：${dateText(Date.now())}
-${near.length ? `\n说到的几页，全文：\n${near.map((p) => `[${p.id}] ${p.title}（${p.kind}）\n${p.text}\n别的叫法：${p.keys.join('、')}`).join('\n\n')}\n` : ''}${others.length ? `\n别的页：\n${others.map((p) => `[${p.id}] ${p.title}`).join('\n')}\n` : ''}${gone.length ? `\n用户删掉的，不要再写：\n${gone.map((g) => '- ' + oneLine(g.text, 80)).join('\n')}\n` : ''}
+${near.length ? `\n说到的几页，全文：\n${near.map((p) => `[${p.id}] ${p.title}（${p.kind}）\n${p.text}\n别的叫法：${p.keys.join('、')}`).join('\n\n')}\n` : ''}${others.length ? `\n别的页：\n${others.map((p) => `[${p.id}] ${p.title}`).join('\n')}\n` : ''}${facts.length ? `\nMEMORY.md 现在有的：\n${facts.map((m) => `[${m.id}]（${GROUP_NAMES[['about', 'likes', 'open'].indexOf(m.group ?? 'about')]}）${m.text}`).join('\n')}\n` : ''}${gone.length ? `\n用户删掉的，不要再写：\n${gone.map((g) => '- ' + oneLine(g.text, 80)).join('\n')}\n` : ''}
 新的对话：
 ${talk}`,
     AbortSignal.timeout(180_000),
@@ -187,18 +198,54 @@ ${talk}`,
       done.push(save({ ...d, id: old?.id }, L(`${dateText(Date.now())}聊天时整理的`, `Noted from the chat on ${dateText(Date.now())}`), { outside: outside || old?.outside }).title)
     } catch {}
   }
+  keep(out, mine.map((i) => i.text ?? '').join('\n'), outside ? '' : talk, lost)
   if (done.length) hub.log({ kind: 'write', title: L('整理进资料库：', 'Added to the library: ') + listed(done) })
   return done.length
 }
 
+/** 整理时顺手更新 MEMORY.md。每次说话都带着的，所以只收你说过的；还没完的事也可以是它答应你的 */
+function keep(out: string, mine: string, talk: string, gone: Gone[]) {
+  const has = (from: string, w: string[]) => w.filter((x) => from.toLowerCase().includes(x)).length >= w.length * 0.6
+  const known = [...hub.db.memories.all().map((m) => ({ id: m.id, w: new Set(terms(m.text)) })), ...gone.map((g) => ({ id: '', w: new Set(terms(g.text)) }))]
+  const added: string[] = []
+  let n = 0
+  for (const d of objects(out)) {
+    if (n >= 5) break
+    if (typeof d.done === 'string') {
+      // 只划掉「还没完的」，你亲手写的不动
+      const m = hub.db.memories.get(d.done)
+      if (m?.group === 'open' && !byHand(m.from)) hub.deleteMemory(m.id), n++
+      continue
+    }
+    if (typeof d.remember !== 'string') continue
+    const text = oneLine(d.remember, 200).trim()
+    const group = groupOf(d.group) ?? 'about'
+    const was = typeof d.id === 'string' ? hub.db.memories.get(d.id) : undefined
+    const w = terms(text.replace(/^用户|^(the )?user(['’]s)?\b/i, ''))
+    if (w.length < 2 || text.length > 160 || secretish(text) || strange(text) || (was && byHand(was.from))) continue
+    if (!has(mine, w) && !(group === 'open' && has(talk, w))) continue
+    if (known.some((k) => k.id !== was?.id && w.filter((x) => k.w.has(x)).length >= w.length * 0.7)) continue
+    const m = hub.putMemory({ id: was?.id ?? uid('n'), text, ...(group === 'about' ? {} : { group }), from: L(`${dateText(Date.now())}聊天时记的`, `Noted in the chat on ${dateText(Date.now())}`), at: Date.now() })
+    known.push({ id: m.id, w: new Set(w) })
+    added.push(text)
+    n++
+  }
+  if (added.length) hub.log({ kind: 'write', title: L('记进 MEMORY.md：', 'Added to MEMORY.md: ') + listed(added) })
+}
+/** 你亲手写的、改的。写的时候可能是另一种语言 */
+const byHand = (from: string) => /写的$|改的$|by you\b/i.test(from)
+
 /** 模型有时在前后多写几句，或者写到一半断了：能认出几页就要几页 */
 export function parse(s: string): (Draft & { delete?: boolean })[] {
+  return objects(s).filter((x) => x.delete || (typeof x.title === 'string' && typeof x.text === 'string')).map((x) => ({ ...x, id: typeof x.id === 'string' ? x.id : undefined, keys: Array.isArray(x.keys) ? x.keys : undefined }))
+}
+function objects(s: string): Record<string, any>[] {
   const t = s.slice(s.indexOf('['))
-  const ok = (v: unknown) => (Array.isArray(v) ? v : [v]).filter((x) => x && typeof x === 'object' && (x.delete || (typeof x.title === 'string' && typeof x.text === 'string'))).map((x) => ({ ...x, id: typeof x.id === 'string' ? x.id : undefined, keys: Array.isArray(x.keys) ? x.keys : undefined }))
+  const ok = (v: unknown) => (Array.isArray(v) ? v : [v]).filter((x) => x && typeof x === 'object' && !Array.isArray(x)) as Record<string, any>[]
   try {
     return ok(JSON.parse(t.slice(0, t.lastIndexOf(']') + 1)))
   } catch {}
-  const out = []
+  const out: Record<string, any>[] = []
   for (let from = t.indexOf('{'); from >= 0; from = t.indexOf('{', from + 1)) {
     for (let to = t.indexOf('}', from); to >= 0; to = t.indexOf('}', to + 1)) {
       try {

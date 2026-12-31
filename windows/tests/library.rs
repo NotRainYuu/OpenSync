@@ -198,3 +198,53 @@ fn rich_answers() {
         s.shot(&format!("rich-{name}.png"));
     }
 }
+
+#[test]
+fn its_own_two_files() {
+    for (name, size, dark) in [("wide-dark", WIDE, true), ("narrow-light", NARROW, false)] {
+        let mut s = Stage::new(size, dark);
+        s.open(Page::Memory);
+        s.click("一直记着的");
+        s.rest();
+        s.shot(&format!("own-cards-{name}.png"));
+        s.click("人设，SOUL.md");
+        s.rest();
+        s.shot(&format!("own-soul-{name}.png"));
+        s.click("改一下");
+        s.rest();
+        s.shot(&format!("own-edit-{name}.png"));
+        s.click("不改了");
+        s.key(Modifiers::NONE, Key::Escape);
+        s.rest();
+        s.click("记忆，MEMORY.md");
+        s.rest();
+        s.shot(&format!("own-memory-{name}.png"));
+    }
+}
+
+#[test]
+fn its_files_are_saved_and_follow_along() {
+    let f = Fake::start();
+    let files = |soul: &str, at: f64, memory: &str| json!({ "soul": { "text": soul, "at": at, "by": "you" }, "memory": { "text": memory, "at": 1 }, "folder": "C:\\data" });
+    f.reply("/v1/self", 200, files("# SOUL.md\n\n话少一点。", 0.0, "# MEMORY.md\n\n## 喜好\n- 不吃香菜"), 0);
+    f.reply("/v1/self/soul", 200, files("# SOUL.md\n\n话少一点。再幽默一点。", NOW, "# MEMORY.md"), 0);
+    f.reply("/v1/self/memory", 200, files("# SOUL.md", NOW, "# MEMORY.md\n\n## 喜好\n- 不吃香菜\n- 爱喝茶"), 0);
+    let (mut s, f) = join(WIDE, f);
+    s.open(Page::Memory);
+    s.click("一直记着的");
+    s.click("人设，SOUL.md");
+    until(&mut s, |s| matches!(s.app.store.own, Task::Done(_)));
+    s.rest();
+    s.click("改一下");
+    s.key(Modifiers::COMMAND, Key::End);
+    s.type_text("再幽默一点。");
+    s.click("存好");
+    assert_eq!(f.wait("PUT", "/v1/self/soul")["text"], "# SOUL.md\n\n话少一点。再幽默一点。");
+    s.key(Modifiers::NONE, Key::Escape);
+    s.rest();
+    s.click("记忆，MEMORY.md");
+    s.rest();
+    // 它自己又改了：开着的跟着换
+    f.push(json!({ "type": "soul", "soul": { "text": "# SOUL.md\n\n新的", "at": NOW, "by": "it" } }));
+    until(&mut s, |s| s.app.store.state.soul.by == "it");
+}

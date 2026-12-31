@@ -2039,8 +2039,9 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "opensync"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
+ "aws-lc-rs",
  "rustls",
  "serde",
  "serde_json",
@@ -2050,6 +2051,17 @@ dependencies = [
  "windows",
  "windows-core",
  "windows-sys 0.61.2",
+ "winresource",
+]
+
+[[package]]
+name = "opensync-setup"
+version = "1.1.0"
+dependencies = [
+ "ruzstd",
+ "serde",
+ "serde_json",
+ "windows",
  "winresource",
 ]
 
@@ -2593,6 +2605,15 @@ name = "rustversion"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+
+[[package]]
+name = "ruzstd"
+version = "0.9.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "69e4ce4a039f42bf25920b95667e4d789e98749ab11bbb8d2c2936f788421bb5"
+dependencies = [
+ "twox-hash",
+]
 
 [[package]]
 name = "scoped-tls"
@@ -3172,6 +3193,12 @@ checksum = "d2df906b07856748fa3f6e0ad0cbaa047052d4a7dd609e231c4f72cee8c36f31"
 dependencies = [
  "core_maths",
 ]
+
+[[package]]
+name = "twox-hash"
+version = "2.1.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "86a801b3cea342a06d468c8710662aa29e5e05e4f5c0d62f00bbb7f2ad7941c2"
 
 [[package]]
 name = "uds_windows"

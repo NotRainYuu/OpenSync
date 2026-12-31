@@ -667,7 +667,7 @@ const NEVER: &[(&str, &[&str])] = &[
     ("这会毁掉系统的恢复办法，不跑。", &["disable-computerrestore", "vssadmin", "wbadmin", "win32_shadowcopy", "cipher /w", "bcdedit", "reagentc", "bootrec"]),
     ("这会关掉系统的安全防护，不跑。", &["-mppreference", "advfirewall", "netfirewallprofile", "netsh firewall", "enablelua", "disableantispyware", "set-executionpolicy"]),
     ("命令是藏起来的，看不出要做什么，不跑。", &["-encodedcommand", "-enc ", "-ec ", "frombase64string", "[scriptblock]::create", "::frombase64"]),
-    (OURS, &["personalagent", "agent_token", "agent_data"]),
+    (OURS, &["personalagent", "opensync-data", "agent_token", "agent_data"]),
     ("这会碰到密码、登录信息或者 OpenSync 自己的数据，不跑。", &["login data", "\\.ssh", "/.ssh", "cmdkey", "vaultcmd", "credentialmanager", "mimikatz", "lsass", "comsvcs", "dpapi", "unprotect(", "key4.db", "logins.json"]),
 ];
 const OURS: &str = "这是 OpenSync 自己的数据，命令不能碰。";

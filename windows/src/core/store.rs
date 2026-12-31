@@ -16,6 +16,8 @@ use super::live::{self, Frame, Input, Line, News, Order, Scene, Size, Wire};
 use super::model::*;
 use super::pc::{self, Hub, notices};
 use super::system::{self, Owned};
+use super::thanks::Thanks;
+use super::update::{self, Update};
 use super::voice::{self, Call};
 use crate::tf;
 
@@ -144,6 +146,8 @@ enum Msg {
     AiTest(u64, Task<AiTest>),
     AiSaved(u64, Task<()>),
     Models(u64, Task<Vec<String>>),
+    Own(Task<OwnFiles>),
+    Update(Update),
     Library(Task<Vec<Entry>>),
     Learned(Task<usize>),
     Ideas(Task<Ideas>),
@@ -300,6 +304,13 @@ pub struct Store {
     /// 资料库里的每一页，新的在前面。打开那一页才去取
     pub library: Task<Vec<Entry>>,
     /// 正在整理；好了是改了几页
+    /// SOUL.md 和 MEMORY.md，打开看时才取
+    pub own: Task<OwnFiles>,
+    /// 有没有新版，下到哪了
+    pub update: Update,
+    updater: Option<Sender<()>>,
+    /// 用了多久，请没请过你点星。测试里没有
+    pub thanks: Option<Thanks>,
     pub learning: Task<usize>,
     /// 「点子」页。打开那一页才去取
     pub ideas: Task<Ideas>,
@@ -396,6 +407,12 @@ impl Store {
     pub fn new() -> Self {
         let mut s = Self::empty(false);
         s.keep = true;
+        s.thanks = Some(Thanks::load());
+        if update::can() && let Some(from) = update::Source::official() {
+            let post = s.post.clone();
+            s.update = Update::Idle;
+            s.updater = Some(update::watch(from, move |u| post.send(Msg::Update(u))));
+        }
         s.find_server();
         s
     }
@@ -436,6 +453,10 @@ impl Store {
             voices: Task::Idle,
             library: Task::Idle,
             learning: Task::Idle,
+            own: Task::Idle,
+            update: Update::Off,
+            updater: None,
+            thanks: None,
             ideas: Task::Idle,
             found: Task::Idle,
             finding: String::new(),
@@ -1137,6 +1158,52 @@ impl Store {
             }))
         });
     }
+    /// 现在就看有没有新版
+    pub fn check_update(&mut self) {
+        if let Some(u) = &self.updater {
+            self.update = Update::Checking;
+            _ = u.send(());
+        }
+    }
+
+    // ---------- 它自己的两个文件 ----------
+
+    pub fn ask_own(&mut self) {
+        if self.server.is_none() {
+            // 只看样子的时候没有服务器，照手上的数据拼一份
+            self.own = Task::Done(self.sample_own());
+            return;
+        }
+        if !matches!(self.own, Task::Done(_)) {
+            self.own = Task::Busy;
+        }
+        self.background(|c, post| post.send(Msg::Own(own(c.get("/v1/self")))));
+    }
+    /// 存一份。`was` 是打开时的样子：改的时候它又记了新的，也不会丢
+    pub fn save_own(&mut self, which: OwnFile, text: String, was: String) {
+        if self.server.is_none() {
+            return;
+        }
+        let (path, now) = match which {
+            OwnFile::Soul => ("/v1/self/soul", json!({ "text": text })),
+            OwnFile::Memory => ("/v1/self/memory", json!({ "text": text, "was": was })),
+        };
+        self.background(move |c, post| match c.send("PUT", path, &now) {
+            Ok(v) => post.send(Msg::Own(Task::Done(v))),
+            Err(e) => post.fail(e),
+        });
+    }
+    fn sample_own(&self) -> OwnFiles {
+        let s = &self.state;
+        let part = |head: &str, want: Option<&str>| {
+            let list: Vec<String> = s.memories.iter().filter(|m| m.group.as_deref() == want).map(|m| format!("- {}", m.text)).collect();
+            (!list.is_empty()).then(|| format!("\n\n## {head}\n{}", list.join("\n")))
+        };
+        let parts = [part(tr("关于你", "About you"), None), part(tr("喜好", "Preferences"), Some("likes")), part(tr("还没完的事", "Open items"), Some("open"))];
+        let at = s.memories.iter().map(|m| m.at).fold(0.0, f64::max);
+        OwnFiles { soul: s.soul.clone(), memory: FileText { text: format!("# MEMORY.md{}", parts.into_iter().flatten().collect::<String>()), at }, folder: String::new() }
+    }
+
     /// 编号空着就是新的一页
     pub fn save_entry(&self, e: &Entry) {
         let b = json!({ "title": e.title.trim(), "text": e.text.trim(), "kind": e.kind });
@@ -1815,6 +1882,8 @@ impl Store {
             }
             Msg::Voices(v) => self.voices = v,
             Msg::Library(v) => self.library = v,
+            Msg::Own(v) => self.own = v,
+            Msg::Update(v) => self.update = v,
             Msg::Learned(v) => self.learning = v,
             // 换一批没成，原来那些照样能用
             Msg::Ideas(Task::Failed(e)) if matches!(self.ideas, Task::Done(_)) => {
@@ -1916,6 +1985,7 @@ impl Store {
     }
 
     fn event(&mut self, e: Event) {
+        let mut changed = false;
         let s = &mut self.state;
         match e {
             Event::Item { mut item } => {
@@ -1955,8 +2025,14 @@ impl Store {
             Event::Goal { goal } => _ = upsert(&mut s.goals, goal, |g| &g.id),
             Event::GoalRemoved { id } => s.goals.retain(|g| g.id != id),
             Event::Activity { activity } => s.activities.insert(0, activity),
-            Event::Memory { memory } => _ = upsert(&mut s.memories, memory, |m| &m.id),
-            Event::MemoryRemoved { id } => s.memories.retain(|m| m.id != id),
+            Event::Memory { memory } => {
+                upsert(&mut s.memories, memory, |m| &m.id);
+                changed = true;
+            }
+            Event::MemoryRemoved { id } => {
+                s.memories.retain(|m| m.id != id);
+                changed = true;
+            }
             Event::Page { page } => {
                 if let Task::Done(l) = &mut self.library {
                     l.retain(|e| e.id != page.id);
@@ -1979,6 +2055,10 @@ impl Store {
             Event::Ideas(ideas) => self.ideas = Task::Done(ideas),
             Event::Grants { grants } => s.grants = grants,
             Event::Persona { persona } => s.persona = persona,
+            Event::Soul { soul } => {
+                s.soul = soul;
+                changed = true;
+            }
             Event::Prefs { prefs } => {
                 s.prefs = prefs;
                 self.mind_mode();
@@ -1999,6 +2079,10 @@ impl Store {
             }
             Event::Reset | Event::Unknown => {}
         }
+        // 正开着看的，跟着换成新的
+        if changed && matches!(self.own, Task::Done(_)) {
+            self.ask_own();
+        }
     }
 }
 
@@ -2013,6 +2097,12 @@ fn made_key(id: &str) -> String {
     format!("made/{id}")
 }
 
+fn own(r: Result<OwnFiles, Failure>) -> Task<OwnFiles> {
+    match r {
+        Ok(v) => Task::Done(v),
+        Err(e) => Task::Failed(if e.missing() { tr("服务器是旧的版本，还没有这两个文件。", "The server is an older version without these files.").into() } else { e.message }),
+    }
+}
 fn devices(c: &Client) -> Result<Vec<Device>, Failure> {
     #[derive(serde::Deserialize)]
     struct Reply {

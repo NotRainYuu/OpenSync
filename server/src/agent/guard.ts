@@ -130,7 +130,7 @@ const NEVER: [RegExp, zh: string, en: string][] = [
   [/\bio\.(directory|file)(info)?\]::delete|\bio\.(directory|file)info\b.*\.delete\(/i, '会直接删掉，不进回收站', 'deletes for good, skipping the Recycle Bin'],
   [/\brobocopy\b.*\/(mir|purge)\b/i, '会把目的地里多出来的文件全部删掉', 'deletes every extra file in the destination'],
   [/\breg(\.exe)?\s+(delete|import)\b|\bregedit(\.exe)?\b.*\s\/s\b|\bremove-item(property)?\b.*\b(hklm|hkcu|registry)\b/i, '会删系统设置', 'deletes system settings'],
-  [/personalagent|\bAGENT_(TOKEN|DATA)\b|\bsecret\.key\b|login data|cookies\b.*(chrome|edge)|\.ssh\b|\bcmdkey\b|vaultcmd|mimikatz|lsass/i, ...OWN_KEYS],
+  [/personalagent|opensync-data|\bAGENT_(TOKEN|DATA)\b|\bsecret\.key\b|login data|cookies\b.*(chrome|edge)|\.ssh\b|\bcmdkey\b|vaultcmd|mimikatz|lsass/i, ...OWN_KEYS],
 ]
 const slash = (s: string) => s.toLowerCase().replace(/[\\/]+/g, '/')
 /** 这里自己的服务器和数据。本机有很多种写法，所以主要看端口 */
@@ -154,7 +154,7 @@ export function never(command: string, cwd = '~'): string | undefined {
 /** 碰到我自己的数据和控制权：能自己点「同意」，问你就没意义了。哪一档都不做，点了也不做 */
 export const itself = (command: string) => {
   const c = command.replace(/[`^]/g, '')
-  return own(c) || /personalagent|\bAGENT_(TOKEN|DATA)\b|\bsecret\.key\b|["'\\/]?\bpersonal\w{0,4}\*/i.test(c)
+  return own(c) || /personalagent|opensync-data|\bAGENT_(TOKEN|DATA)\b|\bsecret\.key\b|["'\\/]?\bpersonal\w{0,4}\*/i.test(c)
 }
 /** 可能在绕到程序存东西的地方去。看不准，所以哪一档都先问你 */
 const HIDEOUT = /appdata|[\\/][^\s\\/]{1,6}~\d|\bpersona\w*|\bserver[\\/](src|data)\b|\bget-variable\b.*\benv\b|\[environment\]::/i

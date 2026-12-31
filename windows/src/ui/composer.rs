@@ -104,6 +104,7 @@ impl App {
         let style = Style::column().absolute(Some(0.0), None, Some(0.0), Some(0.0)).padding((16.0, 0.0, 16.0, 16.0)).align(Align::Center);
         ui.add(Node::new(id, style), |ui| {
             column().width(Len::FULL).max_width(theme::COLUMN).gap(8.0).show(ui, |ui| {
+                self.slip(ui);
                 self.strip(ui);
                 self.talk_bar(ui);
                 self.capsule(ui, hover);

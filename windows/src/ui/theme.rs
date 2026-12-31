@@ -333,7 +333,7 @@ fn from_words(s: &str) -> (Option<Background>, Vec<PathBuf>) {
 }
 
 fn file(name: &str) -> Option<PathBuf> {
-    Some(PathBuf::from(std::env::var_os("LOCALAPPDATA")?).join("PersonalAgent").join(name))
+    crate::core::system::config(name)
 }
 
 /// 在后台存设置。拖滑块时一秒有几十次，只写最后的样子

@@ -452,6 +452,24 @@ export interface Memory {
   /** 从哪来的，例如「你在 12 月 26 日说的」 */
   from: string
   at: number
+  /** 在 MEMORY.md 的哪一段。不写就是「关于你」 */
+  group?: MemoryGroup
+}
+export type MemoryGroup = 'about' | 'likes' | 'open'
+
+/** 它的人设，也是数据文件夹里的 SOUL.md */
+export interface Soul {
+  text: string
+  /** 什么时候改的。0 是还没改过 */
+  at: number
+  by: 'start' | 'you' | 'it'
+}
+/** 它自己的两个文件 */
+export interface SelfFiles {
+  soul: Soul
+  memory: { text: string; at: number }
+  /** 文件在服务器的哪个文件夹里 */
+  folder: string
 }
 
 /** 配对过的手机和电脑 */
@@ -606,6 +624,7 @@ export interface State {
   memories: Memory[]
   grants: Grant[]
   persona: Persona
+  soul: Soul
   prefs: Prefs
   ai: AiState
   browser: BrowserState
@@ -634,6 +653,7 @@ export type ServerEvent = { seq: number } & (
   | { type: 'madeRemoved'; id: string }
   | ({ type: 'ideas' } & Ideas)
   | { type: 'persona'; persona: Persona }
+  | { type: 'soul'; soul: Soul }
   | { type: 'prefs'; prefs: Prefs }
   | { type: 'ai'; ai: AiState }
   | { type: 'demo'; demo: boolean }

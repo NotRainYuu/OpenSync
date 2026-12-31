@@ -10,6 +10,7 @@ import { lanUrl, makeServer, pairCode } from './http.ts'
 import { hub } from './hub.ts'
 import './push.ts'
 import { startReminders } from './reminders.ts'
+import { sync } from './agent/self.ts'
 import { L } from './lang.ts'
 
 if (process.argv.includes('--demo')) hub.setDemo(true)
@@ -22,6 +23,7 @@ server.on('error', (e: NodeJS.ErrnoException) => {
 server.listen(PORT, HOST, () => {
   // 同一台电脑上的 Windows 客户端靠它找到服务器
   writeFileSync(join(DATA, 'local.json'), JSON.stringify({ url: localUrl, token: TOKEN }), { mode: 0o600 })
+  sync()
   recoverLinks()
   recover()
   startTelegram()

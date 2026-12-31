@@ -1,0 +1,20 @@
+# Changelog
+
+The first two lines of each version are shown in OpenSync when that version is ready to install.
+
+## 1.1.0
+
+> It keeps itself up to date, and you can read and edit its SOUL.md and MEMORY.md.
+> 会自己更新了。它的人设 SOUL.md 和记忆 MEMORY.md，你能直接看、直接改。
+
+- An installer that keeps OpenSync up to date. Updates are signed, install when you quit, and can be turned off in Settings → About.
+- `OpenSync-Portable.exe`: one file, nothing to install, never updates itself, and keeps its data next to it.
+- `SOUL.md` (what it is like and how it treats you) and `MEMORY.md` (what it always keeps in mind) are real files. Edit them in Library → Memory or in any text editor. It may adjust its own SOUL.md and tells you when it does.
+- After a chat it also tidies up MEMORY.md, including things you are still waiting for.
+- `AGENTREADME.md` tells an AI agent how to install OpenSync for you.
+- The license is now AGPL-3.0. Version 1.0.0 stays under the MIT License.
+
+## 1.0.0
+
+> The first public version.
+> 第一个公开版本。

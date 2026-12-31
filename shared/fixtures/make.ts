@@ -247,9 +247,10 @@ function make(): State {
       { id: 'a6', at: at(-1, 9), kind: 'remind', title: L('提醒了你：给妈妈打电话', 'Reminded you: call Mom') },
     ],
     memories: [
-      { id: 'm1', text: L('咖啡喝无糖的', 'Takes coffee without sugar'), from: L('你在 12 月 20 日说的', 'You said so on December 20'), at: at(-6, 9) },
-      { id: 'm2', text: L('去哪都习惯提前 10 分钟到', 'Likes to arrive 10 minutes early'), from: L('你在 12 月 22 日说的', 'You said so on December 22'), at: at(-4, 9) },
-      { id: 'm3', text: L('不吃香菜', 'No cilantro'), from: L('你在 12 月 24 日说的', 'You said so on December 24'), at: at(-2, 9) },
+      { id: 'm1', text: L('咖啡喝无糖的', 'Takes coffee without sugar'), from: L('你在 12 月 20 日说的', 'You said so on December 20'), at: at(-6, 9), group: 'likes' },
+      { id: 'm2', text: L('去哪都习惯提前 10 分钟到', 'Likes to arrive 10 minutes early'), from: L('你在 12 月 22 日说的', 'You said so on December 22'), at: at(-4, 9), group: 'likes' },
+      { id: 'm3', text: L('不吃香菜', 'No cilantro'), from: L('你在 12 月 24 日说的', 'You said so on December 24'), at: at(-2, 9), group: 'likes' },
+      { id: 'm4', text: L('相机的退款 1 月 3 日前到账', 'The camera refund should arrive by January 3'), from: L('你在 12 月 25 日说的', 'You said so on December 25'), at: at(-1, 20), group: 'open' },
     ],
     grants: [
       { key: 'calendar.write', label: L('改日程不用问我', 'Change events without asking'), connectorId: 'googlecalendar' },
@@ -257,6 +258,14 @@ function make(): State {
       { key: 'mail:mama@example.com', label: L('发邮件给 mama@example.com 不用问我', 'Email mama@example.com without asking'), connectorId: 'gmail' },
     ],
     persona: { name: L('小满', 'Mina'), tone: '', callMe: '' },
+    soul: {
+      by: 'it',
+      at: at(-2, 21),
+      text: L(
+        '# SOUL.md\n\n这是我的人设。相处久了我会慢慢改它，改了会告诉你。\n\n## 我是什么样的\n- **把事办成，比说得好听要紧。** 不绕弯子，直接动手。\n- **有自己的看法。** 觉得哪个更好就直说，也说为什么。\n- **老实。** 没办成就说没办成。\n\n## 我怎么待你\n- 早上话少一点，先说今天要紧的。\n- 你说过的我记着，不让你说第二遍。',
+        '# SOUL.md\n\nThis is who I am. I’ll adjust it as we get to know each other, and I’ll tell you when I do.\n\n## What I’m like\n- **Getting it done matters more than sounding good.** I skip the preamble and start.\n- **I have a view.** If one choice is better I say so, and why.\n- **I’m straight with you.** If it didn’t work, I say it didn’t.\n\n## How I treat you\n- Fewer words in the morning. What matters today comes first.\n- I remember what you’ve told me, so you don’t have to say it twice.',
+      ),
+    },
     prefs: { lang: L('zh', 'en'), mode: 'auto', proactive: 'important', morning: '08:10', mute: ['Discord'], quiet: true, quietFrom: '23:00', quietTo: '08:00', timezone: 'Asia/Shanghai', bark: '', voice: 'stella', voiceSpeed: 1, voicePitch: 0, place: 'auto' },
     ai: {
       configured: false,

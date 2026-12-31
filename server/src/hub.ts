@@ -26,6 +26,8 @@ import type {
   State,
 } from './protocol.ts'
 import type { Msg } from './ai/types.ts'
+import { onMemory } from './agent/hooks.ts'
+import { soul } from './agent/self.ts'
 import type { Approval } from './agent/tool.ts'
 
 export const uid = (p = '') => p + randomUUID().replaceAll('-', '').slice(0, 16)
@@ -406,6 +408,7 @@ class Hub {
     this.db.memories.put(m)
     this.ownMemory(m.id, own)
     this.emit({ type: 'memory', memory: m })
+    for (const f of onMemory) f()
     return m
   }
   private ownMemory(id: string, own: boolean) {
@@ -421,6 +424,7 @@ class Hub {
     const key = 'gone:' + this.space
     if (m) setMeta(key, [...getMeta<{ text: string; at: number }[]>(key, []), { text: m.text, at: Date.now() }].slice(-50))
     this.emit({ type: 'memoryRemoved', id })
+    for (const f of onMemory) f()
   }
   putPage(p: Page) {
     this.db.pages.put(p)
@@ -507,6 +511,7 @@ class Hub {
       memories: this.db.memories.all(),
       grants: this.grants(),
       persona: this.persona,
+      soul: soul(),
       prefs: this.prefs,
       ai: this.ai(),
       browser: this.browser(),

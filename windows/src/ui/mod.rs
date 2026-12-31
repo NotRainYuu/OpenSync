@@ -14,6 +14,7 @@ mod library;
 mod links;
 mod made;
 mod mode;
+mod own;
 mod pages;
 mod pair;
 mod pc;
@@ -21,6 +22,7 @@ mod search;
 mod settings;
 mod shell;
 mod single;
+mod slip;
 pub mod text;
 pub mod theme;
 pub mod widgets;
@@ -138,6 +140,8 @@ pub struct App {
     editor: pages::Editor,
     notes: pages::Notes,
     library: library::Library,
+    own: own::Own,
+    slips: slip::Slips,
     goals: goals::Goals,
     /// 上一次看「点子」时问过没有
     ideas_asked: bool,
@@ -209,6 +213,8 @@ impl App {
             editor: Default::default(),
             notes: Default::default(),
             library: Default::default(),
+            own: Default::default(),
+            slips: Default::default(),
             goals: Default::default(),
             ideas_asked: false,
             ask: Default::default(),
@@ -246,6 +252,7 @@ impl App {
         self.services = Default::default();
         self.editor = Default::default();
         self.notes = Default::default();
+        self.own = Default::default();
         self.goals = Default::default();
         self.ideas_asked = false;
         self.ask = Default::default();
@@ -340,6 +347,7 @@ impl App {
             self.leave_alert(ui);
             self.editor_sheet(ui);
             self.goal_sheet(ui);
+            self.own_sheet(ui);
             self.ask_alert(ui);
             self.pair_sheet(ui);
             self.search_sheet(ui);

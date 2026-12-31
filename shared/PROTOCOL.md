@@ -29,7 +29,10 @@
 | POST | /v1/reminders | `{text, at, repeat?, kind?}` → `Reminder` |
 | PATCH / DELETE | /v1/reminders/:id | `{text?, at?, repeat?: string 或 null, paused?, task?, condition?}` |
 | PATCH / DELETE | /v1/goals/:id | `GoalChange` → `Goal`。`steps` 要给全：带 `id` 的是原来那步，没有的是新加的，没列出来的就删掉。`state: 'active'` 是开始或继续 |
-| POST / PATCH / DELETE | /v1/memories(/:id) | `{text}` |
+| POST / PATCH / DELETE | /v1/memories(/:id) | `{text}`。`Memory.group` 是它在 MEMORY.md 里的哪一节：`about` 关于你、`likes` 喜好、`open` 还没完的事 |
+| GET | /v1/self | 它自己的两个文件 → `SelfFiles`：SOUL.md 和 MEMORY.md 的正文，还有它们在服务器上的位置 |
+| PUT | /v1/self/soul | `{text}` 换掉 SOUL.md，最多 6000 字；空的就是换回原来的 |
+| PUT | /v1/self/memory | `{text, was}` 改 MEMORY.md。`was` 是打开时看到的那一份：只动你改过的行，中间它自己记下的不会丢 |
 | GET | /v1/library | `{pages: Page[]}` 资料库，新的在前。不在 `State` 里，打开那一页才取；之后的变化从事件流来：`{type:'page', page}`、`{type:'pageRemoved', id}` |
 | POST / PATCH / DELETE | /v1/library(/:id) | `{title, text, kind?, keys?}`，`kind` 是 人、项目、事情、地点、喜好、资料 之一 |
 | POST | /v1/library/learn | 把还没整理的对话现在就整理进资料库 → `{changed: 几页}` |
@@ -62,6 +65,7 @@
 
 - 客户端先取 `State`，再从 `state.seq` 开始接事件流。断线后带最后的 `seq` 重连；收到 `reset` 就重新取 `State`。
 - `item` 事件是整条替换；`delta` 只在 `streaming` 的消息末尾追加文字。
+- 人设：`State.soul` 是 SOUL.md 现在的样子，变了会来 `{type:'soul', soul}`。服务器的数据文件夹里真的有 `SOUL.md` 和 `MEMORY.md`，在外面用编辑器改了，下一次说话前会读进来。
 - 图片：服务器看文件开头认格式，只有 JPEG、PNG、WebP、GIF 会当图片给 AI 看。一条消息最多 10 个附件。
 - 推荐的东西：卡片 `type: 'links'`，每样有名字、网址，封面 `image` 在这个服务器上（要带授权头），没有就不留空位。封面可能晚一点才来，整张卡片会再发一次。点一下在系统浏览器里打开 `url`。
 - 做好的东西：卡片 `type: 'made'`，内容在 `made` 里。`kind: 'app'` 是小工具，「打开」就是在系统浏览器里打开 `服务器地址 + link`（不用授权头，链接里带着钥匙）；其他的用 `made.file` 下载（要带授权头），存到「下载」再打开。`madeRemoved` 之后这张卡片还在对话里，打开会 404，显示「已经删掉了」。小工具的网页关在隔离的框里，它写的 `localStorage` 存到服务器（`/a/<id>/<钥匙>/data`），不经过 App。

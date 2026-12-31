@@ -98,14 +98,23 @@ It also makes files (PDF, Word, Excel, audio) and small web tools such as an exp
 
 **Memory and library.** What you mention is kept, and longer topics become pages. You can read, edit and delete all of it. Passwords, ID numbers and card numbers aren't stored.
 
+**SOUL.md and MEMORY.md.** Both are in **Library → Memory**. `SOUL.md` says what it is like and how it treats you. `MEMORY.md` is the short list it reads before every message: about you, what you like, and what is still open. Change them there or in any text editor, and it counts from the next message. It may adjust its own `SOUL.md`, for example after you tell it how you want to be treated, and says so when it does.
+
 ## 9. Your data
 
-- On Windows, everything is in `%LOCALAPPDATA%\PersonalAgent`. If you run the server from the source folder, it's in `server/data`.
+- On Windows, everything is in `%LOCALAPPDATA%\PersonalAgent`. The portable version keeps it in `OpenSync-Data\user`, next to the program. If you run the server from the source folder, it's in `server/data`.
 - Keys are stored encrypted, and the key for that is in the same folder. **Never share or upload that folder.**
 - What you write, and what it reads for you, goes to the AI provider you chose.
 - Windows may ask whether Node.js may use the network. You only need to allow it if you want to connect a phone. The app works without it.
 
-## 10. Run it on your own server
+## 10. Updates
+
+- **Installed version:** it looks for a new version every few hours, downloads it in the background and installs it when you quit. A small card says when one is ready, and you can restart right away. Only versions signed by this project are installed. If a new version doesn't start, the old one comes back.
+- Turn it off, or check now, in **Settings → About**.
+- **Portable version:** it never updates itself. Quit it and replace `OpenSync-Portable.exe` with a newer one. Your data stays.
+- **Remove it:** Windows Settings → Apps → OpenSync. Your data stays unless you tick the box.
+
+## 11. Run it on your own server
 
 Then it keeps working while your PC is off. You need an Ubuntu server, a domain that points to it, and ports 80 and 443 open.
 

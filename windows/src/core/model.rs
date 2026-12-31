@@ -842,6 +842,46 @@ pub struct Memory {
     pub text: String,
     pub from: String,
     pub at: Millis,
+    /// 在 MEMORY.md 的哪一段：likes open，别的都算「关于你」
+    #[serde(default)]
+    pub group: Option<String>,
+}
+
+/// 它的人设。`by`：start 还没改过，you 你改的，it 它自己改的
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
+#[serde(default)]
+pub struct Soul {
+    pub text: String,
+    pub at: Millis,
+    pub by: String,
+}
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
+#[serde(default)]
+pub struct FileText {
+    pub text: String,
+    pub at: Millis,
+}
+/// 它自己的两个文件，和它们在服务器的哪个文件夹里
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
+#[serde(default)]
+pub struct OwnFiles {
+    pub soul: Soul,
+    pub memory: FileText,
+    pub folder: String,
+}
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum OwnFile {
+    #[default]
+    Soul,
+    Memory,
+}
+impl OwnFile {
+    pub fn name(self) -> &'static str {
+        match self {
+            OwnFile::Soul => "SOUL.md",
+            OwnFile::Memory => "MEMORY.md",
+        }
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Deserialize)]
@@ -1055,6 +1095,9 @@ pub struct State {
     #[serde(deserialize_with = "list")]
     pub grants: Vec<Grant>,
     pub persona: Persona,
+    /// 老的服务器没有这一项
+    #[serde(default)]
+    pub soul: Soul,
     pub prefs: Prefs,
     pub ai: Ai,
     /// 老的服务器没有这一项
@@ -1095,6 +1138,7 @@ pub enum Event {
     Ideas(Ideas),
     Grants { grants: Vec<Grant> },
     Persona { persona: Persona },
+    Soul { soul: Soul },
     Prefs { prefs: Prefs },
     Ai { ai: Ai },
     Demo { demo: bool },

@@ -19,6 +19,8 @@ export const onSms: (() => void)[] = []
 export const onEnd: ((why: 'idle' | 'stop' | 'halt') => void)[] = []
 /** 服务器刚启动，收拾没做完的 */
 export const onRecover: (() => void)[] = []
+/** 记住了、忘掉了一件事 */
+export const onMemory: (() => void)[] = []
 /** 目标往前走过几次。引擎用它判断一轮很长时是在往前走，还是在转圈 */
 export const plan = { moves: 0 }
 /** 正在和你语音通话：回答要念出来，快一点，不用长篇思考 */

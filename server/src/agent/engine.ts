@@ -19,6 +19,7 @@ import { brief, planAction, spoke } from './goals.ts'
 import { keepManner, line, mannerNote } from './manner.ts'
 import { onCall, onCard, onEnd, onRecover, onSaid, onTyped, plan, talking } from './hooks.ts'
 import { systemPrompt } from './prompt.ts'
+import { sync } from './self.ts'
 import { namesOut, stash } from './pass.ts'
 import { BREAK, Replies } from './replies.ts'
 import { secretish } from './secret.ts'
@@ -356,6 +357,8 @@ function system(): { text: string; epoch: number } {
   // 做到一半不换：刚记住的事已经在对话里了，换了反而要从头读一遍
   const old = getMeta(key, '')
   if (old && round.steps > 1 && !round.squeezed) return { text: old, epoch }
+  // 你可能刚在记事本里改过
+  sync()
   // 它自己新记下的事，对话里已经有了：先不改系统提示，不然前面的全部要重新读一遍
   const now = hub.db.memories.all()
   const was = old ? getMeta<Memory[] | null>('mem:' + hub.space, null) : null

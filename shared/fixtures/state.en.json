@@ -1698,19 +1698,29 @@
    "id": "m1",
    "text": "Takes coffee without sugar",
    "from": "You said so on December 20",
-   "at": 1797732000000
+   "at": 1797732000000,
+   "group": "likes"
   },
   {
    "id": "m2",
    "text": "Likes to arrive 10 minutes early",
    "from": "You said so on December 22",
-   "at": 1797904800000
+   "at": 1797904800000,
+   "group": "likes"
   },
   {
    "id": "m3",
    "text": "No cilantro",
    "from": "You said so on December 24",
-   "at": 1798077600000
+   "at": 1798077600000,
+   "group": "likes"
+  },
+  {
+   "id": "m4",
+   "text": "The camera refund should arrive by January 3",
+   "from": "You said so on December 25",
+   "at": 1798203600000,
+   "group": "open"
   }
  ],
  "grants": [
@@ -1733,6 +1743,11 @@
   "name": "Mina",
   "tone": "",
   "callMe": ""
+ },
+ "soul": {
+  "by": "it",
+  "at": 1798120800000,
+  "text": "# SOUL.md\n\nThis is who I am. I’ll adjust it as we get to know each other, and I’ll tell you when I do.\n\n## What I’m like\n- **Getting it done matters more than sounding good.** I skip the preamble and start.\n- **I have a view.** If one choice is better I say so, and why.\n- **I’m straight with you.** If it didn’t work, I say it didn’t.\n\n## How I treat you\n- Fewer words in the morning. What matters today comes first.\n- I remember what you’ve told me, so you don’t have to say it twice."
  },
  "prefs": {
   "lang": "en",
