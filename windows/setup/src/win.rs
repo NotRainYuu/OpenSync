@@ -4,7 +4,6 @@ use std::sync::atomic::{AtomicBool, AtomicU32, Ordering::Relaxed};
 use std::time::{Duration, Instant};
 
 use windows::Win32::Foundation::{CloseHandle, HWND, LPARAM, S_FALSE, S_OK, WAIT_OBJECT_0, WPARAM};
-use windows::Win32::Globalization::GetUserDefaultUILanguage;
 use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED, CoCreateInstance, CoInitializeEx, CoTaskMemFree, IPersistFile, STGM_READ};
 use windows::Win32::System::Diagnostics::ToolHelp::{CreateToolhelp32Snapshot, PROCESSENTRY32W, Process32FirstW, Process32NextW, TH32CS_SNAPPROCESS};
 use windows::Win32::System::Registry::{HKEY, HKEY_CURRENT_USER, KEY_WRITE, REG_DWORD, REG_OPTION_NON_VOLATILE, REG_SZ, RegCloseKey, RegCreateKeyExW, RegDeleteTreeW, RegSetValueExW};
@@ -15,12 +14,12 @@ use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::UI::WindowsAndMessaging::{HICON, IDCANCEL, IDOK, IMAGE_ICON, LR_DEFAULTSIZE, LR_SHARED, LoadImageW, SendMessageW, WM_USER};
 use windows::core::{HRESULT, HSTRING, Interface, PCWSTR, PWSTR};
 
-/// 界面用中文还是英文：先看 OpenSync 里选过的，没选过就跟着 Windows
+/// 界面用中文还是英文：先看 OpenSync 里选过的，没选过就自动
 pub fn chinese(home: &Path) -> bool {
     match std::fs::read_to_string(home.join("language.txt")).unwrap_or_default().trim() {
         "zh" => true,
         "en" => false,
-        _ => (unsafe { GetUserDefaultUILanguage() }) & 0x3ff == 4,
+        _ => crate::locale::chinese(),
     }
 }
 

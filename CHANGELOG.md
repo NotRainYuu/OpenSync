@@ -2,6 +2,13 @@
 
 The first two lines of each version are shown in OpenSync when that version is ready to install.
 
+## 1.1.1
+
+> It starts in English, or in Chinese if your PC is set up in Chinese.
+> 默认用英文，电脑是中文环境时自动用中文。
+
+- OpenSync now starts in English unless the PC is set up in Chinese (display language, or time zone together with keyboard or region format). Change it in Settings → Appearance → Language.
+
 ## 1.1.0
 
 > It keeps itself up to date, and you can read and edit its SOUL.md and MEMORY.md.

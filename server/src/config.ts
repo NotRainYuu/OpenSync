@@ -6,7 +6,7 @@ const root = resolve(import.meta.dirname, '..')
 if (existsSync(join(root, '.env'))) process.loadEnvFile(join(root, '.env'))
 const env = process.env
 
-export const VERSION = '1.1.0'
+export const VERSION = '1.1.1'
 export const DATA = resolve(env.AGENT_DATA || join(root, 'data'))
 export const FILES = join(DATA, 'files')
 mkdirSync(FILES, { recursive: true })

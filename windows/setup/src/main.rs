@@ -5,6 +5,7 @@
 //! 结束时的数字：0 好了，1 没装成，2 你取消了，3 OpenSync 还开着。
 #![windows_subsystem = "windows"]
 mod files;
+mod locale;
 mod names;
 mod win;
 
@@ -64,7 +65,10 @@ fn desktop() -> Option<PathBuf> {
 
 fn main() {
     let args = Args { all: std::env::args().skip(1).collect() };
-    let zh = win::chinese(&home());
+    // 便携版的设置在它自己旁边
+    let beside = || Some(std::env::current_exe().ok()?.parent()?.join(names::PORTABLE).join("user"));
+    let kept = if env!("KIND") == "portable" { beside().unwrap_or_else(home) } else { home() };
+    let zh = win::chinese(&kept);
     exit(match env!("KIND") {
         "portable" => portable(zh),
         "uninstall" => uninstall(&args, zh),

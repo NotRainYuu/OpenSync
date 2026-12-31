@@ -4,7 +4,12 @@
  */
 export type Lang = 'zh' | 'en'
 
-let now: Lang = process.env.AGENT_LANG === 'en' ? 'en' : 'zh'
+/** 开它的程序或者 .env 里定的 */
+export const told = (): Lang | undefined => (['zh', 'en'] as const).find((l) => l === process.env.AGENT_LANG)
+/** 没人定过：平时是英文，这台电脑是中文环境才用中文。设备连上来以后会说它用哪种 */
+export const guess = (locale = Intl.DateTimeFormat().resolvedOptions().locale): Lang => (/^zh\b/i.test(locale) ? 'zh' : 'en')
+
+let now: Lang = told() ?? guess()
 
 export const lang = () => now
 export const setLang = (l: Lang | undefined) => {

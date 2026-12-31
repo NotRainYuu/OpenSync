@@ -184,3 +184,15 @@ test('日期、通知，和换语言以后要重新取', async () => {
   // 下次启动还记得
   assert.equal(s.hub.prefs.lang, 'zh')
 })
+
+test('没人定过语言：平时是英文，电脑是中文环境才用中文', async () => {
+  const { guess, told } = await import('../src/lang.ts')
+  for (const l of ['en-US', 'de-DE', 'ja-JP', 'en-US-u-va-posix', '']) assert.equal(guess(l), 'en', l)
+  for (const l of ['zh-CN', 'zh-Hant-TW', 'zh']) assert.equal(guess(l), 'zh', l)
+  const was = process.env.AGENT_LANG
+  for (const [v, want] of [['en', 'en'], ['zh', 'zh'], ['fr', undefined], ['', undefined]] as const) {
+    process.env.AGENT_LANG = v
+    assert.equal(told(), want)
+  }
+  process.env.AGENT_LANG = was
+})

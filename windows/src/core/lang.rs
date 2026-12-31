@@ -6,16 +6,21 @@
 //! assert_eq!(tr("设置", "Settings"), "设置");
 //! assert_eq!(tf!("{n} 个文件", "{n} files"), "3 个文件");
 //! ```
-use std::sync::atomic::{AtomicU8, Ordering::Relaxed};
+use std::sync::atomic::{AtomicBool, AtomicU8, Ordering::Relaxed};
+
+#[path = "../../setup/src/locale.rs"]
+mod locale;
 
 /// 0 中文，1 英文。没有调用过 [`load`] 时（测试里）是中文
 static NOW: AtomicU8 = AtomicU8::new(0);
 const FILE: &str = "language.txt";
+/// 是自动选的，不是你在设置里定的
+static AUTO: AtomicBool = AtomicBool::new(false);
 
 /// 设置里选的
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Language {
-    /// 跟着 Windows
+    /// 平时是英文，电脑是中文环境就用中文
     #[default]
     System,
     Chinese,
@@ -32,7 +37,7 @@ impl Language {
     }
     fn english(self) -> bool {
         match self {
-            Language::System => !system_is_chinese(),
+            Language::System => !locale::chinese(),
             l => l == Language::English,
         }
     }
@@ -66,7 +71,11 @@ pub fn set(english: bool) {
     NOW.store(english as u8, Relaxed);
 }
 
-/// 程序一启动就调用：读出上次选的，没选过就跟着 Windows
+pub fn auto() -> bool {
+    AUTO.load(Relaxed)
+}
+
+/// 程序一启动就调用：读出上次选的，没选过就自动
 pub fn load() -> Language {
     let saved = super::system::config(FILE).and_then(|f| std::fs::read_to_string(f).ok());
     let l = match saved.as_deref().map(str::trim) {
@@ -74,20 +83,15 @@ pub fn load() -> Language {
         Some("en") => Language::English,
         _ => Language::System,
     };
+    AUTO.store(l == Language::System, Relaxed);
     set(l.english());
     l
 }
 /// 在设置里换了
 pub fn choose(l: Language) {
+    AUTO.store(l == Language::System, Relaxed);
     set(l.english());
     let Some(f) = super::system::config(FILE) else { return };
     _ = f.parent().map(std::fs::create_dir_all);
     _ = std::fs::write(f, l.word());
-}
-
-fn system_is_chinese() -> bool {
-    #[cfg(windows)]
-    return unsafe { windows_sys::Win32::Globalization::GetUserDefaultUILanguage() } & 0x3ff == 4;
-    #[cfg(not(windows))]
-    true
 }

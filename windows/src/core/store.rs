@@ -309,6 +309,7 @@ pub struct Store {
     /// 有没有新版，下到哪了
     pub update: Update,
     updater: Option<Sender<()>>,
+    lang_checked: bool,
     /// 用了多久，请没请过你点星。测试里没有
     pub thanks: Option<Thanks>,
     pub learning: Task<usize>,
@@ -456,6 +457,7 @@ impl Store {
             own: Task::Idle,
             update: Update::Off,
             updater: None,
+            lang_checked: false,
             thanks: None,
             ideas: Task::Idle,
             found: Task::Idle,
@@ -1672,7 +1674,11 @@ impl Store {
 
     /// 服务器自己也写字（卡片、提醒、错误），第一次连上时告诉它用哪种语言。已经有人定过的不改
     fn check_lang(&mut self) {
-        if self.keep && self.state.prefs.lang.is_none() {
+        // 这台电脑上的服务器跟着窗口走：自动选的结果变了，不能窗口中文、卡片英文。
+        // 只在刚打开时看一次，之后在别的设备上换了就听那边的
+        let first = !std::mem::replace(&mut self.lang_checked, true);
+        let ours = first && super::lang::auto() && self.server_url().starts_with("http://127.0.0.1") && self.state.prefs.lang.as_deref() != Some(super::lang::code());
+        if self.keep && (self.state.prefs.lang.is_none() || ours) {
             self.say_lang();
         }
     }

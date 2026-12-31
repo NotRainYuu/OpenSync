@@ -95,7 +95,7 @@ export function temp(name: 'test' | 'far' | 'restart'): string {
 }
 
 export function env(more: Record<string, string> = {}) {
-  Object.assign(process.env, { AGENT_DATA: temp('test'), AGENT_TOKEN: 'test-token', AGENT_DEMO: '', PUBLIC_URL: '', AI_PRESET: '', AI_API_KEY: '', DEEPSEEK_API_KEY: '', LEARN_AFTER: '0', ...more })
+  Object.assign(process.env, { AGENT_DATA: temp('test'), AGENT_TOKEN: 'test-token', AGENT_DEMO: '', AGENT_LANG: 'zh', PUBLIC_URL: '', AI_PRESET: '', AI_API_KEY: '', DEEPSEEK_API_KEY: '', LEARN_AFTER: '0', ...more })
 }
 
 /** 在本进程里开一个真的服务器，走真的接口 */

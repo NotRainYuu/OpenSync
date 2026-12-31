@@ -593,7 +593,7 @@ impl App {
             const ALL: [Language; 3] = [Language::System, Language::Chinese, Language::English];
             let mut i = ALL.iter().position(|l| *l == self.look.language).unwrap_or(0);
             // 语言的名字用它自己的写法，选错了也认得回来
-            if Segmented::new([tr("跟随系统", "System"), "中文", "English"]).label(tr("语言", "Language")).fit().id(Id::new("language")).show(ui, &mut i).changed() {
+            if Segmented::new([tr("自动", "Auto"), "中文", "English"]).label(tr("语言", "Language")).fit().id(Id::new("language")).show(ui, &mut i).changed() {
                 self.look.speak(ALL[i]);
                 self.store.say_lang();
                 ui.request_repaint();

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { CATALOG, entry, type Entry } from './catalog.ts'
 import { START_DEMO, VERSION } from './config.ts'
-import { L, lang, setLang } from './lang.ts'
+import { L, lang, setLang, told } from './lang.ts'
 import { Docs, getMeta, setMeta, transaction, type Space } from './db.ts'
 import type {
   Activity,
@@ -216,7 +216,7 @@ class Hub {
   constructor() {
     if (START_DEMO) this.demo = true
     // 以前选过的。没选过就看环境变量，写在 .env 里的这时候才读得到
-    setLang(this.prefs.lang ?? (process.env.AGENT_LANG === 'en' ? 'en' : undefined))
+    setLang(this.prefs.lang ?? told())
   }
 
   get space(): Space {

@@ -14,7 +14,7 @@ Web search uses DeepSeek's key if you have one, or a free [Tavily](https://tavil
 
 **Name, tone and picture.** Change them in Settings, or just say "call me Sam" or "keep it short". It counts from the next sentence. Mail and messages it writes for you stay in a normal tone.
 
-**Language.** Settings → Appearance → Language: follow Windows, 中文 or English.
+**Language.** Settings → Appearance → Language: Auto, 中文 or English. Auto is English, unless your PC is set up in Chinese: Windows itself is in Chinese, or the time zone is China or Taiwan and you have a Chinese keyboard or region format.
 
 **Background.** Settings → Appearance. Pick a scene, or drop your own picture or video into the window.
 
