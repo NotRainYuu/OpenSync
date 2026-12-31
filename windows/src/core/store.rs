@@ -145,6 +145,7 @@ enum Msg {
     /// 数字是问的时候填的是第几版，改过以后才到的不算
     AiTest(u64, Task<AiTest>),
     AiSaved(u64, Task<()>),
+    Account(Task<()>),
     Models(u64, Task<Vec<String>>),
     Own(Task<OwnFiles>),
     Update(Update),
@@ -298,6 +299,8 @@ pub struct Store {
     pub connecting: HashMap<String, Task<()>>,
     pub ai_test: Task<AiTest>,
     pub ai_saved: Task<()>,
+    /// 正在看、登录或者换用哪个账号
+    pub account: Task<()>,
     pub models: Task<Vec<String>>,
     /// 可以选的声音
     pub voices: Task<Voices>,
@@ -450,6 +453,7 @@ impl Store {
             connecting: HashMap::new(),
             ai_test: Task::Idle,
             ai_saved: Task::Idle,
+            account: Task::Idle,
             models: Task::Idle,
             voices: Task::Idle,
             library: Task::Idle,
@@ -1097,6 +1101,39 @@ impl Store {
                 Err(e) => Task::Failed(e.message),
             }))
         });
+    }
+    fn account_call(&mut self, method: &'static str, path: &'static str, b: Value) {
+        if self.account.busy() {
+            return;
+        }
+        self.account = Task::Busy;
+        // 第一次要真的打开官方的程序，慢一些
+        self.background(move |c, post| {
+            post.send(Msg::Account(match c.patient().call(method, path, Some(&b)) {
+                Ok(_) => Task::Done(()),
+                Err(e) => Task::Failed(e.message),
+            }))
+        });
+    }
+    /// 看看电脑上装了哪几个官方程序、登录了没有
+    pub fn look_accounts(&mut self) {
+        // 没有连着服务器，或者还没更新的服务器，等不来
+        if self.server.is_some() && !self.state.ai.accounts.is_empty() {
+            self.account_call("POST", "/v1/ai/accounts", json!({}));
+        }
+    }
+    pub fn login_account(&mut self, id: &str) {
+        self.account_call("POST", "/v1/ai/login", json!({ "id": id }));
+    }
+    /// 聊天改用这个账号；`None` 是换回密钥
+    pub fn use_account(&mut self, id: Option<&str>, model: Option<&str>, effort: Option<&str>) {
+        let mut b = json!({ "id": id });
+        for (k, v) in [("model", model), ("effort", effort)] {
+            if let Some(v) = v {
+                b[k] = v.into();
+            }
+        }
+        self.account_call("PUT", "/v1/ai/account", b);
     }
     pub fn test_ai(&mut self, form: &AiForm) {
         self.ai_test = Task::Busy;
@@ -1874,6 +1911,7 @@ impl Store {
                     self.ai_test = t;
                 }
             }
+            Msg::Account(t) => self.account = t,
             Msg::AiSaved(n, t) => {
                 if n == self.test_no {
                     self.ai_saved = t;

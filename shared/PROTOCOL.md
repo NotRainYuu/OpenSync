@@ -52,6 +52,9 @@
 | PUT | /v1/ai | `{preset, model, baseUrl?, apiKey?, effort?}` → `AiState`。`apiKey` 不传就保留原来的 |
 | POST | /v1/ai/test | 同上但不保存，也可以不带正文 → `AiTestResult`。要真的问 AI 两次，慢的模型可能要 3 分钟，客户端的超时要设到 200 秒 |
 | POST | /v1/ai/models | `{preset, baseUrl?, apiKey?}` → `{models}` |
+| POST | /v1/ai/accounts | 看看电脑上装了哪几个官方程序、登录了没有 → `AiState`（`accounts`）。电脑没连着就报 `offline` |
+| POST | /v1/ai/login | `{id}` → `AiState`。在电脑上打开官方自己的登录，登好了会推 `ai` 事件 |
+| PUT | /v1/ai/account | `{id, model?, effort?}` → `AiState`。聊天改用这个账号；`id` 是 `null` 就换回密钥 |
 | POST | /v1/demo | `{on}` |
 | POST | /v1/reset | 清空对话 |
 | GET | /v1/browser/live?w=&h=&dpr= | 浏览器的实时画面，一直连着，见下面 |
@@ -133,6 +136,21 @@
 | quiet | `{command, cwd?}` | `{ok}` 这条只看不改的命令读的是不是平常的地方。`ok` 才可以不问用户直接跑 |
 | task | `{id?, stop?}` | 不给 `id` 是 `{tasks: [Task]}`；给了就是那一条，`stop` 停掉它 |
 | code | `{folder, task, check?, why, pass}` | 交给电脑上装的 OpenCode 在后台写代码 → `Task`。只能碰 `folder`，命令只能跑 `check` 那一条；AI 走 `/v1/ai/lent`，`pass` 是一次一换的口令 |
+
+### 用订阅的账号聊天
+
+官方的程序（Codex、Antigravity）在电脑上跑，服务器经电脑和它说话。这几件不用总开关，也不排队：
+
+| 事 | 参数 | |
+|---|---|---|
+| acc_check | `{}` | → `{accounts:[{id, state, plan?}]}`。不报邮箱 |
+| acc_login | `{account}` | 打开官方自己的登录，登完或者关掉才回答 → `{id, state, plan?}` |
+| acc_open | `{pipe, account, pass, model, effort}` | 开一个。`pass` 是拿工具的口令 |
+| acc_say | `id` 就是 `pipe`，`{line}` | 对它说一行 JSON，不用回答。只放行聊天要用的几句，其余丢掉 |
+| acc_close | `id` 就是 `pipe` | 关掉 |
+
+它说的话用 `POST /v1/pc/pipe` 交上来：`{pipe, seq, lines?, end?}` → `{open}`；`seq` 从 1 往上加，重复的不算。
+`POST /v1/ai/tools`（`Authorization: Bearer <pass>`）是给官方程序拿工具的 MCP 接口，一场对话一个口令，关了就作废。
 | grep | `{query, path?, types?}` | `{hits: [{path, line, text}], more, looked}` 在文件内容里找，存密钥的文件跳过 |
 | browser | `{id}` | 在这台电脑的后台开一个看不见的 Chrome，再连 `GET /v1/pc/browser?id=…`（WebSocket），把调试协议的消息原样传。用户在这台电脑上选过「自动」或「这台电脑」才行，不然回 `here`。`browser_forget` 退出所有网站的登录 |
 

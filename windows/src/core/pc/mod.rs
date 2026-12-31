@@ -1,6 +1,7 @@
 //! 让它操控这台电脑。服务器发来一件一件的事，这里做；做之前都过一遍围栏。约定见 shared/PROTOCOL.md。
 //!
 //! 一条线程连着服务器收事情，一条线程做，一次一件。你一碰键盘鼠标就等着，按 Esc 就全部停下。
+mod account;
 mod act;
 mod apps;
 mod browse;
@@ -156,6 +157,8 @@ pub struct Hub {
     todo: Sender<Option<Order>>,
     /// 在后台跑着的命令
     tasks: Mutex<Vec<Arc<run::Task>>>,
+    /// 用你账号聊天的官方程序，开着的几个
+    talks: account::Talks,
     /// 连着「电脑通知」时才有
     notices: Mutex<Option<notices::Watcher>>,
     tell: Box<dyn Fn(News) + Send + Sync>,
@@ -183,6 +186,7 @@ impl Hub {
             agreed: Mutex::default(),
             todo,
             tasks: Mutex::default(),
+            talks: account::Talks::default(),
             notices: Mutex::default(),
             tell: Box::new(tell),
         });
@@ -197,6 +201,7 @@ impl Hub {
         self.stops.fetch_add(1, SeqCst);
         self.end();
         self.notices.lock().unwrap().take();
+        self.talks.close_all();
         self.tasks.lock().unwrap().drain(..).for_each(|t| t.kill());
         _ = self.todo.send(None);
     }
@@ -301,6 +306,7 @@ impl Hub {
                     me.stops.fetch_add(1, SeqCst);
                 }
                 me.end();
+                me.talks.close_all();
                 // 老的服务器没有这一条，隔久一点再问
                 std::thread::sleep(Duration::from_secs(if r.is_err_and(|e| e.code == "http404") { 60 } else { 2 }));
             }
@@ -311,6 +317,22 @@ impl Hub {
             *self.cancelled.lock().unwrap() = o.id;
         } else if o.op.starts_with("call_") {
             (self.tell)(News::Call(o.id, o.op, o.args));
+        } else if o.op == "acc_say" {
+            self.talks.say(&o.id, &o.args["line"]);
+        } else if o.op == "acc_close" {
+            self.talks.close(&o.id);
+        } else if let "acc_check" | "acc_login" | "acc_open" = o.op.as_str() {
+            // 只开官方的聊天程序，不碰这台电脑，所以不用总开关；登录要等你，不能挡着别的
+            let (client, talks) = (self.client.clone(), self.talks.clone());
+            std::thread::spawn(move || {
+                let a = Args(o.args);
+                let r = match o.op.as_str() {
+                    "acc_check" => account::check(),
+                    "acc_login" => account::login(&a),
+                    _ => talks.open(&client, &a),
+                };
+                reply(&client, &r.map_or_else(|e| json!({ "id": o.id, "ok": false, "code": e.code, "message": e.message }), |v| json!({ "id": o.id, "ok": true, "value": v })));
+            });
         } else if o.op == "notices" {
             // 可能要等你在系统的窗口里点「允许」，不能挡着别的
             let (client, live) = (self.client.clone(), self.live);

@@ -993,9 +993,39 @@ pub struct AiFailure {
     pub message: String,
 }
 
+/// 用订阅账号的一家。登录和运行都在官方自己的程序里
+#[derive(Clone, Debug, PartialEq, Deserialize)]
+pub struct AiAccount {
+    pub id: String,
+    pub name: String,
+    /// unknown missing out busy in
+    pub state: String,
+    pub plan: Option<String>,
+    #[serde(default)]
+    pub models: Vec<AiModel>,
+    /// 官方的安装说明
+    pub install: String,
+}
+#[derive(Clone, Debug, PartialEq, Deserialize)]
+pub struct AiModel {
+    pub id: String,
+    pub name: String,
+}
+#[derive(Clone, Debug, PartialEq, Deserialize)]
+pub struct AiChosen {
+    pub id: String,
+    pub model: String,
+    pub effort: String,
+}
+
 #[derive(Clone, Debug, Default, PartialEq, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Ai {
+    pub accounts: Vec<AiAccount>,
+    /// 聊天正在用哪个账号。没有就是用密钥
+    pub account: Option<AiChosen>,
+    /// 账号这会儿用不了，先换成密钥的原因
+    pub account_note: Option<String>,
     pub configured: bool,
     pub preset: String,
     pub name: String,
@@ -1010,6 +1040,20 @@ pub struct Ai {
     pub voice: bool,
     /// 看得了画面
     pub sees: bool,
+}
+
+impl Ai {
+    /// 填好了密钥的那家能用
+    pub fn keyed(&self) -> bool {
+        self.configured && !self.model.is_empty()
+    }
+    /// 正在用哪家的哪个模型
+    pub fn using(&self) -> (String, String) {
+        let Some(c) = &self.account else { return (self.name.clone(), self.model.clone()) };
+        let a = self.accounts.iter().find(|a| a.id == c.id);
+        let model = a.and_then(|a| a.models.iter().find(|m| m.id == c.model)).map_or(c.model.clone(), |m| m.name.clone());
+        (a.map_or(c.id.clone(), |a| a.name.clone()), model)
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Deserialize)]

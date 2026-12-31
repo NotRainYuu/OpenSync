@@ -47,7 +47,7 @@ export function ideas(): Ideas {
 /** 换一批 */
 export function more(): Ideas {
   if (hub.demo) return ideas()
-  if (!ai.state().configured) return { ideas: load().ideas, at: load().at, making: false, error: L('还没接上 AI。填好密钥，我就能替你想了。', 'No AI is connected yet. Add an API key and I can think of some for you.') }
+  if (!ai.state().configured) return { ideas: load().ideas, at: load().at, making: false, error: L('还没接上 AI。接好以后，我就能替你想了。', 'No AI is connected yet. Add an API key and I can think of some for you.') }
   if (!making) {
     const space = key()
     making = think()

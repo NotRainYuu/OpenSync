@@ -65,6 +65,8 @@ pub struct Settings {
     faces: Option<[Option<Image>; 8]>,
     /// 「AI」那一段展开着
     ai_open: bool,
+    /// 这次打开以后看过电脑上的账号了
+    looked: bool,
     /// 「自动更新」开着没有。看到时才去读
     pub(super) auto_update: Option<bool>,
 }
@@ -88,7 +90,7 @@ impl Settings {
     /// 换了服务器：配对页里填的留着，其余重新来
     /// 离开设置页
     pub fn leave(&mut self) {
-        (self.faces, self.ai_open) = (None, false);
+        (self.faces, self.ai_open, self.looked) = (None, false, false);
     }
     pub fn reset(&mut self) {
         let (address, code, manual) = (std::mem::take(&mut self.address), std::mem::take(&mut self.code), self.manual);
@@ -175,7 +177,16 @@ impl App {
             let first = app.settings.ai_open;
             if first {
                 section(ui, "AI");
+                // 正在用哪种，哪种就在前面：出了错，要改的地方一眼看得到
+                let a = &app.store.state.ai;
+                let account = a.account.is_some() || !a.keyed();
+                if account {
+                    app.accounts_settings(ui);
+                }
                 block(ui, |ui| app.ai_settings(ui));
+                if !account {
+                    app.accounts_settings(ui);
+                }
             }
             section(ui, app.store.display_name().to_string().as_str());
             block(ui, |ui| app.persona_settings(ui));
@@ -193,7 +204,8 @@ impl App {
             }
             if !first {
                 section(ui, "AI");
-                let line = tf!("{}，{}", "{}, {}", app.store.state.ai.name, app.store.state.ai.model);
+                let (name, model) = app.store.state.ai.using();
+                let line = if model.is_empty() { name } else { tf!("{name}，{model}", "{name}, {model}") };
                 block(ui, |ui| {
                     let c = pal(ui);
                     row().gap(10.0).show(ui, |ui| {
@@ -291,7 +303,7 @@ impl App {
             return;
         }
         let known = a.presets.iter().find(|p| p.id == a.preset).or(a.presets.first());
-        let mine = a.configured && known.is_some_and(|p| p.id == a.preset);
+        let mine = a.keyed() && known.is_some_and(|p| p.id == a.preset);
         self.settings.ai = AiForm {
             preset: known.map(|p| p.id.clone()).unwrap_or_default(),
             model: if mine { a.model.clone() } else { known.and_then(|p| p.models.first().cloned()).unwrap_or_default() },
@@ -302,12 +314,101 @@ impl App {
         self.settings.from = Some(from);
     }
 
+    /// 用订阅的账号：装了哪几个、登录了没有、现在用哪个
+    fn accounts_settings(&mut self, ui: &mut Ui) {
+        if self.store.state.ai.accounts.is_empty() {
+            return;
+        }
+        if !std::mem::replace(&mut self.settings.looked, true) {
+            self.store.look_accounts();
+        }
+        let a = self.store.state.ai.clone();
+        let busy = self.store.account.busy();
+        block(ui, |ui| {
+            let c = pal(ui);
+            label(tr("用你订阅的账号聊天，不用填密钥。登录和运行都在官方自己的程序里，OpenSync 看不到你的密码。电脑要开着。", "Chat with a plan you already pay for, no API key needed. You sign in inside the official program and OpenSync never sees your password. The PC has to be on."), theme::SMALL, 400, c.text_secondary).show(ui);
+            for x in &a.accounts {
+                let on = a.account.as_ref().is_some_and(|n| n.id == x.id);
+                let note = match x.state.as_str() {
+                    "in" => match &x.plan {
+                        Some(p) => tf!("登录好了（{}）", "Signed in ({})", capital(p)),
+                        None => tr("登录好了", "Signed in").into(),
+                    },
+                    "out" => tr("还没登录", "Not signed in").into(),
+                    "busy" => tr("正在登录：在弹出来的窗口和浏览器里点同意", "Signing in. Approve it in the window and browser that opened").into(),
+                    "missing" => tr("电脑上还没装它的官方程序", "Its official program is not installed on the PC").into(),
+                    _ if busy => tr("正在看装了没有", "Checking").into(),
+                    _ => tr("还不知道装了没有", "Not checked yet").to_string(),
+                };
+                setting(ui, &x.name, Some(note.as_str()), |ui| {
+                    let id = Id::new("account").with(&x.id);
+                    let pill = |text: &str, verb: &str| Pill::new(text.to_string(), Kind::Grey).name(super::connect::with_name(verb, &x.name)).id(id).enabled(!busy);
+                    match x.state.as_str() {
+                        _ if on => _ = Pill::new(tr("在用", "In use"), Kind::Done).id(id).show(ui),
+                        "in" => {
+                            if pill(tr("用它", "Use"), tr("改用", "Use")).show(ui).clicked() {
+                                self.store.use_account(Some(&x.id), None, None);
+                            }
+                        }
+                        "out" => {
+                            if pill(tr("登录", "Sign in"), tr("登录", "Sign in to")).show(ui).clicked() {
+                                self.store.login_account(&x.id);
+                            }
+                        }
+                        "missing" => {
+                            if pill(tr("怎么装", "How to install"), tr("安装", "Install")).icon(icons::EXTERNAL).show(ui).clicked() {
+                                ui.open_url(x.install.as_str());
+                            }
+                        }
+                        _ => {}
+                    }
+                });
+            }
+            if let Some(n) = &a.account
+                && let Some(x) = a.accounts.iter().find(|x| x.id == n.id)
+            {
+                let names: Vec<String> = x.models.iter().map(|m| m.name.clone()).collect();
+                let mut i = x.models.iter().position(|m| m.id == n.model);
+                column().gap(6.0).show(ui, |ui| {
+                    field_label(ui, tr("模型", "Model"));
+                    if Select::new(&names).hidden_label(tr("账号用的模型", "Account model")).id(Id::new("account-model")).styled(|s| s.width(Len::FULL)).show(ui, &mut i).changed()
+                        && let Some(m) = i.and_then(|i| x.models.get(i))
+                    {
+                        self.store.use_account(Some(&x.id), Some(&m.id), None);
+                    }
+                });
+                // 别家想多深跟着模型走
+                if x.id == "chatgpt" {
+                    setting(ui, tr("想多深", "Thinking"), Some(tr("想得多，答得慢一些，额度也用得快。", "More thinking is slower and uses up your plan faster.")), |ui| {
+                        let mut i = EFFORTS[1..].iter().position(|e| e.0 == n.effort).unwrap_or(0);
+                        if Segmented::new([1, 2, 3].map(|i| tr(EFFORTS[i].1, EFFORTS[i].2))).label(tr("账号想多深", "Account thinking")).fit().id(Id::new("account-effort")).show(ui, &mut i).changed() {
+                            self.store.use_account(Some(&x.id), None, Some(EFFORTS[i + 1].0));
+                        }
+                    });
+                }
+                row().margin(Edges::new(-10.0, -6.0, 0.0, -6.0)).show(ui, |ui| {
+                    if Pill::new(tr("不用账号，改回密钥", "Go back to the API key"), Kind::Quiet).height(28.0).enabled(!busy).id(Id::new("account-off")).show(ui).clicked() {
+                        self.store.use_account(None, None, None);
+                    }
+                });
+            }
+            if let Some(n) = &a.account_note {
+                super::connect::point(ui, icons::WARNING, n, c.danger);
+            }
+            if let Task::Failed(e) = &self.store.account {
+                super::connect::point(ui, icons::WARNING, e, c.danger);
+            }
+        });
+    }
+
     fn ai_settings(&mut self, ui: &mut Ui) {
         self.load_ai();
         let c = pal(ui);
         let a = self.store.state.ai.clone();
         let f = &mut self.settings.ai;
-        if a.configured {
+        if a.account.is_some() {
+            label(tr("密钥是备用的：账号用不了的时候、通话和后台的小事，用这里填的这家。", "The API key is the backup. It is used when the account is unavailable, for calls, and for small background work."), theme::SMALL, 400, c.text_secondary).show(ui);
+        } else if a.keyed() {
             row().gap(8.0).show(ui, |ui| {
                 ui.canvas(16.0, 16.0, Sense::NONE, move |p, r| check(p, r, 1.0, 1.9, c.success));
                 label(tf!("正在用 {}，{}", "Using {}, {}", a.name, a.model), theme::TEXT, 400, c.text).styled(|s| s.grow(1.0).min_width(0.0)).show(ui);
@@ -346,7 +447,7 @@ impl App {
             options.extend(more.iter().filter(|m| !options.contains(m)).cloned().collect::<Vec<_>>());
         }
         // 密钥跟着地址存：换了地址，原来的不会发过去
-        let saved = a.configured && a.preset == f.preset && !a.key_hint.is_empty();
+        let saved = a.keyed() && a.preset == f.preset && !a.key_hint.is_empty();
         let own_key = saved && host(&f.base_url) == host(&a.base_url);
         row().gap(8.0).align(Align::End).show(ui, |ui| {
             ComboBox::new(&options).free_text().label(tr("模型", "Model")).placeholder(tr("选一个，或者自己填", "Pick one or type a name")).empty_text(tr("列表里没有，会按你填的用", "Not in the list. What you typed is used.")).id(Id::new("ai-model")).styled(|s| s.grow(1.0).min_width(0.0)).show(ui, &mut f.model);
@@ -835,6 +936,12 @@ impl App {
 
 pub(super) fn is_here(url: &str) -> bool {
     ["127.0.0.1", "localhost", "[::1]"].iter().any(|h| host(url).starts_with(h))
+}
+
+/// 「pro」写成「Pro」
+fn capital(s: &str) -> String {
+    let mut c = s.chars();
+    c.next().map_or_else(String::new, |f| f.to_uppercase().collect::<String>() + c.as_str())
 }
 
 /// 测试的结果，一项一项

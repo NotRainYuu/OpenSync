@@ -268,6 +268,10 @@ function make(): State {
     },
     prefs: { lang: L('zh', 'en'), mode: 'auto', proactive: 'important', morning: '08:10', mute: ['Discord'], quiet: true, quietFrom: '23:00', quietTo: '08:00', timezone: 'Asia/Shanghai', bark: '', voice: 'stella', voiceSpeed: 1, voicePitch: 0, place: 'auto' },
     ai: {
+      accounts: [
+        { id: 'chatgpt', name: 'ChatGPT', state: 'in', plan: 'plus', models: [], install: 'https://learn.chatgpt.com/docs/codex/cli' },
+        { id: 'antigravity', name: 'Antigravity', state: 'missing', models: [], install: 'https://antigravity.google/docs/getting-started/' },
+      ],
       configured: false,
       preset: 'demo',
       name: L('演示', 'Demo'),

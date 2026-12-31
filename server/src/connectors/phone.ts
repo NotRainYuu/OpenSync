@@ -314,7 +314,7 @@ function say(l: Live, text: string) {
 async function speakNext(l: Live) {
   const stopper = (l.speaking = new AbortController())
   let text = ''
-  const r = await ai.provider().stream({ system: briefing(l), tools: [PRESS, END], messages: l.history, epoch: 0, light: true, maxTokens: 500, signal: stopper.signal }, (c) => {
+  const r = await ai.provider(true).stream({ system: briefing(l), tools: [PRESS, END], messages: l.history, epoch: 0, light: true, maxTokens: 500, signal: stopper.signal }, (c) => {
     if (c.type !== 'text' || stopper.signal.aborted) return
     text += c.text
     l.ws?.send(JSON.stringify({ type: 'text', token: c.text, last: false }))

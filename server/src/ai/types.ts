@@ -57,6 +57,8 @@ export interface Reply {
   /** 被长度限制截断了 */
   cut?: boolean
   usage?: { input: number; output: number; cached: number }
+  /** 这次其实是谁答的。不写就是设置里选的那家 */
+  by?: string
 }
 
 export interface Provider {

@@ -1,6 +1,8 @@
 import { getMeta, getSecret, setMeta, setSecret } from '../db.ts'
 import { Friendly, hub } from '../hub.ts'
-import type { AiState, AiTestResult } from '../protocol.ts'
+import { host, pc } from '../pc.ts'
+import type { AiAccount, AiAccountId, AiState, AiTestResult } from '../protocol.ts'
+import { Account, type AccountConfig, type AccountModel, hangUp, modelsOf } from './account.ts'
 import { Anthropic } from './anthropic.ts'
 import { Demo } from './demo.ts'
 import { OpenAI } from './openai.ts'
@@ -93,13 +95,74 @@ async function only(c: ProviderConfig): Promise<string> {
 
 let lastError: AiState['lastError']
 
+// ---------- 用账号 ----------
+const ACCOUNTS: { id: AiAccountId; name: string; install: string }[] = [
+  { id: 'chatgpt', name: 'ChatGPT', install: 'https://learn.chatgpt.com/docs/codex/cli' },
+  { id: 'antigravity', name: 'Antigravity', install: 'https://antigravity.google/docs/getting-started/' },
+]
+const seen = new Map<AiAccountId, Pick<AiAccount, 'state' | 'plan'>>()
+let accountNote: string | undefined
+const chosen = () => {
+  const a = getMeta<AccountConfig | null>('account', null)
+  return a && ACCOUNTS.some((x) => x.id === a.id) ? a : undefined
+}
+const isAccount = (id: unknown): AiAccountId => {
+  const a = ACCOUNTS.find((a) => a.id === id)
+  if (!a) throw new Friendly(L('没有这种账号。', 'There is no such account.'), 'account')
+  return a.id
+}
+const told = () => hub.emit({ type: 'ai', ai: ai.state() })
+const say = (note?: string) => {
+  if (note === accountNote) return
+  accountNote = note
+  told()
+}
+/** 填好密钥的那家，能不能用 */
+function ready(): ProviderConfig | undefined {
+  const c = current()
+  const p = PRESETS.find((p) => p.id === c?.preset)
+  return c && c.model && !(p?.needsKey && !c.apiKey) ? c : undefined
+}
+
+/** 账号用不了（电脑关着、额度用完、要重新登录）时，换成填了密钥的那家，不让你干等 */
+class Backed implements Provider {
+  private c: AccountConfig
+  private once: boolean
+  constructor(c: AccountConfig, once: boolean) {
+    this.c = c
+    this.once = once
+  }
+  models = () => new Account(this.c).models()
+  async stream(req: Request, onChunk: Parameters<Provider['stream']>[1]) {
+    let spoke = false
+    try {
+      const r = await new Account(this.c, this.once).stream(req, (c) => ((spoke ||= c.type !== 'thinking'), onChunk(c)))
+      say()
+      return r
+    } catch (e) {
+      if (req.signal?.aborted) throw e
+      const err = e instanceof AiError ? e : new AiError('network', e instanceof Friendly ? e.message : L('没能打开它的程序。', 'Its program could not be opened.'), String((e as Error)?.stack ?? e))
+      if (err.code === 'auth') seen.set(this.c.id, { state: 'out' })
+      const base = ready()
+      if (spoke || !base || !['network', 'balance', 'auth', 'rate', 'model', 'server'].includes(err.code)) throw err
+      if (err.detail) console.error(`[AI] ${this.c.id} ${err.code} ${err.detail}`)
+      const name = PRESETS.find((p) => p.id === base.preset)?.name ?? base.preset
+      say(err.message + L(`先用 ${name} 接着聊。`, ` Using ${name} for now.`))
+      return { ...(await make(base).stream(req, onChunk)), by: `${base.baseUrl}|${base.model}` }
+    }
+  }
+}
+
 export const ai = {
   state(): AiState {
     const c = current()
     const list = presets()
     const p = list.find((p) => p.id === c?.preset)
-    const configured = !!c && !!c.model && !!p && (!p.needsKey || !!c.apiKey)
+    const acc = chosen()
+    const configured = !!acc || (!!c && !!c.model && !!p && (!p.needsKey || !!c.apiKey))
     return {
+      accounts: ACCOUNTS.map((a) => ({ ...a, state: 'unknown', ...seen.get(a.id), models: getMeta<AccountModel[]>('models:' + a.id, []) })),
+      ...(acc ? { account: acc, ...(accountNote ? { accountNote } : {}) } : {}),
       configured,
       preset: c?.preset ?? 'deepseek',
       name: p?.name ?? 'DeepSeek',
@@ -138,11 +201,63 @@ export const ai = {
     }
   },
 
-  provider(): Provider {
+  // ---------- 账号 ----------
+
+  /** 看看电脑上装了哪几个官方程序、登录了没有 */
+  async look(): Promise<AiState> {
+    const r = await pc<{ accounts: { id: AiAccountId; state: AiAccount['state']; plan?: string }[] }>('acc_check', {}, { ms: 40_000 })
+    for (const a of r.accounts) if (seen.get(a.id)?.state !== 'busy') seen.set(a.id, { state: a.state, ...(a.plan ? { plan: a.plan } : {}) })
+    told()
+    return ai.state()
+  },
+  /** 在电脑上打开官方自己的登录。登好了会自己变 */
+  login(which: unknown): AiState {
+    const id = isAccount(which)
+    if (!host()) throw new Friendly(L('要在电脑上登录。先打开电脑上的 OpenSync。', 'Signing in happens on the PC. Open OpenSync there first.'), 'offline')
+    if (seen.get(id)?.state !== 'busy') {
+      seen.set(id, { state: 'busy' })
+      pc<{ state: AiAccount['state']; plan?: string }>('acc_login', { account: id }, { ms: 600_000 })
+        .then((r) => seen.set(id, r), () => seen.set(id, { state: 'out' }))
+        .finally(told)
+      told()
+    }
+    return ai.state()
+  },
+  /** 聊天改用这个账号；不写是哪个，就换回密钥 */
+  async use(b: { id?: string | null; model?: string; effort?: string }): Promise<AiState> {
+    if (!b.id) {
+      setMeta('account', undefined)
+    } else {
+      const id = isAccount(b.id)
+      const was = chosen()
+      let models = getMeta<AccountModel[]>('models:' + id, [])
+      // 第一次用，或者刚登录：真的打开一次，看看能用哪些
+      if (!models.length || was?.id !== id)
+        try {
+          models = await modelsOf(id)
+          setMeta('models:' + id, models)
+        } catch (e) {
+          throw friendly(e)
+        }
+      const same = was?.id === id ? was : undefined
+      const model = b.model ?? same?.model ?? ((id === 'antigravity' && models.find((m) => /medium/.test(m.id))) || models[0])?.id ?? ''
+      setMeta('account', { id, model, effort: EFFORTS.find((e) => e === (b.effort ?? same?.effort)) ?? 'low' } satisfies AccountConfig)
+    }
+    hangUp()
+    accountNote = lastError = undefined
+    if (b.id && hub.demo) hub.setDemo(false)
+    told()
+    return ai.state()
+  },
+
+  /** small：语音、后台检查和整理这些。有密钥就用密钥，不占账号的额度 */
+  provider(small = false): Provider {
     if (hub.demo) return demo
+    const acc = chosen()
+    if (acc && !(small && ready())) return new Backed(acc, small)
     const c = current()
     const p = PRESETS.find((p) => p.id === c?.preset)
-    if (!c || !c.model || (p?.needsKey && !c.apiKey)) throw new AiError('config', L('还没接上 AI。填好密钥就能聊了。', 'No AI is connected yet. Add an API key and you can start chatting.'))
+    if (!c || !c.model || (p?.needsKey && !c.apiKey)) throw new AiError('config', L('还没接上 AI。在设置里登录一个账号，或者填上密钥，就能聊了。', 'No AI is connected yet. Sign in to an account or add an API key in Settings to start chatting.'))
     return make(c)
   },
   /** 直接给别的程序转发用的。密钥只在这台服务器里传 */
@@ -161,7 +276,7 @@ export const ai = {
   /** 聊到多长就把前面的压成摘要（按 token 算） */
   budget(): number {
     const id = current()?.preset
-    return hub.demo ? Infinity : id === 'ollama' ? 20_000 : id === 'custom' || id === 'siliconflow' ? 50_000 : 110_000
+    return hub.demo ? Infinity : chosen() ? 110_000 : id === 'ollama' ? 20_000 : id === 'custom' || id === 'siliconflow' ? 50_000 : 110_000
   },
   /** DeepSeek 的密钥，用它的联网搜索。聊天用别家模型时也可以用 */
   deepseekKey: () => savedKey('deepseek', PRESETS[0]!.baseUrl) || process.env.DEEPSEEK_API_KEY || '',
@@ -175,7 +290,7 @@ export const ai = {
 
   /** 不带工具的小任务 */
   async ask(system: string, text: string, signal?: AbortSignal): Promise<string> {
-    const r = await ai.provider().stream({ system, tools: [], messages: [{ epoch: 0, msg: { role: 'user', content: text } }], epoch: 0, light: true, maxTokens: 4000, signal }, () => {})
+    const r = await ai.provider(true).stream({ system, tools: [], messages: [{ epoch: 0, msg: { role: 'user', content: text } }], epoch: 0, light: true, maxTokens: 4000, signal }, () => {})
     return r.content.trim()
   },
 

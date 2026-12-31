@@ -25,7 +25,9 @@
    - **[OpenSync-Setup.exe](https://github.com/NotRainYuu/OpenSync/releases/latest/download/OpenSync-Setup.exe)**：只装给你自己用，不要管理员权限，以后自己更新。
    - **[OpenSync-Portable.exe](https://github.com/NotRainYuu/OpenSync/releases/latest/download/OpenSync-Portable.exe)**：一个文件，不用装。不会自己更新，数据放在它旁边。
 2. 打开它。程序还没有签名，Windows 可能弹出「Windows 已保护你的电脑」：点**更多信息**，再点**仍要运行**。发布页上有文件的 SHA-256。
-3. 到**设置 → AI**，选一家，填上密钥。可以用 DeepSeek、Claude、OpenAI、Gemini、通义千问、Kimi、智谱、硅基流动、OpenRouter、本机的 Ollama，或任何兼容 OpenAI 格式的地址。模型要支持工具调用。
+3. 到**设置 → AI** 接上一家，两种办法选一种：
+   - **登录账号，不用密钥。** 用你现有的 ChatGPT 或 Antigravity 账号。电脑上要装官方的 [Codex](https://learn.chatgpt.com/docs/codex/cli) 或 [Antigravity](https://antigravity.google/docs/getting-started/) 程序。点**登录**，在浏览器里同意，再点**用它**。
+   - **填密钥。** 可以用 DeepSeek、Claude、OpenAI、Gemini、通义千问、Kimi、智谱、硅基流动、OpenRouter、本机的 Ollama，或任何兼容 OpenAI 格式的地址。模型要支持工具调用。
 
 只想先看看？随便发一句话，再点**先看演示**，不要密钥，也不连账号。
 
@@ -35,7 +37,7 @@
 读一下 https://raw.githubusercontent.com/NotRainYuu/OpenSync/main/AGENTREADME.md ，在这台电脑上装好 OpenSync。
 ```
 
-数据都在你电脑的 `%LOCALAPPDATA%\PersonalAgent` 里（便携版的在它旁边），密钥加密保存。你写的内容会发给你选的那家 AI 和你连的服务。
+数据都在你电脑的 `%LOCALAPPDATA%\PersonalAgent` 里（便携版的在它旁边），密钥加密保存。用账号时，登录在官方的程序里做，OpenSync 看不到你的密码。你写的内容会发给你选的那家 AI 和你连的服务。
 
 **更新**：装好的版本每隔几小时问一次 GitHub 有没有新版，不带任何和你有关的内容。新版在你退出时换上，而且只装有这个项目签名的。在 设置 → 关于 里能关掉。1.0.0（zip 那个）不会自己更新：装一次新的，数据还在。
 

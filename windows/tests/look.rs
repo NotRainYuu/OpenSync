@@ -261,6 +261,24 @@ fn the_rest_of_settings() {
     }
 }
 
+/// 设置里的 AI：用账号的三家，和选了一家以后
+#[test]
+fn signing_in_with_an_account() {
+    for (size, dark, name) in [(WIDE, true, "wide-dark"), (NARROW, false, "narrow-light")] {
+        let mut s = Stage::new(size, dark);
+        s.app.store.state.ai.configured = false;
+        s.app.store.state.ai.model.clear();
+        s.app.open_ai_settings();
+        s.rest();
+        s.shot(&format!("account-{name}.png"));
+        s.app.store.state.ai.account = Some(opensync::core::model::AiChosen { id: "chatgpt".into(), model: "a".into(), effort: "low".into() });
+        s.app.store.state.ai.accounts[0].models = vec![opensync::core::model::AiModel { id: "a".into(), name: "GPT-6.3-Astra".into() }];
+        s.app.store.state.ai.account_note = Some("ChatGPT 账号的额度用完了，要等它恢复。先用 DeepSeek 接着聊。".into());
+        s.rest();
+        s.shot(&format!("account-on-{name}.png"));
+    }
+}
+
 /// 一条有排版的回答：加粗的重点、每条开头加粗的列表、蓝色的链接、建议回答
 #[test]
 fn an_answer_with_everything() {

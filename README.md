@@ -25,7 +25,9 @@ Ask for something in the chat, and it uses real tools to do it. When it needs a 
    - **[OpenSync-Setup.exe](https://github.com/NotRainYuu/OpenSync/releases/latest/download/OpenSync-Setup.exe)** installs it for you alone, without administrator rights, and keeps it up to date.
    - **[OpenSync-Portable.exe](https://github.com/NotRainYuu/OpenSync/releases/latest/download/OpenSync-Portable.exe)** is one file with nothing to install. It never updates itself and keeps its data next to it.
 2. Open it. The programs aren't signed yet, so Windows may show "Windows protected your PC": choose **More info**, then **Run anyway**. The release page lists the SHA-256 of each file.
-3. Go to **Settings → AI**, pick a provider and add your API key. DeepSeek, Claude, OpenAI, Gemini, Qwen, Kimi, GLM, SiliconFlow, OpenRouter, a local model through Ollama, or any address that speaks the OpenAI format. The model has to support tool calling.
+3. Go to **Settings → AI** and connect an AI, one of two ways:
+   - **Sign in, no API key.** Use the ChatGPT or Antigravity account you already have. This needs the official [Codex](https://learn.chatgpt.com/docs/codex/cli) or [Antigravity](https://antigravity.google/docs/getting-started/) program on the PC. Click **Sign in**, approve it in the browser, then click **Use**.
+   - **Add an API key.** DeepSeek, Claude, OpenAI, Gemini, Qwen, Kimi, GLM, SiliconFlow, OpenRouter, a local model through Ollama, or any address that speaks the OpenAI format. The model has to support tool calling.
 
 Just want to look around? Send any message and choose **See the demo**. It needs no key and no accounts.
 
@@ -35,7 +37,7 @@ Just want to look around? Send any message and choose **See the demo**. It needs
 Read https://raw.githubusercontent.com/NotRainYuu/OpenSync/main/AGENTREADME.md and set up OpenSync on this computer.
 ```
 
-Everything is stored on your PC in `%LOCALAPPDATA%\PersonalAgent`, or next to the portable version. The key is encrypted there. What you write goes to the AI provider you chose, and to the services you connect.
+Everything is stored on your PC in `%LOCALAPPDATA%\PersonalAgent`, or next to the portable version. The key is encrypted there. With an account you sign in inside the official program, and OpenSync never sees your password. What you write goes to the AI provider you chose, and to the services you connect.
 
 **Updates.** The installed version asks GitHub every few hours whether there is a new one. It sends nothing about you. A new version installs when you quit, and only if it carries this project's signature. You can turn this off in Settings → About. Version 1.0.0 (the zip) can't update itself: install the new one once and your data is still there.
 

@@ -6,7 +6,17 @@
 
 ## 1. 接上 AI
 
-最简单：打开 App → 设置 → AI → 选 DeepSeek → 填密钥 → 点「测试一下」。它会真的让 AI 用一次工具，通过了就能用。
+两种办法，都在 **设置 → AI** 里。
+
+**登录账号，不用密钥。** 用你现有的 ChatGPT 或 Antigravity 账号聊天：
+
+1. 在电脑上装好官方的程序：ChatGPT 用 [Codex](https://learn.chatgpt.com/docs/codex/cli)，或者 [Antigravity](https://antigravity.google/docs/getting-started/)。
+2. 点「登录」，会在浏览器里打开它自己的登录。
+3. 点「用它」，想换模型就在下面选。
+
+官方的程序在你电脑上跑，OpenSync 和它说话。密码和登录都留在那个程序里。它自带的命令和读写文件都关掉了，只能用 OpenSync 的工具，该你点头的照样先问你。电脑要开着，额度和规定按你的账号来。另外填了密钥的话，账号额度用完时会先换成密钥那家，后台的小事也用密钥。通话要 DeepSeek 的密钥。
+
+**填密钥。** 选 DeepSeek → 填密钥 → 点「测试一下」。它会真的让 AI 用一次工具，通过了就能用。
 
 也可以把 `server/.env.example` 复制成 `server/.env`，填 `DEEPSEEK_API_KEY=`。
 

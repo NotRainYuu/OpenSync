@@ -107,6 +107,9 @@ fn words_can_be_read(name: &str, wall: Background) {
             s.app.store.talk = Some(Call::still(now, None));
             for page in Page::ALL {
                 s.open(page);
+                if page == Page::Settings {
+                    s.reveal("填上密钥以后就能测试和保存。");
+                }
                 s.h.move_to(vec2(700.0, 2.0));
                 s.run(0.3);
                 let img = s.h.snapshot();

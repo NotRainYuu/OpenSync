@@ -2,6 +2,16 @@
 
 The first two lines of each version are shown in OpenSync when that version is ready to install.
 
+## 1.2.0
+
+> Sign in with ChatGPT or Antigravity and chat without an API key.
+> 可以直接登录 ChatGPT 或 Antigravity 聊天，不用填密钥。
+
+- Settings → AI: sign in with the ChatGPT or Antigravity account you already have. It needs the official Codex or Antigravity program on your PC. You sign in there, and OpenSync never sees your password.
+- The program's own commands and file access are turned off. It only gets OpenSync's tools, and sending, paying and deleting still wait for your OK.
+- If you also have an API key, it takes over when the account reaches its limit.
+- Mistral, Grok and MiniMax are now in the list of API key providers.
+
 ## 1.1.1
 
 > It starts in English, or in Chinese if your PC is set up in Chinese.

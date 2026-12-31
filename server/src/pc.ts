@@ -63,6 +63,7 @@ export function jobs(res: ServerResponse, name: string, allow: boolean) {
   res.on('close', () => {
     clearInterval(beat)
     if (lines.get(name) === line) lines.delete(name), changed()
+    for (const [id, p] of pipes) if (p.line === line) pipes.delete(id), p.end(gone())
     for (const [id, w] of waits) if (w.line === line) waits.delete(id), w.no(new Friendly(L('电脑断开了，这一步不知道做没做成。先看一眼现在的样子再决定。', 'The PC disconnected, so this step may or may not have worked. Look at how things are now before deciding.'), 'unsure'))
   })
 }
@@ -131,4 +132,50 @@ export async function pc<T = any>(op: string, args: object = {}, o: { ms?: numbe
     o.signal?.addEventListener('abort', stop, { once: true })
     line.res.write(JSON.stringify({ id, op, args, ms }) + '\n')
   })
+}
+
+// ---------- 和电脑上的官方 AI 程序说话 ----------
+
+/** 电脑上开着的一个官方程序。只能是那几个，能说的话也由电脑那边过一遍 */
+export interface Pipe {
+  say(o: object): void
+  close(): void
+}
+interface Tube {
+  line: Line
+  seq: number
+  take(line: string): void
+  end(why: string): void
+}
+const pipes = new Map<string, Tube>()
+const gone = () => L('电脑上的 OpenSync 没开着，或者电脑睡着了。', 'OpenSync is not running on the PC, or the PC is asleep.')
+
+export async function openPipe(args: object, take: (line: string) => void, end: (why: string) => void): Promise<Pipe> {
+  const h = host()
+  const line = h && lines.get(h.name)
+  if (!line) throw offline()
+  const id = uid('p')
+  pipes.set(id, { line, seq: 0, take, end })
+  try {
+    await pc('acc_open', { pipe: id, ...args }, { at: line.name, ms: 5_000 })
+  } catch (e) {
+    pipes.delete(id)
+    throw e
+  }
+  const write = (o: object) => pipes.has(id) && line.res.write(JSON.stringify({ id, ...o }) + '\n')
+  return {
+    say: (o) => void write({ op: 'acc_say', args: { line: o } }),
+    close: () => void (write({ op: 'acc_close' }), pipes.delete(id)),
+  }
+}
+/** 官方程序说了几行，或者它自己关了 */
+export function piped(b: { pipe?: string; seq?: number; lines?: string[]; end?: string }) {
+  const id = String(b.pipe)
+  const p = pipes.get(id)
+  // 没说到的会再说一次，不能听成两遍
+  if (!p || !(Number(b.seq) > p.seq)) return { open: !!p }
+  p.seq = Number(b.seq)
+  for (const l of Array.isArray(b.lines) ? b.lines : []) p.take(String(l))
+  if (typeof b.end === 'string') pipes.delete(id), p.end(b.end || L('它自己关掉了，再试一次。', 'It closed by itself. Try again.'))
+  return { open: pipes.has(id) }
 }

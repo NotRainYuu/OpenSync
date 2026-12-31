@@ -75,7 +75,9 @@ To update it, quit OpenSync and replace `OpenSync-Portable.exe` with a newer one
 
 Tell the person, in their language:
 
-1. Open **Settings → AI**, pick a provider, paste the key, click **Test**. The model has to support tool calling. DeepSeek, Claude, OpenAI, Gemini, Qwen, Kimi, GLM, SiliconFlow, OpenRouter, local Ollama and any OpenAI-compatible address work. The AI provider charges for its use; OpenSync is free.
+1. Open **Settings → AI** and connect an AI. Either way works:
+   - **An account, no API key:** ChatGPT or Antigravity. It needs the official Codex or Antigravity program on the PC. If it says it isn't installed, **How to install** opens the official page. Then the person clicks **Sign in**, approves it in the browser and clicks **Use**. Never sign in for them. The plan's own limits and terms apply. Calls still need a DeepSeek key.
+   - **An API key:** pick a provider, paste the key, click **Test**. The model has to support tool calling. DeepSeek, Claude, OpenAI, Gemini, Qwen, Kimi, GLM, SiliconFlow, OpenRouter, local Ollama and any OpenAI-compatible address work. The AI provider charges for its use; OpenSync is free.
 2. No key yet? Send any message and choose **See the demo**. It needs no key and connects to nothing.
 3. Then just ask, for example "What's on tomorrow?". If a service is needed, a card appears in the chat to connect it.
 

@@ -14,8 +14,9 @@ import { browser, type LiveEvent } from './browser/index.ts'
 import { FILES, PORT, PUBLIC_URL, TOKEN, VERSION } from './config.ts'
 import * as connectors from './connectors/index.ts'
 import { lent } from './ai/lend.ts'
+import { tools as lentTools } from './ai/account.ts'
 import { farUpgrade } from './browser/far.ts'
-import { finished, jobs, result } from './pc.ts'
+import { finished, jobs, piped, result } from './pc.ts'
 import { takeNotices } from './notices.ts'
 import { smsAddress, smsTake } from './connectors/sms.ts'
 import { drop, learn, save, type Draft } from './agent/library.ts'
@@ -314,6 +315,9 @@ const routes: [method: string, path: RegExp, run: Handler][] = [
   ['POST', /^\/v1\/pc\/done$/, async (req) => (finished(JSON.parse((await body(req, 1_000_000)).toString('utf8'))), OK)],
   ['POST', /^\/v1\/pc\/result$/, async (req) => (result(JSON.parse((await body(req, 26_000_000)).toString('utf8'))), OK)],
 
+  // 官方 AI 程序说的话，一批一批交上来
+  ['POST', /^\/v1\/pc\/pipe$/, async (req) => piped(JSON.parse((await body(req, 8_000_000)).toString('utf8')))],
+
   // ---------- 它自己的浏览器 ----------
   ['POST', /^\/v1\/browser\/open$/, async (req) => {
     real()
@@ -361,6 +365,9 @@ const routes: [method: string, path: RegExp, run: Handler][] = [
     const b = await json<AiInput>(req)
     return ai.test(Object.keys(b).length ? b : undefined)
   }],
+  ['POST', /^\/v1\/ai\/accounts$/, async () => ai.look()],
+  ['PUT', /^\/v1\/ai\/account$/, async (req) => ai.use(await json(req))],
+  ['POST', /^\/v1\/ai\/login$/, async (req) => ai.login((await json(req)).id)],
   ['POST', /^\/v1\/ai\/models$/, async (req) => ({ models: await ai.models(await json<AiInput>(req)) })],
   ['POST', /^\/v1\/demo$/, async (req) => {
     const { on } = await json(req)
@@ -586,6 +593,7 @@ export function makeServer(): Server {
       }
       if (!p.startsWith('/v1/')) return (await web(req, res, url)) || send(404, { error: { code: 'not_found', message: L('没有这个页面。', 'There is no such page.') } })
       if (p === '/v1/ai/lent/chat/completions' && req.method === 'POST') return await lent(req, res, () => body(req, 12_000_000))
+      if (p === '/v1/ai/tools') return await lentTools(req, res, () => body(req, 4_000_000))
       if (!authed(req)) return send(401, { error: { code: 'auth', message: L('这台设备还没配对，或者已经被取消了。', 'This device is not paired, or it was removed.') } })
       if (p === '/v1/events' && req.method === 'GET') return events(req, res, Number(url.searchParams.get('since')) || 0)
       if (p === '/v1/browser/live' && req.method === 'GET') return await live(req, res, url)

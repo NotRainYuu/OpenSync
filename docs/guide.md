@@ -6,7 +6,17 @@ OpenSync has two parts that work together. The **app** is what you see. The **se
 
 ## 1. Connect an AI
 
-**Settings → AI → pick a provider → add your key → Test.** The test makes the model use one tool, so if it passes, everything else works too.
+There are two ways, both in **Settings → AI**.
+
+**Sign in with an account, no API key.** Chat with the ChatGPT or Antigravity account you already have:
+
+1. Install the official program on the PC: [Codex](https://learn.chatgpt.com/docs/codex/cli) for ChatGPT, or [Antigravity](https://antigravity.google/docs/getting-started/).
+2. Click **Sign in**. The program's own sign-in opens in your browser.
+3. Click **Use**, and pick a model if you like.
+
+The official program runs on your PC and OpenSync talks to it. Your password and sign-in stay inside that program. Its own commands and file access are turned off, so it can only use OpenSync's tools, and those still ask you first. The PC has to be on. Your plan's limits and terms apply. If you also add an API key, it takes over when the account has reached its limit, and it is used for small background work. Calls need a DeepSeek key.
+
+**Or add an API key.** Pick a provider, add your key, click **Test**. The test makes the model use one tool, so if it passes, everything else works too.
 
 DeepSeek, Claude, OpenAI, Gemini, Qwen, Kimi, GLM, SiliconFlow and OpenRouter are built in. For a model on your own PC, use Ollama. For anything else, enter an address that speaks the OpenAI format. **Pick a model that supports tools (function calling).** Without that, connectors can't work.
 

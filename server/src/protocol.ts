@@ -559,7 +559,26 @@ export interface AiPreset {
   note?: string
 }
 
+export type AiAccountId = 'chatgpt' | 'antigravity'
+/** 不用密钥，用你订阅的账号。官方的程序在你电脑上登录和运行 */
+export interface AiAccount {
+  id: AiAccountId
+  name: string
+  /** unknown 还没看过；missing 电脑上没装；out 没登录；busy 正在登录；in 可以用 */
+  state: 'unknown' | 'missing' | 'out' | 'busy' | 'in'
+  /** 是哪一档订阅，例如 pro */
+  plan?: string
+  models: { id: string; name: string }[]
+  /** 官方的安装说明 */
+  install: string
+}
+
 export interface AiState {
+  accounts: AiAccount[]
+  /** 聊天正在用哪个账号。没有就是用密钥 */
+  account?: { id: AiAccountId; model: string; effort: AiState['effort'] }
+  /** 账号这会儿用不了，先换成密钥的原因 */
+  accountNote?: string
   configured: boolean
   preset: string
   name: string

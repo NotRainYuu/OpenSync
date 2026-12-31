@@ -500,7 +500,8 @@ async function step(): Promise<boolean> {
     await squeeze()
     const req = await buildRequest()
     streaming = true
-    reply = await ai.provider().stream(req, (c) => {
+    // 通话要快；它自己找你说的事，不占你账号的额度
+    reply = await ai.provider(talking.on || round.byEvent).stream(req, (c) => {
       if (c.type === 'text') write(replies.push(c.text))
       else if (c.type === 'tool') {
         blank = false
@@ -544,7 +545,7 @@ async function step(): Promise<boolean> {
     fail(new AiError('server', L('它这次没有答上来，再试一次。', 'No answer came back this time. Try again.')))
     return false
   }
-  push({ role: 'assistant', content: reply.content, by: ai.by(), ...(reply.reasoning ? { reasoning: reply.reasoning } : {}), ...(calls.length ? { calls } : {}), ...(reply.blocks ? { blocks: reply.blocks } : {}) })
+  push({ role: 'assistant', content: reply.content, by: reply.by ?? ai.by(), ...(reply.reasoning ? { reasoning: reply.reasoning } : {}), ...(calls.length ? { calls } : {}), ...(reply.blocks ? { blocks: reply.blocks } : {}) })
   if (!calls.length) {
     if (item) {
       round.asks = ASKS.test(item.text ?? '')
@@ -1172,9 +1173,9 @@ export async function sideTask(prompt: string, signal = AbortSignal.timeout(180_
   let missing: string | undefined
   try {
     for (let i = 0; i < 10; i++) {
-      const r = await ai.provider().stream({ system: systemPrompt('') + '\n\n现在是后台检查，用户看不到过程。只能看，不能改东西，也不能弹卡片。只按要求的格式写，不带称呼和语气。', tools, messages, epoch: 0, signal }, () => {})
+      const r = await ai.provider(true).stream({ system: systemPrompt('') + '\n\n现在是后台检查，用户看不到过程。只能看，不能改东西，也不能弹卡片。只按要求的格式写，不带称呼和语气。', tools, messages, epoch: 0, signal }, () => {})
       if (!r.calls.length) return { text: r.content.trim(), missing }
-      messages.push({ epoch: 0, msg: { role: 'assistant', content: r.content, reasoning: r.reasoning, calls: r.calls, blocks: r.blocks, by: ai.by() } })
+      messages.push({ epoch: 0, msg: { role: 'assistant', content: r.content, reasoning: r.reasoning, calls: r.calls, blocks: r.blocks, by: r.by ?? ai.by() } })
       for (const c of r.calls) {
         let out: string
         let via: string | undefined

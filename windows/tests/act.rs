@@ -351,6 +351,7 @@ fn settings_are_saved_when_you_leave_a_field() {
     s.click("密钥");
     s.type_text("test-key");
     s.run(0.3);
+    s.reveal("测试一下");
     s.click("测试一下");
     assert!(s.app.store.ai_test.busy());
     s.app.store.ai_test = Task::Done(AiTest {
@@ -366,6 +367,7 @@ fn settings_are_saved_when_you_leave_a_field() {
     s.rest();
     s.shot("act-ai-test.png");
     assert!(s.has("能用（0.8 秒）"));
+    s.reveal("保存");
     s.click("保存");
     assert!(s.app.store.ai_saved.busy());
     s.app.store.ai_saved = Task::Done(());
